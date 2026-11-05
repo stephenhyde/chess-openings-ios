@@ -112,19 +112,17 @@ struct PathView: View {
     }
 
     private var timeline: some View {
-        VStack(spacing: 10) {
-            ForEach(curriculum.unit.lessons) { lesson in
-                LessonRow(lesson: lesson, number: number(of: lesson), state: state(of: lesson),
-                          openings: curriculum.openings(in: lesson).map(\.title)) {
+        VStack(spacing: 14) {
+            ForEach(Array(curriculum.unit.lessons.enumerated()), id: \.element.id) { index, lesson in
+                LessonNode(lesson: lesson, state: state(of: lesson)) {
                     Haptics.tap()
                     picked = lesson
                 }
+                .offset(x: CGFloat(sin(Double(index) * .pi / 2.5)) * 80)
             }
         }
-        .padding(.leading, 16)
-        .overlay(alignment: .leading) {
-            Rectangle().fill(Theme.blue.opacity(0.3)).frame(width: 2).padding(.vertical, 16)
-        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
     }
 
     private var comingSoon: some View {
@@ -149,60 +147,86 @@ struct PathView: View {
         number(of: lesson) == 1 ? "Start lesson 1" : "Continue with lesson \(number(of: lesson))"
     }
 
-    private func state(of lesson: Lesson) -> LessonRow.RowState {
+    private func state(of lesson: Lesson) -> LessonNode.NodeState {
         if progress.timesCompleted(lesson) > 0 { return .done }
         if progress.isUnlocked(lesson, in: curriculum.unit) { return .current }
         return .locked
     }
 }
 
-struct LessonRow: View {
-    enum RowState { case done, current, locked }
+struct LessonNode: View {
+    enum NodeState { case done, current, locked }
 
     let lesson: Lesson
-    let number: Int
-    let state: RowState
-    let openings: [String]
+    let state: NodeState
     let action: () -> Void
+    @State private var bob = false
 
     var body: some View {
-        Button(action: action) {
-            HStack(alignment: .center, spacing: 12) {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("Lesson \(number)")
-                        .font(Theme.rounded(12, .semibold))
-                        .textCase(.uppercase)
-                        .foregroundStyle(state == .current ? Theme.blue : Theme.inkSoft)
-                    Text(lesson.title)
-                        .font(Theme.rounded(17, state == .current ? .semibold : .regular))
-                        .foregroundStyle(state == .locked ? Theme.inkSoft : Theme.ink)
-                    if state == .current {
-                        Text(lesson.review ? "Mixed quiz on the whole unit" : openings.joined(separator: " · "))
-                            .font(Theme.rounded(14, .regular))
-                            .foregroundStyle(Theme.inkSoft)
-                            .multilineTextAlignment(.leading)
+        VStack(spacing: 8) {
+            if state == .current {
+                Text("Start")
+                    .font(Theme.rounded(14, .semibold))
+                    .foregroundStyle(Theme.blue)
+                    .padding(.horizontal, 12)
+                    .padding(.vertical, 6)
+                    .background(Capsule().fill(Theme.card))
+                    .overlay(Capsule().strokeBorder(Theme.blue, lineWidth: 1.5))
+                    .offset(y: bob ? -4 : 0)
+                    .onAppear {
+                        withAnimation(.easeInOut(duration: 0.8).repeatForever()) { bob = true }
                     }
-                }
-                Spacer(minLength: 0)
-                Image(systemName: icon)
-                    .font(.system(size: 17, weight: .semibold))
-                    .foregroundStyle(state == .locked ? Theme.lockedLip : Theme.blue)
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 12)
-            .background(RoundedRectangle(cornerRadius: 12).fill(state == .current ? Theme.accentSoft : Theme.card))
-            .overlay(RoundedRectangle(cornerRadius: 12)
-                .strokeBorder(state == .current ? Theme.blue : Theme.line, lineWidth: state == .current ? 1.5 : 1))
+            Button(action: action) {
+                Image(systemName: icon)
+                    .font(.system(size: 26, weight: .semibold))
+                    .foregroundStyle(foreground)
+                    .frame(width: 72, height: 72)
+                    .background(Circle().fill(fill))
+                    .overlay(Circle().strokeBorder(border, lineWidth: state == .locked ? 1 : 0))
+                    .padding(state == .current ? 7 : 0)
+                    .overlay {
+                        if state == .current { Circle().strokeBorder(Theme.blue.opacity(0.25), lineWidth: 5) }
+                    }
+            }
+            .buttonStyle(NodeStyle())
+            Text(lesson.title)
+                .font(Theme.rounded(14, state == .current ? .semibold : .regular))
+                .foregroundStyle(state == .locked ? Theme.inkSoft : Theme.ink)
         }
-        .buttonStyle(.plain)
-        .accessibilityLabel("Lesson \(number), \(lesson.title)")
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel(lesson.title)
     }
 
     private var icon: String {
         switch state {
-        case .done: return "checkmark"
-        case .current: return "play.fill"
+        case .done: return lesson.review ? "trophy.fill" : "checkmark"
+        case .current: return lesson.review ? "trophy.fill" : "play.fill"
         case .locked: return lesson.review ? "trophy" : "lock"
+        }
+    }
+
+    private var fill: Color {
+        switch state {
+        case .done: return Theme.accentSoft
+        case .current: return Theme.blue
+        case .locked: return Theme.card
+        }
+    }
+
+    private var foreground: Color {
+        switch state {
+        case .done: return Theme.blue
+        case .current: return .white
+        case .locked: return Theme.lockedLip
+        }
+    }
+
+    private var border: Color { Theme.line }
+
+    private struct NodeStyle: ButtonStyle {
+        func makeBody(configuration: Configuration) -> some View {
+            configuration.label.scaleEffect(configuration.isPressed ? 0.94 : 1)
         }
     }
 }
