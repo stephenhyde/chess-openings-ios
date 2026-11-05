@@ -8,6 +8,7 @@ struct BoardView: View {
     var hint: Move? = nil
     var wrongSquare: Square? = nil
     var onTap: ((Square) -> Void)? = nil
+    var showCoordinates = true
 
     var body: some View {
         GeometryReader { geo in
@@ -19,7 +20,7 @@ struct BoardView: View {
                         .frame(width: s, height: s)
                         .position(center(sq, s))
                 }
-                coordinates(s)
+                if showCoordinates { coordinates(s) }
 
                 ForEach(targets, id: \.self) { sq in
                     Group {

@@ -14,8 +14,12 @@ struct Lesson: Codable, Identifiable, Hashable {
     let title: String
     let openings: [String]
     var isReview: Bool? = nil
+    var piece: String? = nil
 
     var review: Bool { isReview ?? false }
+
+    /// The piece drawn on this lesson's circle on the path.
+    var pieceKind: PieceKind { piece.flatMap { $0.first }.flatMap { PieceKind(rawValue: $0) } ?? .pawn }
 }
 
 struct Unit: Codable, Identifiable {

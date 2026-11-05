@@ -6,12 +6,12 @@
     "title": "Italian & Ruy López",
     "subtitle": "1. e4 e5 2. Nf3 Nc6, then where does the bishop go?",
     "lessons": [
-      { "id": "italian-1", "title": "The Italian Game", "openings": ["italian", "giuoco-piano", "two-knights"] },
-      { "id": "italian-2", "title": "Sharp Italians", "openings": ["evans-gambit", "knight-attack", "fried-liver"] },
-      { "id": "ruy-1", "title": "The Ruy López", "openings": ["ruy-lopez", "morphy", "berlin"] },
-      { "id": "ruy-2", "title": "Ruy López side roads", "openings": ["steinitz", "schliemann", "exchange-ruy"] },
-      { "id": "main-lines", "title": "Main lines", "openings": ["pianissimo", "closed-ruy", "marshall"] },
-      { "id": "unit-review", "title": "Unit review", "openings": [], "isReview": true }
+      { "id": "italian-1", "piece": "B", "title": "The Italian Game", "openings": ["italian", "giuoco-piano", "two-knights"] },
+      { "id": "italian-2", "piece": "N", "title": "Sharp Italians", "openings": ["evans-gambit", "knight-attack", "fried-liver"] },
+      { "id": "ruy-1", "piece": "B", "title": "The Ruy López", "openings": ["ruy-lopez", "morphy", "berlin"] },
+      { "id": "ruy-2", "piece": "P", "title": "Ruy López side roads", "openings": ["steinitz", "schliemann", "exchange-ruy"] },
+      { "id": "main-lines", "piece": "R", "title": "Main lines", "openings": ["pianissimo", "closed-ruy", "marshall"] },
+      { "id": "unit-review", "piece": "K", "title": "Unit review", "openings": [], "isReview": true }
     ]
   },
   "openings": [

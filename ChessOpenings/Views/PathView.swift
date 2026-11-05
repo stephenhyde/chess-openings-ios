@@ -112,17 +112,27 @@ struct PathView: View {
     }
 
     private var timeline: some View {
-        VStack(spacing: 14) {
-            ForEach(Array(curriculum.unit.lessons.enumerated()), id: \.element.id) { index, lesson in
-                LessonNode(lesson: lesson, state: state(of: lesson)) {
+        let lessons = curriculum.unit.lessons
+        return VStack(spacing: 0) {
+            ForEach(Array(lessons.enumerated()), id: \.element.id) { index, lesson in
+                if index > 0 {
+                    Trail(from: xOffset(index - 1), to: xOffset(index), lit: progress.timesCompleted(lessons[index - 1]) > 0)
+                        .frame(height: 34)
+                }
+                LessonNode(lesson: lesson, state: state(of: lesson),
+                           preview: curriculum.openings(in: lesson).first?.moves ?? []) {
                     Haptics.tap()
                     picked = lesson
                 }
-                .offset(x: CGFloat(sin(Double(index) * .pi / 2.5)) * 80)
+                .offset(x: xOffset(index))
             }
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 8)
+    }
+
+    private func xOffset(_ index: Int) -> CGFloat {
+        CGFloat(sin(Double(index) * .pi / 2.5)) * 80
     }
 
     private var comingSoon: some View {
@@ -154,11 +164,33 @@ struct PathView: View {
     }
 }
 
+/// Dotted trail joining two circles on the path; teal once the earlier lesson is done.
+struct Trail: View {
+    let from: CGFloat
+    let to: CGFloat
+    let lit: Bool
+
+    var body: some View {
+        Canvas { context, size in
+            let start = CGPoint(x: size.width / 2 + from, y: 0)
+            let end = CGPoint(x: size.width / 2 + to, y: size.height)
+            var path = Path()
+            path.move(to: start)
+            path.addCurve(to: end, control1: CGPoint(x: start.x, y: size.height * 0.6),
+                          control2: CGPoint(x: end.x, y: size.height * 0.4))
+            context.stroke(path, with: .color(lit ? Theme.blue : Theme.lockedLip),
+                           style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [0.1, 9]))
+        }
+    }
+}
+
 struct LessonNode: View {
     enum NodeState { case done, current, locked }
 
     let lesson: Lesson
     let state: NodeState
+    /// Moves of the lesson's first opening, played on the mini board inside the current circle.
+    let preview: [String]
     let action: () -> Void
     @State private var bob = false
 
@@ -167,29 +199,17 @@ struct LessonNode: View {
             if state == .current {
                 Text("Start")
                     .font(Theme.rounded(14, .semibold))
-                    .foregroundStyle(Theme.blue)
+                    .foregroundStyle(.white)
                     .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Capsule().fill(Theme.card))
-                    .overlay(Capsule().strokeBorder(Theme.blue, lineWidth: 1.5))
+                    .padding(.vertical, 5)
+                    .background(Capsule().fill(Theme.blue))
                     .offset(y: bob ? -4 : 0)
                     .onAppear {
                         withAnimation(.easeInOut(duration: 0.8).repeatForever()) { bob = true }
                     }
             }
-            Button(action: action) {
-                Image(systemName: icon)
-                    .font(.system(size: 26, weight: .semibold))
-                    .foregroundStyle(foreground)
-                    .frame(width: 72, height: 72)
-                    .background(Circle().fill(fill))
-                    .overlay(Circle().strokeBorder(border, lineWidth: state == .locked ? 1 : 0))
-                    .padding(state == .current ? 7 : 0)
-                    .overlay {
-                        if state == .current { Circle().strokeBorder(Theme.blue.opacity(0.25), lineWidth: 5) }
-                    }
-            }
-            .buttonStyle(NodeStyle())
+            Button(action: action) { circle }
+                .buttonStyle(NodeStyle())
             Text(lesson.title)
                 .font(Theme.rounded(14, state == .current ? .semibold : .regular))
                 .foregroundStyle(state == .locked ? Theme.inkSoft : Theme.ink)
@@ -198,36 +218,67 @@ struct LessonNode: View {
         .accessibilityLabel(lesson.title)
     }
 
-    private var icon: String {
+    @ViewBuilder
+    private var circle: some View {
         switch state {
-        case .done: return lesson.review ? "trophy.fill" : "checkmark"
-        case .current: return lesson.review ? "trophy.fill" : "play.fill"
-        case .locked: return lesson.review ? "trophy" : "lock"
+        case .current:
+            MiniBoard(moves: preview)
+                .frame(width: 92, height: 92)
+                .clipShape(Circle())
+                .overlay(Circle().strokeBorder(.white, lineWidth: 3))
+                .padding(4)
+                .background(Circle().fill(Theme.blue))
+        case .done:
+            Text(lesson.pieceKind.solidGlyph)
+                .font(.system(size: 52))
+                .foregroundStyle(.white)
+                .frame(width: 72, height: 72)
+                .background(Circle().fill(Theme.blue))
+                .overlay(alignment: .bottomTrailing) {
+                    Image(systemName: "checkmark")
+                        .font(.system(size: 11, weight: .heavy))
+                        .foregroundStyle(Theme.blue)
+                        .frame(width: 24, height: 24)
+                        .background(Circle().fill(.white))
+                        .overlay(Circle().strokeBorder(Theme.blue, lineWidth: 2))
+                }
+        case .locked:
+            Text(lesson.pieceKind.outlineGlyph)
+                .font(.system(size: 48))
+                .foregroundStyle(Theme.lockedLip)
+                .frame(width: 72, height: 72)
+                .background(Circle().fill(Theme.card))
+                .overlay(Circle().strokeBorder(Theme.line, style: StrokeStyle(lineWidth: 1.5, dash: [4, 4])))
         }
     }
-
-    private var fill: Color {
-        switch state {
-        case .done: return Theme.accentSoft
-        case .current: return Theme.blue
-        case .locked: return Theme.card
-        }
-    }
-
-    private var foreground: Color {
-        switch state {
-        case .done: return Theme.blue
-        case .current: return .white
-        case .locked: return Theme.lockedLip
-        }
-    }
-
-    private var border: Color { Theme.line }
 
     private struct NodeStyle: ButtonStyle {
         func makeBody(configuration: Configuration) -> some View {
             configuration.label.scaleEffect(configuration.isPressed ? 0.94 : 1)
         }
+    }
+}
+
+/// A tiny board that keeps replaying a line, used inside the current lesson's circle.
+struct MiniBoard: View {
+    let moves: [String]
+    @State private var position = Position.start
+
+    var body: some View {
+        BoardView(position: position, showCoordinates: false)
+            .allowsHitTesting(false)
+            .task {
+                while !Task.isCancelled {
+                    position = .start
+                    try? await Task.sleep(for: .milliseconds(700))
+                    for san in moves {
+                        guard !Task.isCancelled, let next = position.applying(san: san) else { break }
+                        position = next
+                        try? await Task.sleep(for: .milliseconds(650))
+                    }
+                    try? await Task.sleep(for: .seconds(2.5))
+                }
+            }
     }
 }
 
