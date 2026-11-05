@@ -28,7 +28,7 @@ struct LessonCompleteView: View {
                 HStack(spacing: 12) {
                     StatTile(title: "Total XP", value: "+\(outcome.xpGained)", icon: "star.fill", color: Theme.gold)
                     StatTile(title: "Accuracy", value: "\(Int((outcome.accuracy * 100).rounded()))%", icon: "target", color: Theme.green)
-                    StatTile(title: "Streak", value: "\(outcome.streak)", icon: "flame.fill", color: Theme.flame)
+                    StatTile(title: "Streak", value: "\(outcome.streak)", icon: "clock.fill", color: Theme.flame)
                 }
                 .opacity(appeared ? 1 : 0)
                 .offset(y: appeared ? 0 : 30)
@@ -100,9 +100,9 @@ struct StreakView: View {
     var body: some View {
         VStack(spacing: 20) {
             Spacer()
-            Image(systemName: "flame.fill")
-                .font(.system(size: 120))
-                .foregroundStyle(LinearGradient(colors: [Theme.gold, Theme.flame], startPoint: .top, endPoint: .bottom))
+            Image(systemName: "clock.fill")
+                .font(.system(size: 110))
+                .foregroundStyle(Theme.flame)
                 .scaleEffect(flicker ? 1.06 : 0.96, anchor: .bottom)
             VStack(spacing: 0) {
                 Text("\(count)")
@@ -136,7 +136,7 @@ struct StreakView: View {
                 .foregroundStyle(Theme.inkSoft)
             Spacer()
             Button("Continue", action: onContinue)
-                .buttonStyle(ChunkyButtonStyle(fill: Theme.flame, lip: Color(hex: 0xD96F00)))
+                .buttonStyle(ChunkyButtonStyle())
         }
         .padding(.horizontal, 20)
         .padding(.bottom, 8)

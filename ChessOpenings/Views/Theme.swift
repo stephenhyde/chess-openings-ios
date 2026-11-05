@@ -2,8 +2,8 @@ import SwiftUI
 import UIKit
 
 enum Theme {
-    static let blue = Color(hex: 0x4F7CFF)
-    static let blueLip = Color(hex: 0x3559D6)
+    static let blue = Color(hex: 0x14A08A)
+    static let blueLip = Color(hex: 0x0E7F6D)
     static let green = Color(hex: 0x34C46A)
     static let greenLip = Color(hex: 0x23994F)
     static let greenSoft = Color(hex: 0xDDF7E6)
@@ -12,24 +12,25 @@ enum Theme {
     static let redSoft = Color(hex: 0xFFE3E4)
     static let gold = Color(hex: 0xFFC23D)
     static let goldLip = Color(hex: 0xE09A12)
-    static let flame = Color(hex: 0xFF8A00)
-    static let purple = Color(hex: 0x9B6BFF)
+    static let flame = Color(hex: 0x14A08A)
+    static let purple = Color(hex: 0x0E7F6D)
 
-    static let ink = Color(hex: 0x24304D)
-    static let inkSoft = Color(hex: 0x6B7590)
-    static let background = Color(hex: 0xF6F7FB)
+    static let ink = Color(hex: 0x22252B)
+    static let inkSoft = Color(hex: 0x8A8D96)
+    static let background = Color.white
+    static let accentSoft = Color(hex: 0xEAF8F5)
     static let card = Color.white
-    static let line = Color(hex: 0xE2E6F0)
+    static let line = Color(hex: 0xE6E6E9)
     static let lineLip = Color(hex: 0xCDD3E1)
     static let locked = Color(hex: 0xE4E7EF)
     static let lockedLip = Color(hex: 0xC9CEDB)
 
-    static let boardLight = Color(hex: 0xEEF2FF)
-    static let boardDark = Color(hex: 0x93A9EC)
+    static let boardLight = Color(hex: 0xEEF7F4)
+    static let boardDark = Color(hex: 0x9CCFC4)
     static let boardHighlight = Color(hex: 0xFFE27A)
 
     static func rounded(_ size: CGFloat, _ weight: Font.Weight = .bold) -> Font {
-        .system(size: size, weight: weight, design: .rounded)
+        .system(size: size, weight: weight)
     }
 }
 
@@ -43,24 +44,20 @@ extension Color {
 
 /// Big rounded button with a darker lip underneath that squashes when pressed.
 struct ChunkyButtonStyle: ButtonStyle {
-    var fill: Color = Theme.green
-    var lip: Color = Theme.greenLip
+    var fill: Color = Theme.blue
+    var lip: Color = Theme.blueLip
     var text: Color = .white
     @Environment(\.isEnabled) private var isEnabled
 
     func makeBody(configuration: Configuration) -> some View {
         let pressed = configuration.isPressed && isEnabled
         configuration.label
-            .font(Theme.rounded(17, .heavy))
-            .textCase(.uppercase)
-            .kerning(0.8)
-            .foregroundStyle(isEnabled ? text : Theme.inkSoft.opacity(0.6))
+            .font(Theme.rounded(17, .semibold))
+            .foregroundStyle(isEnabled ? text : Theme.inkSoft)
             .frame(maxWidth: .infinity)
-            .padding(.vertical, 15)
-            .background(RoundedRectangle(cornerRadius: 16).fill(isEnabled ? fill : Theme.locked))
-            .background(RoundedRectangle(cornerRadius: 16).fill(isEnabled ? lip : Theme.lockedLip).offset(y: pressed ? 0 : 4))
-            .offset(y: pressed ? 4 : 0)
-            .padding(.bottom, 4)
+            .padding(.vertical, 16)
+            .background(RoundedRectangle(cornerRadius: 12).fill(isEnabled ? (pressed ? lip : fill) : Theme.locked))
+            .scaleEffect(pressed ? 0.98 : 1)
             .animation(.easeOut(duration: 0.08), value: pressed)
     }
 }
@@ -107,7 +104,7 @@ struct ChoiceTile: View {
 
     private var fill: Color {
         switch look {
-        case .selected: return Color(hex: 0xE8EEFF)
+        case .selected: return Theme.accentSoft
         case .right: return Theme.greenSoft
         case .wrong: return Theme.redSoft
         default: return Theme.card
@@ -128,11 +125,9 @@ struct ChoiceTile: View {
 
         func makeBody(configuration: Configuration) -> some View {
             configuration.label
-                .background(RoundedRectangle(cornerRadius: 14).fill(fill))
-                .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(border, lineWidth: 2))
-                .background(RoundedRectangle(cornerRadius: 14).fill(lip).offset(y: configuration.isPressed ? 0 : 3))
-                .offset(y: configuration.isPressed ? 3 : 0)
-                .padding(.bottom, 3)
+                .background(RoundedRectangle(cornerRadius: 12).fill(fill))
+                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(border, lineWidth: border == Theme.line ? 1 : 1.5))
+                .scaleEffect(configuration.isPressed ? 0.98 : 1)
         }
     }
 }

@@ -123,14 +123,11 @@ struct ProgressBar: View {
             ZStack(alignment: .leading) {
                 Capsule().fill(Theme.locked)
                 Capsule()
-                    .fill(Theme.green)
-                    .overlay(alignment: .top) {
-                        Capsule().fill(.white.opacity(0.3)).frame(height: 4).padding(.horizontal, 8).padding(.top, 3)
-                    }
-                    .frame(width: max(16, geo.size.width * value))
+                    .fill(Theme.blue)
+                    .frame(width: max(8, geo.size.width * value))
             }
         }
-        .frame(height: 16)
+        .frame(height: 8)
         .animation(.spring(response: 0.45, dampingFraction: 0.7), value: value)
     }
 }

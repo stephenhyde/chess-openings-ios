@@ -12,22 +12,24 @@ struct PathView: View {
         VStack(spacing: 0) {
             header
             ScrollView {
-                VStack(spacing: 26) {
-                    unitBanner
-                    VStack(spacing: 18) {
-                        ForEach(Array(curriculum.unit.lessons.enumerated()), id: \.element.id) { index, lesson in
-                            LessonNode(lesson: lesson, state: state(of: lesson), isReview: lesson.review) {
-                                Haptics.tap()
-                                picked = lesson
-                            }
-                            .offset(x: xOffset(index))
-                        }
-                    }
-                    .padding(.vertical, 10)
+                VStack(alignment: .leading, spacing: 18) {
+                    unitCard
+                    timeline
                     comingSoon
                 }
-                .padding(.horizontal, 16)
-                .padding(.vertical, 18)
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
+                .padding(.bottom, 24)
+            }
+            if let next = progress.currentLesson(in: curriculum.unit) {
+                Button(startTitle(next)) {
+                    Haptics.tap()
+                    playing = next
+                }
+                .buttonStyle(ChunkyButtonStyle())
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .background(Theme.background)
             }
         }
         .background(Theme.background.ignoresSafeArea())
@@ -37,7 +39,7 @@ struct PathView: View {
                 playing = lesson
             }
         }) { lesson in
-            LessonSheet(lesson: lesson, number: (curriculum.unit.lessons.firstIndex(of: lesson) ?? 0) + 1,
+            LessonSheet(lesson: lesson, number: number(of: lesson),
                         unlocked: progress.isUnlocked(lesson, in: curriculum.unit),
                         completed: progress.timesCompleted(lesson) > 0) {
                 startNext = lesson
@@ -58,168 +60,149 @@ struct PathView: View {
     private var header: some View {
         HStack(spacing: 16) {
             HStack(spacing: 6) {
-                Text(progress.rank.glyph).font(.system(size: 22)).foregroundStyle(Theme.purple)
-                Text(progress.rank.title).font(Theme.rounded(17, .heavy)).foregroundStyle(Theme.purple)
+                Text(progress.rank.glyph).font(.system(size: 20))
+                Text(progress.rank.title).font(Theme.rounded(17, .semibold))
             }
+            .foregroundStyle(Theme.ink)
             Spacer()
             HStack(spacing: 4) {
-                Image(systemName: "flame.fill")
-                    .foregroundStyle(progress.practicedToday ? Theme.flame : Theme.lockedLip)
+                Image(systemName: "clock")
                 Text("\(progress.streak)")
-                    .foregroundStyle(progress.practicedToday ? Theme.flame : Theme.inkSoft)
             }
+            .foregroundStyle(progress.practicedToday ? Theme.blue : Theme.inkSoft)
             .accessibilityLabel("\(progress.streak) day streak")
             HStack(spacing: 4) {
-                Image(systemName: "star.fill").foregroundStyle(Theme.gold)
-                Text("\(progress.xp)").foregroundStyle(Theme.goldLip)
+                Image(systemName: "star")
+                Text("\(progress.xp)")
             }
+            .foregroundStyle(Theme.ink)
             .accessibilityLabel("\(progress.xp) XP")
             Button {
                 showSettings = true
             } label: {
-                Image(systemName: "gearshape.fill").foregroundStyle(Theme.lockedLip)
+                Image(systemName: "gearshape").foregroundStyle(Theme.inkSoft)
             }
             .accessibilityLabel("Settings")
         }
-        .font(Theme.rounded(18, .heavy))
-        .padding(.horizontal, 18)
+        .font(Theme.rounded(17, .semibold))
+        .padding(.horizontal, 20)
         .padding(.vertical, 12)
-        .background(Theme.card.ignoresSafeArea(edges: .top))
-        .overlay(alignment: .bottom) { Rectangle().fill(Theme.line).frame(height: 2) }
     }
 
-    private var unitBanner: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            Text("Unit \(curriculum.unit.number)")
-                .font(Theme.rounded(14, .heavy))
-                .textCase(.uppercase)
-                .foregroundStyle(.white.opacity(0.85))
+    private var unitCard: some View {
+        let learned = progress.openingsLearned(in: curriculum)
+        let total = curriculum.openings.count
+        return VStack(alignment: .leading, spacing: 6) {
+            Text("Unit \(curriculum.unit.number) · \(learned) of \(total) learned")
+                .font(Theme.rounded(14, .medium))
+                .foregroundStyle(Theme.inkSoft)
             Text(curriculum.unit.title)
-                .font(Theme.rounded(26, .black))
-                .foregroundStyle(.white)
+                .font(Theme.rounded(26, .bold))
+                .foregroundStyle(Theme.ink)
             Text(curriculum.unit.subtitle)
-                .font(Theme.rounded(15, .medium))
-                .foregroundStyle(.white.opacity(0.9))
-            HStack(spacing: 6) {
-                Image(systemName: "book.closed.fill")
-                Text("\(progress.openingsLearned(in: curriculum))/\(curriculum.openings.count) openings learned")
-            }
-            .font(Theme.rounded(14, .bold))
-            .foregroundStyle(.white)
-            .padding(.top, 4)
+                .font(Theme.rounded(15, .regular))
+                .foregroundStyle(Theme.inkSoft)
+            ProgressBar(value: Double(learned) / Double(total))
+                .padding(.top, 8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(18)
-        .background(RoundedRectangle(cornerRadius: 18).fill(Theme.blue))
-        .background(RoundedRectangle(cornerRadius: 18).fill(Theme.blueLip).offset(y: 5))
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card))
+        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.line, lineWidth: 1))
+    }
+
+    private var timeline: some View {
+        VStack(spacing: 10) {
+            ForEach(curriculum.unit.lessons) { lesson in
+                LessonRow(lesson: lesson, number: number(of: lesson), state: state(of: lesson),
+                          openings: curriculum.openings(in: lesson).map(\.title)) {
+                    Haptics.tap()
+                    picked = lesson
+                }
+            }
+        }
+        .padding(.leading, 16)
+        .overlay(alignment: .leading) {
+            Rectangle().fill(Theme.blue.opacity(0.3)).frame(width: 2).padding(.vertical, 16)
+        }
     }
 
     private var comingSoon: some View {
-        VStack(spacing: 8) {
-            Image(systemName: "lock.fill").font(.system(size: 22)).foregroundStyle(Theme.lockedLip)
-            Text("Next up: the Sicilian")
-                .font(Theme.rounded(18, .heavy))
+        VStack(alignment: .leading, spacing: 4) {
+            Label("Next up: the Sicilian", systemImage: "lock")
+                .font(Theme.rounded(16, .semibold))
                 .foregroundStyle(Theme.inkSoft)
-            Text("French & Caro-Kann, Queen's Gambit, London & Indian systems and gambits follow.")
-                .font(Theme.rounded(14, .medium))
+            Text("French and Caro-Kann, Queen's Gambit, London and Indian systems, and gambits follow.")
+                .font(Theme.rounded(14, .regular))
                 .foregroundStyle(Theme.inkSoft)
-                .multilineTextAlignment(.center)
         }
-        .frame(maxWidth: .infinity)
-        .padding(18)
-        .background(RoundedRectangle(cornerRadius: 18).strokeBorder(Theme.line, style: StrokeStyle(lineWidth: 2, dash: [6, 5])))
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.line, style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
     }
 
-    private func state(of lesson: Lesson) -> LessonNode.NodeState {
+    private func number(of lesson: Lesson) -> Int {
+        (curriculum.unit.lessons.firstIndex(of: lesson) ?? 0) + 1
+    }
+
+    private func startTitle(_ lesson: Lesson) -> String {
+        number(of: lesson) == 1 ? "Start lesson 1" : "Continue with lesson \(number(of: lesson))"
+    }
+
+    private func state(of lesson: Lesson) -> LessonRow.RowState {
         if progress.timesCompleted(lesson) > 0 { return .done }
         if progress.isUnlocked(lesson, in: curriculum.unit) { return .current }
         return .locked
     }
-
-    private func xOffset(_ index: Int) -> CGFloat {
-        CGFloat(sin(Double(index) * .pi / 2.5)) * 80
-    }
 }
 
-struct LessonNode: View {
-    enum NodeState { case done, current, locked }
+struct LessonRow: View {
+    enum RowState { case done, current, locked }
 
     let lesson: Lesson
-    let state: NodeState
-    let isReview: Bool
+    let number: Int
+    let state: RowState
+    let openings: [String]
     let action: () -> Void
-    @State private var bob = false
 
     var body: some View {
-        VStack(spacing: 8) {
-            if state == .current {
-                Text("Start")
-                    .font(Theme.rounded(15, .heavy))
-                    .textCase(.uppercase)
-                    .foregroundStyle(Theme.green)
-                    .padding(.horizontal, 14)
-                    .padding(.vertical, 8)
-                    .background(RoundedRectangle(cornerRadius: 10).fill(.white))
-                    .overlay(RoundedRectangle(cornerRadius: 10).strokeBorder(Theme.line, lineWidth: 2))
-                    .offset(y: bob ? -5 : 0)
-                    .onAppear {
-                        withAnimation(.easeInOut(duration: 0.8).repeatForever()) { bob = true }
+        Button(action: action) {
+            HStack(alignment: .center, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text("Lesson \(number)")
+                        .font(Theme.rounded(12, .semibold))
+                        .textCase(.uppercase)
+                        .foregroundStyle(state == .current ? Theme.blue : Theme.inkSoft)
+                    Text(lesson.title)
+                        .font(Theme.rounded(17, state == .current ? .semibold : .regular))
+                        .foregroundStyle(state == .locked ? Theme.inkSoft : Theme.ink)
+                    if state == .current {
+                        Text(lesson.review ? "Mixed quiz on the whole unit" : openings.joined(separator: " · "))
+                            .font(Theme.rounded(14, .regular))
+                            .foregroundStyle(Theme.inkSoft)
+                            .multilineTextAlignment(.leading)
                     }
-            }
-            Button(action: action) {
-                Image(systemName: icon)
-                    .font(.system(size: 30, weight: .heavy))
-                    .foregroundStyle(state == .locked ? Theme.lockedLip : .white)
-                    .frame(width: 78, height: 70)
-            }
-            .buttonStyle(NodeStyle(fill: fill, lip: lip))
-            .overlay {
-                if state == .current {
-                    Ellipse().strokeBorder(Theme.locked, lineWidth: 8).frame(width: 104, height: 98).offset(y: 2)
-                        .allowsHitTesting(false)
                 }
+                Spacer(minLength: 0)
+                Image(systemName: icon)
+                    .font(.system(size: 17, weight: .semibold))
+                    .foregroundStyle(state == .locked ? Theme.lockedLip : Theme.blue)
             }
-            Text(lesson.title)
-                .font(Theme.rounded(14, .bold))
-                .foregroundStyle(state == .locked ? Theme.inkSoft.opacity(0.7) : Theme.ink)
+            .padding(.horizontal, 14)
+            .padding(.vertical, 12)
+            .background(RoundedRectangle(cornerRadius: 12).fill(state == .current ? Theme.accentSoft : Theme.card))
+            .overlay(RoundedRectangle(cornerRadius: 12)
+                .strokeBorder(state == .current ? Theme.blue : Theme.line, lineWidth: state == .current ? 1.5 : 1))
         }
-        .accessibilityElement(children: .combine)
-        .accessibilityLabel(lesson.title)
+        .buttonStyle(.plain)
+        .accessibilityLabel("Lesson \(number), \(lesson.title)")
     }
 
     private var icon: String {
         switch state {
-        case .done: return isReview ? "trophy.fill" : "checkmark"
-        case .current: return isReview ? "trophy.fill" : "star.fill"
-        case .locked: return isReview ? "trophy.fill" : "lock.fill"
-        }
-    }
-
-    private var fill: Color {
-        switch state {
-        case .done: return Theme.gold
-        case .current: return Theme.green
-        case .locked: return Theme.locked
-        }
-    }
-
-    private var lip: Color {
-        switch state {
-        case .done: return Theme.goldLip
-        case .current: return Theme.greenLip
-        case .locked: return Theme.lockedLip
-        }
-    }
-
-    private struct NodeStyle: ButtonStyle {
-        let fill: Color, lip: Color
-
-        func makeBody(configuration: Configuration) -> some View {
-            configuration.label
-                .background(Ellipse().fill(fill))
-                .background(Ellipse().fill(lip).offset(y: configuration.isPressed ? 0 : 7))
-                .offset(y: configuration.isPressed ? 7 : 0)
-                .padding(.bottom, 7)
+        case .done: return "checkmark"
+        case .current: return "play.fill"
+        case .locked: return lesson.review ? "trophy" : "lock"
         }
     }
 }
