@@ -1,0 +1,171 @@
+import Foundation
+import Observation
+
+enum Rank: Int, CaseIterable, Comparable {
+    case pawn, knight, bishop, rook, queen, king
+
+    var title: String {
+        switch self {
+        case .pawn: return "Pawn"
+        case .knight: return "Knight"
+        case .bishop: return "Bishop"
+        case .rook: return "Rook"
+        case .queen: return "Queen"
+        case .king: return "King"
+        }
+    }
+
+    var glyph: String {
+        switch self {
+        case .pawn: return PieceKind.pawn.solidGlyph
+        case .knight: return PieceKind.knight.solidGlyph
+        case .bishop: return PieceKind.bishop.solidGlyph
+        case .rook: return PieceKind.rook.solidGlyph
+        case .queen: return PieceKind.queen.solidGlyph
+        case .king: return PieceKind.king.solidGlyph
+        }
+    }
+
+    var minXP: Int { [0, 100, 250, 500, 1000, 2000][rawValue] }
+
+    static func forXP(_ xp: Int) -> Rank {
+        allCases.last { xp >= $0.minXP } ?? .pawn
+    }
+
+    var next: Rank? { Rank(rawValue: rawValue + 1) }
+
+    static func < (a: Rank, b: Rank) -> Bool { a.rawValue < b.rawValue }
+}
+
+struct LessonOutcome {
+    let xpGained: Int
+    let accuracy: Double
+    let streak: Int
+    let streakExtended: Bool
+    let rankUp: Rank?
+}
+
+@Observable
+final class ProgressStore {
+    private struct State: Codable {
+        var xp = 0
+        var streak = 0
+        var lastActiveDay: String?
+        var activeDays: [String] = []
+        var completedLessons: [String: Int] = [:]
+    }
+
+    private var state: State {
+        didSet { save() }
+    }
+
+    private let defaults: UserDefaults
+    private static let key = "progress.v1"
+
+    init(defaults: UserDefaults = .standard) {
+        self.defaults = defaults
+        if let data = defaults.data(forKey: Self.key), let saved = try? JSONDecoder().decode(State.self, from: data) {
+            state = saved
+        } else {
+            state = State()
+        }
+    }
+
+    private func save() {
+        if let data = try? JSONEncoder().encode(state) { defaults.set(data, forKey: Self.key) }
+    }
+
+    // MARK: Reading
+
+    var xp: Int { state.xp }
+    var rank: Rank { Rank.forXP(state.xp) }
+
+    /// The streak as the user sees it: it drops to zero once a whole day is missed.
+    var streak: Int {
+        guard let last = state.lastActiveDay else { return 0 }
+        return last == Self.day(0) || last == Self.day(-1) ? state.streak : 0
+    }
+
+    var practicedToday: Bool { state.lastActiveDay == Self.day(0) }
+
+    func timesCompleted(_ lesson: Lesson) -> Int { state.completedLessons[lesson.id] ?? 0 }
+
+    func isUnlocked(_ lesson: Lesson, in unit: Unit) -> Bool {
+        guard let index = unit.lessons.firstIndex(of: lesson), index > 0 else { return true }
+        return timesCompleted(unit.lessons[index - 1]) > 0
+    }
+
+    /// First lesson not yet completed, which the path highlights.
+    func currentLesson(in unit: Unit) -> Lesson? {
+        unit.lessons.first { timesCompleted($0) == 0 }
+    }
+
+    func openingsLearned(in curriculum: Curriculum) -> Int {
+        curriculum.unit.lessons.filter { timesCompleted($0) > 0 }
+            .flatMap { $0.review ? [] : $0.openings }.uniqued().count
+    }
+
+    /// Whether each of the last seven days (oldest first) had a lesson.
+    var lastSevenDays: [(label: String, active: Bool)] {
+        let formatter = DateFormatter()
+        formatter.dateFormat = "EEEEE"
+        return (-6...0).map { offset in
+            let date = Calendar.current.date(byAdding: .day, value: offset, to: Date()) ?? Date()
+            return (formatter.string(from: date), state.activeDays.contains(Self.day(offset)))
+        }
+    }
+
+    // MARK: Writing
+
+    func recordLesson(_ lesson: Lesson, correctFirstTry: Int, questions: Int) -> LessonOutcome {
+        let gained = correctFirstTry * 2 + 5 + (correctFirstTry == questions ? 5 : 0)
+        let oldRank = rank
+        let today = Self.day(0)
+        let extended = state.lastActiveDay != today
+
+        state.xp += gained
+        if extended {
+            state.streak = state.lastActiveDay == Self.day(-1) ? state.streak + 1 : 1
+            state.lastActiveDay = today
+            state.activeDays = (state.activeDays + [today]).suffix(30)
+        }
+        state.completedLessons[lesson.id, default: 0] += 1
+
+        let newRank = rank
+        return LessonOutcome(xpGained: gained,
+                             accuracy: questions == 0 ? 1 : Double(correctFirstTry) / Double(questions),
+                             streak: state.streak,
+                             streakExtended: extended,
+                             rankUp: newRank > oldRank ? newRank : nil)
+    }
+
+    // MARK: Prototype controls
+
+    func reset() { state = State() }
+
+    /// Moves every saved day back by one, as if a day had passed, so the streak can be tried out.
+    func pretendADayPassed() {
+        state.lastActiveDay = state.lastActiveDay.flatMap(Self.shift)
+        state.activeDays = state.activeDays.compactMap(Self.shift)
+    }
+
+    // MARK: Days
+
+    private static let dayFormatter: DateFormatter = {
+        let f = DateFormatter()
+        f.calendar = Calendar(identifier: .gregorian)
+        f.locale = Locale(identifier: "en_US_POSIX")
+        f.dateFormat = "yyyy-MM-dd"
+        return f
+    }()
+
+    private static func day(_ offset: Int) -> String {
+        dayFormatter.string(from: Calendar.current.date(byAdding: .day, value: offset, to: Date()) ?? Date())
+    }
+
+    private static func shift(_ day: String) -> String? {
+        dayFormatter.date(from: day)
+            .flatMap { Calendar.current.date(byAdding: .day, value: -1, to: $0) }
+            .map { dayFormatter.string(from: $0) }
+    }
+}

@@ -1,0 +1,66 @@
+import XCTest
+@testable import ChessOpenings
+
+final class ChessOpeningsTests: XCTestCase {
+    func testEveryOpeningIsALegalLine() {
+        for opening in Curriculum.shared.openings {
+            var position = Position.start
+            for san in opening.moves {
+                guard let next = position.applying(san: san) else {
+                    return XCTFail("\(opening.title): \(san) is not legal")
+                }
+                position = next
+            }
+        }
+    }
+
+    func testCastlingMovesTheRook() {
+        let p = Position.after(["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "O-O"])
+        XCTAssertEqual(p.board[Square("g1")!]?.kind, .king)
+        XCTAssertEqual(p.board[Square("f1")!]?.kind, .rook)
+        XCTAssertNil(p.board[Square("h1")!])
+    }
+
+    func testDisambiguationAndIllegalMoves() {
+        // Both knights can reach d2, so the move needs a file hint.
+        let p = Position.after(["Nf3", "a6", "d3", "a5"])
+        XCTAssertNil(p.resolve("Nd2"))
+        XCTAssertEqual(p.resolve("Nbd2")?.from, Square("b1"))
+        XCTAssertEqual(p.resolve("Nfd2")?.from, Square("f3"))
+        XCTAssertNil(Position.start.resolve("e5"))
+        XCTAssertNil(Position.start.resolve("Bc4"))
+    }
+
+    func testEveryLessonMakesQuestionsWithFourChoicesWhenPossible() {
+        for lesson in Curriculum.shared.unit.lessons {
+            let questions = QuestionMaker.lesson(lesson)
+            XCTAssertFalse(questions.isEmpty, lesson.title)
+            for q in questions {
+                switch q.kind {
+                case .nextMove(let ply, let options):
+                    XCTAssertTrue(options.contains(q.opening.moves[ply]))
+                    XCTAssertEqual(options.count, 4, "\(q.opening.title) \(options)")
+                case .nameIt(let options):
+                    XCTAssertTrue(options.contains(q.opening.title))
+                    XCTAssertGreaterThanOrEqual(options.count, 3)
+                case .playIt:
+                    break
+                }
+            }
+        }
+    }
+
+    func testStreakGrowsDayByDayAndBreaks() {
+        let defaults = UserDefaults(suiteName: "test-\(UUID())")!
+        let store = ProgressStore(defaults: defaults)
+        let lesson = Curriculum.shared.unit.lessons[0]
+        XCTAssertEqual(store.recordLesson(lesson, correctFirstTry: 9, questions: 9).streak, 1)
+        XCTAssertFalse(store.recordLesson(lesson, correctFirstTry: 9, questions: 9).streakExtended)
+        store.pretendADayPassed()
+        XCTAssertEqual(store.recordLesson(lesson, correctFirstTry: 9, questions: 9).streak, 2)
+        store.pretendADayPassed()
+        store.pretendADayPassed()
+        XCTAssertEqual(store.streak, 0)
+        XCTAssertEqual(store.recordLesson(lesson, correctFirstTry: 9, questions: 9).streak, 1)
+    }
+}
