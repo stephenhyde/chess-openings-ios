@@ -1,5 +1,9 @@
+import FirebaseAuth
+import FirebaseCore
 import Foundation
+import GoogleSignIn
 import Observation
+import UIKit
 
 /// The signed-in account, plus the queue of finished attempts waiting to reach the server.
 /// Lessons never wait on the network: attempts are queued on disk and uploaded when possible.
@@ -28,12 +32,51 @@ final class AccountStore {
     }
 
     var isSignedIn: Bool { user != nil }
-    var canSignIn: Bool { api.isConfigured }
+    var canSignIn: Bool { api.isConfigured && FirebaseSetup.isConfigured }
+    var canSignInWithGoogle: Bool { canSignIn && FirebaseSetup.googleClientID != nil }
 
     // MARK: Sign-in
 
-    func signInWithApple(identityToken: String, nonce: String) async {
-        await signIn(path: "v1/auth/apple", extra: ["identity_token": identityToken, "nonce": nonce])
+    /// Apple sign-in goes through Firebase Auth; our API then trusts the Firebase ID token.
+    func signInWithApple(identityToken: String, rawNonce: String, fullName: PersonNameComponents?) async {
+        let credential = OAuthProvider.appleCredential(withIDToken: identityToken, rawNonce: rawNonce, fullName: fullName)
+        await signInWithFirebase(credential)
+    }
+
+    func signInWithGoogle() async {
+        guard let clientID = FirebaseSetup.googleClientID, let presenter = Self.topViewController() else { return }
+        lastError = nil
+        GIDSignIn.sharedInstance.configuration = GIDConfiguration(clientID: clientID)
+        do {
+            let result = try await GIDSignIn.sharedInstance.signIn(withPresenting: presenter)
+            guard let idToken = result.user.idToken?.tokenString else { return }
+            let credential = GoogleAuthProvider.credential(withIDToken: idToken,
+                                                           accessToken: result.user.accessToken.tokenString)
+            await signInWithFirebase(credential)
+        } catch let error as GIDSignInError where error.code == .canceled {
+            return
+        } catch {
+            lastError = "Google sign-in didn't finish. Try again."
+        }
+    }
+
+    private func signInWithFirebase(_ credential: AuthCredential) async {
+        lastError = nil
+        do {
+            let result = try await Auth.auth().signIn(with: credential)
+            let idToken = try await result.user.getIDToken()
+            await signIn(path: "v1/auth/firebase", extra: ["id_token": idToken])
+        } catch {
+            lastError = "Couldn't sign in. Check your connection and try again."
+        }
+    }
+
+    private static func topViewController() -> UIViewController? {
+        let scene = UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+        var top = scene?.keyWindow?.rootViewController
+        while let presented = top?.presentedViewController { top = presented }
+        return top
     }
 
     /// Debug builds only, against a local server: signs in without Apple.
@@ -84,6 +127,8 @@ final class AccountStore {
 
     func signOut() async {
         if isSignedIn { try? await api.sendNoContent("DELETE", "v1/sessions/current") }
+        if FirebaseSetup.isConfigured { try? Auth.auth().signOut() }
+        GIDSignIn.sharedInstance.signOut()
         TokenStore.token = nil
         setUser(nil)
         dueReviews = []

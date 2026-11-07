@@ -1,3 +1,4 @@
+import GoogleSignIn
 import SwiftUI
 
 @main
@@ -7,6 +8,7 @@ struct ChessOpeningsApp: App {
     @Environment(\.scenePhase) private var scenePhase
 
     init() {
+        FirebaseSetup.configure()
         let progress = ProgressStore()
         _progress = State(initialValue: progress)
         _account = State(initialValue: AccountStore(progress: progress))
@@ -19,7 +21,11 @@ struct ChessOpeningsApp: App {
                 .environment(account)
                 .preferredColorScheme(.light)
                 .tint(Theme.blue)
-                .task { await CurriculumSync.refresh() }
+                .task {
+                    await CurriculumSync.refresh()
+                    await RemoteSettings.refresh()
+                }
+                .onOpenURL { GIDSignIn.sharedInstance.handle($0) }
                 .onChange(of: scenePhase, initial: true) { _, phase in
                     if phase == .active { Task { await account.sync() } }
                 }

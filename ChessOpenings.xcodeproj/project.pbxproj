@@ -6,6 +6,14 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		C10000000000000000000050 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000041 /* FirebaseAuth */; };
+		C10000000000000000000051 /* FirebaseAnalyticsCore in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000042 /* FirebaseAnalyticsCore */; };
+		C10000000000000000000052 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000043 /* FirebaseCrashlytics */; };
+		C10000000000000000000053 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000044 /* FirebaseRemoteConfig */; };
+		C10000000000000000000054 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000046 /* GoogleSignIn */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		C10000000000000000000020 /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -39,6 +47,11 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C10000000000000000000050 /* FirebaseAuth in Frameworks */,
+				C10000000000000000000051 /* FirebaseAnalyticsCore in Frameworks */,
+				C10000000000000000000052 /* FirebaseCrashlytics in Frameworks */,
+				C10000000000000000000053 /* FirebaseRemoteConfig in Frameworks */,
+				C10000000000000000000054 /* GoogleSignIn in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -80,6 +93,7 @@
 				C10000000000000000000007 /* Sources */,
 				C10000000000000000000003 /* Frameworks */,
 				C10000000000000000000008 /* Resources */,
+				C10000000000000000000047 /* Upload Crashlytics symbols */,
 			);
 			buildRules = (
 			);
@@ -89,6 +103,13 @@
 				C10000000000000000000002 /* ChessOpenings */,
 			);
 			name = ChessOpenings;
+			packageProductDependencies = (
+				C10000000000000000000041 /* FirebaseAuth */,
+				C10000000000000000000042 /* FirebaseAnalyticsCore */,
+				C10000000000000000000043 /* FirebaseCrashlytics */,
+				C10000000000000000000044 /* FirebaseRemoteConfig */,
+				C10000000000000000000046 /* GoogleSignIn */,
+			);
 			productName = ChessOpenings;
 			productReference = C10000000000000000000001 /* ChessOpenings.app */;
 			productType = "com.apple.product-type.application";
@@ -142,6 +163,10 @@
 			);
 			mainGroup = C10000000000000000000004;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C10000000000000000000040 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
+				C10000000000000000000045 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C10000000000000000000005 /* Products */;
 			projectDirPath = "";
@@ -169,6 +194,35 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		C10000000000000000000047 /* Upload Crashlytics symbols */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Resources/DWARF/${PRODUCT_NAME}",
+				"${DWARF_DSYM_FOLDER_PATH}/${DWARF_DSYM_FILE_NAME}/Contents/Info.plist",
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/GoogleService-Info.plist",
+				"$(TARGET_BUILD_DIR)/$(EXECUTABLE_PATH)",
+				"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run",
+				"$(BUILD_DIR)/../../SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols",
+			);
+			name = "Upload Crashlytics symbols";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "# Release device builds only: uploads dSYMs so crash reports are readable.\nif [ \"${CONFIGURATION}\" != \"Release\" ] || [ \"${PLATFORM_NAME}\" = \"iphonesimulator\" ]; then exit 0; fi\n\"${BUILD_DIR%/Build/*}/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/run\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		C10000000000000000000007 /* Sources */ = {
@@ -285,7 +339,7 @@
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				API_BASE_URL = "";
+				API_BASE_URL = "https://api-prod-chess.hydtek.ca";
 				CODE_SIGN_ENTITLEMENTS = Config/ChessOpenings.entitlements;
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
@@ -383,6 +437,52 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+/* Begin XCRemoteSwiftPackageReference section */
+		C10000000000000000000040 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/firebase/firebase-ios-sdk";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.1.1;
+			};
+		};
+		C10000000000000000000045 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/google/GoogleSignIn-iOS";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 10.1.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C10000000000000000000041 /* FirebaseAuth */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000040 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAuth;
+		};
+		C10000000000000000000042 /* FirebaseAnalyticsCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000040 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseAnalyticsCore;
+		};
+		C10000000000000000000043 /* FirebaseCrashlytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000040 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseCrashlytics;
+		};
+		C10000000000000000000044 /* FirebaseRemoteConfig */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000040 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */;
+			productName = FirebaseRemoteConfig;
+		};
+		C10000000000000000000046 /* GoogleSignIn */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000045 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
+			productName = GoogleSignIn;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C10000000000000000000009 /* Project object */;
 }

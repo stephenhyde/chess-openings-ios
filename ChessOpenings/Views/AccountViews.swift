@@ -22,7 +22,7 @@ struct AppleSignInButton: View {
                 }
                 return
             }
-            Task { await account.signInWithApple(identityToken: token, nonce: nonce) }
+            Task { await account.signInWithApple(identityToken: token, rawNonce: nonce, fullName: credential.fullName) }
         }
         .signInWithAppleButtonStyle(.black)
         .frame(height: 50)
@@ -35,6 +35,25 @@ struct AppleSignInButton: View {
 
     static func sha256(_ input: String) -> String {
         SHA256.hash(data: Data(input.utf8)).map { String(format: "%02x", $0) }.joined()
+    }
+}
+
+struct GoogleSignInButton: View {
+    @Environment(AccountStore.self) private var account
+
+    var body: some View {
+        Button {
+            Task { await account.signInWithGoogle() }
+        } label: {
+            Text("Continue with Google")
+                .font(.system(size: 19, weight: .medium))
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity)
+                .frame(height: 50)
+                .background(RoundedRectangle(cornerRadius: 12).fill(.white))
+                .overlay(RoundedRectangle(cornerRadius: 12).strokeBorder(Theme.lineLip, lineWidth: 1))
+        }
+        .buttonStyle(.plain)
     }
 }
 
@@ -56,6 +75,7 @@ struct SaveProgressSheet: View {
                 .foregroundStyle(Theme.inkSoft)
             Spacer(minLength: 0)
             AppleSignInButton()
+            if account.canSignInWithGoogle { GoogleSignInButton() }
             #if DEBUG
             Button("Dev sign-in (local server)") { Task { await account.devSignIn() } }
                 .font(Theme.rounded(15, .medium))
@@ -97,6 +117,10 @@ struct AccountSection: View {
             } else if account.canSignIn {
                 AppleSignInButton()
                     .listRowInsets(EdgeInsets())
+                if account.canSignInWithGoogle {
+                    GoogleSignInButton()
+                        .listRowInsets(EdgeInsets())
+                }
                 #if DEBUG
                 Button("Dev sign-in (local server)") { Task { await account.devSignIn() } }
                 #endif
