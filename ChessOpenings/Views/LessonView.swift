@@ -2,6 +2,7 @@ import SwiftUI
 
 struct LessonView: View {
     @Environment(ProgressStore.self) private var progress
+    @Environment(AccountStore.self) private var account
     @Environment(\.dismiss) private var dismiss
     @State private var session: LessonSession
     @State private var outcome: LessonOutcome?
@@ -10,6 +11,10 @@ struct LessonView: View {
 
     init(lesson: Lesson, alreadyCompleted: Bool) {
         _session = State(initialValue: LessonSession(lesson: lesson, alreadyCompleted: alreadyCompleted))
+    }
+
+    init(review openings: [Opening]) {
+        _session = State(initialValue: LessonSession(review: openings))
     }
 
     var body: some View {
@@ -35,8 +40,11 @@ struct LessonView: View {
         }
         .onChange(of: session.stage) { _, stage in
             guard stage == .complete else { return }
-            let result = progress.recordLesson(session.lesson, correctFirstTry: session.correctFirstTry,
-                                               questions: session.firstTryCount)
+            let result = session.isReviewSession
+                ? progress.recordReview(correctFirstTry: session.correctFirstTry, questions: session.firstTryCount)
+                : progress.recordLesson(session.lesson, correctFirstTry: session.correctFirstTry,
+                                        questions: session.firstTryCount)
+            account.enqueue(session.attemptPayload())
             Haptics.celebrate()
             withAnimation(.spring) { outcome = result }
         }

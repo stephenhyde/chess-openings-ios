@@ -117,8 +117,23 @@ final class ProgressStore {
 
     // MARK: Writing
 
+    /// Same XP rules as the server, so the number shown right away matches after sync.
+    static func xp(review: Bool, correctFirstTry: Int, questions: Int) -> Int {
+        if review { return correctFirstTry + (questions >= 5 ? 2 : 0) }
+        return correctFirstTry * 2 + 5 + (questions > 0 && correctFirstTry == questions ? 5 : 0)
+    }
+
+    func recordReview(correctFirstTry: Int, questions: Int) -> LessonOutcome {
+        record(lessonID: nil, gained: Self.xp(review: true, correctFirstTry: correctFirstTry, questions: questions),
+               correctFirstTry: correctFirstTry, questions: questions)
+    }
+
     func recordLesson(_ lesson: Lesson, correctFirstTry: Int, questions: Int) -> LessonOutcome {
-        let gained = correctFirstTry * 2 + 5 + (correctFirstTry == questions ? 5 : 0)
+        record(lessonID: lesson.id, gained: Self.xp(review: false, correctFirstTry: correctFirstTry, questions: questions),
+               correctFirstTry: correctFirstTry, questions: questions)
+    }
+
+    private func record(lessonID: String?, gained: Int, correctFirstTry: Int, questions: Int) -> LessonOutcome {
         let oldRank = rank
         let today = Self.day(0)
         let extended = state.lastActiveDay != today
@@ -129,7 +144,7 @@ final class ProgressStore {
             state.lastActiveDay = today
             state.activeDays = (state.activeDays + [today]).suffix(30)
         }
-        state.completedLessons[lesson.id, default: 0] += 1
+        if let lessonID { state.completedLessons[lessonID, default: 0] += 1 }
 
         let newRank = rank
         return LessonOutcome(xpGained: gained,
@@ -137,6 +152,22 @@ final class ProgressStore {
                              streak: state.streak,
                              streakExtended: extended,
                              rankUp: newRank > oldRank ? newRank : nil)
+    }
+
+    /// Adopts the server's numbers after a sync. Lesson counts never go down, so a lesson finished
+    /// offline on this device stays done even before the server has seen it.
+    func apply(server: ServerProgress) {
+        var next = state
+        next.xp = server.xpTotal
+        next.streak = server.currentStreak
+        next.lastActiveDay = server.lastActiveDate
+        if let last = server.lastActiveDate, !next.activeDays.contains(last) {
+            next.activeDays = (next.activeDays + [last]).suffix(30)
+        }
+        for (id, count) in server.completedLessons {
+            next.completedLessons[id] = max(next.completedLessons[id] ?? 0, count)
+        }
+        state = next
     }
 
     // MARK: Prototype controls

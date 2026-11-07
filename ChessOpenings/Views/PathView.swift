@@ -2,7 +2,10 @@ import SwiftUI
 
 struct PathView: View {
     @Environment(ProgressStore.self) private var progress
+    @Environment(AccountStore.self) private var account
     private let curriculum = Curriculum.shared
+    @State private var showSavePrompt = false
+    @AppStorage("savePrompt.shown") private var savePromptShown = false
     @State private var picked: Lesson?
     @State private var startNext: Lesson?
     @State private var playing: Lesson?
@@ -48,8 +51,12 @@ struct PathView: View {
             .presentationDetents([.height(300)])
             .presentationDragIndicator(.visible)
         }
-        .fullScreenCover(item: $playing) { lesson in
+        .fullScreenCover(item: $playing, onDismiss: offerSaveProgress) { lesson in
             LessonView(lesson: lesson, alreadyCompleted: progress.timesCompleted(lesson) > 0)
+        }
+        .sheet(isPresented: $showSavePrompt) {
+            SaveProgressSheet()
+                .presentationDetents([.medium])
         }
         .sheet(isPresented: $showSettings) {
             SettingsSheet()
@@ -147,6 +154,13 @@ struct PathView: View {
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
         .background(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.line, style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
+    }
+
+    private func offerSaveProgress() {
+        guard !savePromptShown, !account.isSignedIn, account.canSignIn,
+              curriculum.unit.lessons.contains(where: { progress.timesCompleted($0) > 0 }) else { return }
+        savePromptShown = true
+        showSavePrompt = true
     }
 
     private func number(of lesson: Lesson) -> Int {
@@ -343,6 +357,7 @@ struct SettingsSheet: View {
     var body: some View {
         NavigationStack {
             List {
+                AccountSection()
                 Section {
                     Button("Pretend a day has passed") {
                         progress.pretendADayPassed()

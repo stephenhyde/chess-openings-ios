@@ -42,15 +42,39 @@ final class Curriculum {
         let openings: [Opening]
     }
 
+    /// Uses the copy last downloaded from the server when there is one, else the one bundled with the app.
     init() {
+        let file = Self.loadCached() ?? Self.loadBundled()
+        unit = file.unit
+        openings = file.openings
+        byID = Dictionary(uniqueKeysWithValues: file.openings.map { ($0.id, $0) })
+    }
+
+    private static func loadBundled() -> File {
         guard let url = Bundle.main.url(forResource: "Openings", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let file = try? JSONDecoder().decode(File.self, from: data) else {
             fatalError("Openings.json missing or invalid")
         }
-        unit = file.unit
-        openings = file.openings
-        byID = Dictionary(uniqueKeysWithValues: file.openings.map { ($0.id, $0) })
+        return file
+    }
+
+    private static func loadCached() -> File? {
+        guard let data = try? Data(contentsOf: CurriculumSync.cacheURL),
+              let server = try? APIClient.shared.decode(ServerCurriculum.self, from: data),
+              let first = server.units.first else { return nil }
+        let unit = Unit(id: first.id, number: first.number, title: first.title, subtitle: first.subtitle ?? "",
+                        lessons: first.lessons.map {
+                            Lesson(id: $0.id, title: $0.title, openings: $0.openingIds,
+                                   isReview: $0.review ? true : nil, piece: $0.piece)
+                        })
+        let openings = server.openings.map {
+            Opening(id: $0.id, eco: $0.eco, lichessName: $0.lichessName, title: $0.title, moves: $0.moves, idea: $0.idea)
+        }
+        // Every lesson must point at openings we have, or the cache is ignored.
+        let ids = Set(openings.map(\.id))
+        guard unit.lessons.allSatisfy({ $0.openings.allSatisfy(ids.contains) }) else { return nil }
+        return File(unit: unit, openings: openings)
     }
 
     func opening(_ id: String) -> Opening? { byID[id] }

@@ -22,10 +22,26 @@ final class LessonSession {
     private(set) var index = 0
     private(set) var feedback: Feedback?
     private(set) var correctFirstTry = 0
+    /// One result per question on its first try, for the server.
+    private(set) var results: [AttemptPayload.Result] = []
     let firstTryCount: Int
+    let isReviewSession: Bool
+    let startedAt = Date()
+
+    /// A Review tab session over openings the player has already learned.
+    init(review openings: [Opening], curriculum: Curriculum = .shared) {
+        lesson = Lesson(id: "review", title: "Review", openings: openings.map(\.id))
+        isReviewSession = true
+        toLearn = []
+        let made = QuestionMaker.review(openings, pool: curriculum.openings)
+        questions = made
+        firstTryCount = made.count
+        stage = .quiz
+    }
 
     init(lesson: Lesson, alreadyCompleted: Bool, curriculum: Curriculum = .shared) {
         self.lesson = lesson
+        isReviewSession = false
         // Learn cards show on the first run of a lesson only; replays go straight to the quiz.
         toLearn = lesson.review || alreadyCompleted ? [] : curriculum.openings(in: lesson)
         let made = QuestionMaker.lesson(lesson, curriculum: curriculum)
@@ -55,8 +71,21 @@ final class LessonSession {
     func answer(correct: Bool, answer: String, headline: String? = nil) {
         guard let question = current, feedback == nil else { return }
         if correct && !question.isRetry { correctFirstTry += 1 }
+        if !question.isRetry {
+            results.append(.init(openingId: question.opening.id, quizType: question.quizType,
+                                 correctFirstTry: correct, mistakes: correct ? 0 : 1))
+        }
         if !correct { questions.append(question.retry()) }
         feedback = Feedback(correct: correct, answer: answer, headline: headline)
+    }
+
+    func attemptPayload(completedAt: Date = Date()) -> AttemptPayload {
+        let info = Bundle.main.infoDictionary
+        let version = "\(info?["CFBundleShortVersionString"] as? String ?? "0") (\(info?["CFBundleVersion"] as? String ?? "0"))"
+        return AttemptPayload(id: UUID().uuidString.lowercased(), kind: isReviewSession ? "review" : "lesson",
+                              lessonId: isReviewSession ? nil : lesson.id, startedAt: ISO8601.string(startedAt),
+                              completedAt: ISO8601.string(completedAt), timeZone: TimeZone.current.identifier,
+                              appVersion: version, results: results)
     }
 
     func advance() {

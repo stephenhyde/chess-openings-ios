@@ -2,14 +2,41 @@ import SwiftUI
 
 @main
 struct ChessOpeningsApp: App {
-    @State private var progress = ProgressStore()
+    @State private var progress: ProgressStore
+    @State private var account: AccountStore
+    @Environment(\.scenePhase) private var scenePhase
+
+    init() {
+        let progress = ProgressStore()
+        _progress = State(initialValue: progress)
+        _account = State(initialValue: AccountStore(progress: progress))
+    }
 
     var body: some Scene {
         WindowGroup {
-            PathView()
+            RootView()
                 .environment(progress)
+                .environment(account)
                 .preferredColorScheme(.light)
                 .tint(Theme.blue)
+                .task { await CurriculumSync.refresh() }
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    if phase == .active { Task { await account.sync() } }
+                }
+        }
+    }
+}
+
+struct RootView: View {
+    @Environment(AccountStore.self) private var account
+
+    var body: some View {
+        TabView {
+            PathView()
+                .tabItem { Label("Learn", systemImage: "map") }
+            ReviewView()
+                .tabItem { Label("Review", systemImage: "arrow.triangle.2.circlepath") }
+                .badge(account.dueReviews.count)
         }
     }
 }

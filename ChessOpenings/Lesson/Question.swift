@@ -18,6 +18,15 @@ struct Question: Identifiable {
     func retry() -> Question {
         Question(kind: kind, opening: opening, isRetry: true)
     }
+
+    /// The name the API uses for this quiz type.
+    var quizType: String {
+        switch kind {
+        case .nameIt: return "name_it"
+        case .playIt: return "play_it"
+        case .nextMove: return "next_move"
+        }
+    }
 }
 
 enum QuestionMaker {
@@ -36,6 +45,15 @@ enum QuestionMaker {
         return taught.shuffled().map { nameIt($0, pool) }
             + taught.shuffled().map { nextMove($0, pool) }
             + taught.shuffled().map { playIt($0, pool) }
+    }
+
+    /// A Review tab session: openings that are due first, mixed question types, about ten questions.
+    static func review(_ openings: [Opening], pool: [Opening], count: Int = 10) -> [Question] {
+        guard !openings.isEmpty else { return [] }
+        let makers: [(Opening, [Opening]) -> Question] = [nameIt, nextMove, playIt]
+        return (0..<count).map { i in
+            makers.randomElement()!(openings[i % openings.count], pool)
+        }.shuffled()
     }
 
     static func nameIt(_ opening: Opening, _ pool: [Opening]) -> Question {
