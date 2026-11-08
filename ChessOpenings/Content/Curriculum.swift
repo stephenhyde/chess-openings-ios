@@ -7,6 +7,49 @@ struct Opening: Codable, Identifiable, Hashable {
     let title: String
     let moves: [String]
     let idea: String
+    /// The line the "Why?" walkthrough plays, when it goes past `moves`.
+    var walk: [String]? = nil
+    var steps: [WhyStep]? = nil
+    var plans: Plans? = nil
+    var transpositions: [Transposition]? = nil
+    /// The walkthrough is written but not yet reviewed by a strong player.
+    var whyDraft: Bool? = nil
+
+    var hasWhy: Bool { !(steps ?? []).isEmpty }
+    var walkMoves: [String] { walk ?? moves }
+}
+
+/// One stop of a "Why?" walkthrough: the board after `ply` moves of the walk, with a note.
+struct WhyStep: Codable, Hashable {
+    let ply: Int
+    let san: String
+    let note: String
+    var arrows: [[String]]? = nil
+    var highlights: [String]? = nil
+
+    var arrowSquares: [(from: Square, to: Square)] {
+        (arrows ?? []).compactMap { pair in
+            guard pair.count == 2, let from = Square(pair[0]), let to = Square(pair[1]) else { return nil }
+            return (from, to)
+        }
+    }
+
+    var highlightSquares: [Square] { (highlights ?? []).compactMap { Square($0) } }
+}
+
+struct Plans: Codable, Hashable {
+    let white: String
+    let black: String
+}
+
+/// Another move order reaching the same position, or a named line continuing from it.
+struct Transposition: Codable, Hashable {
+    let kind: String
+    var name: String? = nil
+    var eco: String? = nil
+    let moves: [String]
+
+    var isSamePosition: Bool { kind == "same_position" }
 }
 
 struct Lesson: Codable, Identifiable, Hashable {
@@ -47,7 +90,8 @@ final class Curriculum {
 
     /// Uses the copy last downloaded from the server when there is one, else the one bundled with the app.
     init() {
-        let file = Self.loadCached() ?? Self.loadBundled()
+        let bundled = Self.loadBundled()
+        let file = Self.loadCached().map { Self.fillingWhy($0, from: bundled) } ?? bundled
         units = file.units
         openings = file.openings
         lessons = file.units.flatMap(\.lessons)
@@ -64,6 +108,23 @@ final class Curriculum {
         return file
     }
 
+    /// A curriculum cached from a server that doesn't send walkthroughs yet borrows them from the
+    /// bundled copy, for openings whose moves are unchanged.
+    private static func fillingWhy(_ file: File, from bundled: File) -> File {
+        let extras = Dictionary(uniqueKeysWithValues: bundled.openings.map { ($0.id, $0) })
+        let openings = file.openings.map { o -> Opening in
+            guard o.steps == nil, o.transpositions == nil, let b = extras[o.id], b.moves == o.moves else { return o }
+            var o = o
+            o.walk = b.walk
+            o.steps = b.steps
+            o.plans = b.plans
+            o.transpositions = b.transpositions
+            o.whyDraft = b.whyDraft
+            return o
+        }
+        return File(units: file.units, openings: openings)
+    }
+
     private static func loadCached() -> File? {
         guard let data = try? Data(contentsOf: CurriculumSync.cacheURL),
               let server = try? APIClient.shared.decode(ServerCurriculum.self, from: data),
@@ -76,7 +137,9 @@ final class Curriculum {
                  })
         }
         let openings = server.openings.map {
-            Opening(id: $0.id, eco: $0.eco, lichessName: $0.lichessName, title: $0.title, moves: $0.moves, idea: $0.idea)
+            Opening(id: $0.id, eco: $0.eco, lichessName: $0.lichessName, title: $0.title, moves: $0.moves, idea: $0.idea,
+                    walk: $0.walk, steps: $0.steps, plans: $0.plans, transpositions: $0.transpositions,
+                    whyDraft: $0.whyDraft)
         }
         // Every lesson must point at openings we have, or the cache is ignored.
         let ids = Set(openings.map(\.id))

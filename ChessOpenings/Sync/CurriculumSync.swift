@@ -43,6 +43,11 @@ struct ServerCurriculum: Decodable {
         let title: String
         let moves: [String]
         let idea: String
+        var walk: [String]? = nil
+        var steps: [WhyStep]? = nil
+        var plans: Plans? = nil
+        var transpositions: [Transposition]? = nil
+        var whyDraft: Bool? = nil
     }
 
     let version: Int

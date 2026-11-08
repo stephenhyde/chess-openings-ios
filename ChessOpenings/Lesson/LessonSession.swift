@@ -26,12 +26,15 @@ final class LessonSession {
     private(set) var results: [AttemptPayload.Result] = []
     let firstTryCount: Int
     let isReviewSession: Bool
+    /// The lesson was finished before, so the learn cards are a refresher with a Skip button.
+    let isReplay: Bool
     let startedAt = Date()
 
     /// A Review tab session over openings the player has already learned.
     init(review openings: [Opening], curriculum: Curriculum = .shared) {
         lesson = Lesson(id: "review", title: "Review", openings: openings.map(\.id))
         isReviewSession = true
+        isReplay = false
         toLearn = []
         let made = QuestionMaker.review(openings, pool: curriculum.openings)
         questions = made
@@ -42,8 +45,9 @@ final class LessonSession {
     init(lesson: Lesson, alreadyCompleted: Bool, curriculum: Curriculum = .shared) {
         self.lesson = lesson
         isReviewSession = false
-        // Learn cards show on the first run of a lesson only; replays go straight to the quiz.
-        toLearn = lesson.review || alreadyCompleted ? [] : curriculum.openings(in: lesson)
+        // Learn cards show on every run of a lesson, replays included (they can be skipped then).
+        toLearn = lesson.review ? [] : curriculum.openings(in: lesson)
+        isReplay = alreadyCompleted
         let made = QuestionMaker.lesson(lesson, curriculum: curriculum)
         questions = made
         firstTryCount = made.count
@@ -66,6 +70,12 @@ final class LessonSession {
     func finishLearnCard() {
         guard case .learn(let i) = stage else { return }
         stage = i + 1 < toLearn.count ? .learn(i + 1) : .quiz
+    }
+
+    /// Jumps from the learn cards straight to the quiz (offered on replays).
+    func skipLearning() {
+        guard case .learn = stage else { return }
+        stage = .quiz
     }
 
     func answer(correct: Bool, answer: String, headline: String? = nil) {

@@ -9,6 +9,10 @@ struct BoardView: View {
     var wrongSquare: Square? = nil
     var onTap: ((Square) -> Void)? = nil
     var showCoordinates = true
+    /// Idea arrows drawn over the pieces (used by the "Why?" walkthrough).
+    var arrows: [(from: Square, to: Square)] = []
+    /// Squares tinted to draw the eye.
+    var highlights: [Square] = []
 
     var body: some View {
         GeometryReader { geo in
@@ -19,6 +23,14 @@ struct BoardView: View {
                         .fill(fill(for: sq))
                         .frame(width: s, height: s)
                         .position(center(sq, s))
+                }
+                ForEach(highlights, id: \.self) { sq in
+                    Circle()
+                        .fill(Theme.gold.opacity(0.45))
+                        .padding(s * 0.08)
+                        .frame(width: s, height: s)
+                        .position(center(sq, s))
+                        .transition(.opacity)
                 }
                 if showCoordinates { coordinates(s) }
 
@@ -39,6 +51,13 @@ struct BoardView: View {
                         .scaleEffect(item.square == selected ? 1.12 : 1)
                         .position(center(item.square, s))
                         .transition(.scale(scale: 0.4).combined(with: .opacity))
+                }
+
+                ForEach(Array(arrows.enumerated()), id: \.offset) { _, arrow in
+                    HintArrow(from: center(arrow.from, s), to: center(arrow.to, s), width: s * 0.14,
+                              color: Theme.goldLip.opacity(0.9))
+                        .allowsHitTesting(false)
+                        .transition(.opacity)
                 }
 
                 if let hint {
@@ -114,6 +133,7 @@ struct PieceView: View {
 
 private struct HintArrow: View {
     let from: CGPoint, to: CGPoint, width: CGFloat
+    var color: Color = Theme.green.opacity(0.85)
 
     var body: some View {
         let angle = atan2(to.y - from.y, to.x - from.x)
@@ -121,14 +141,14 @@ private struct HintArrow: View {
         let end = CGPoint(x: to.x - cos(angle) * head * 0.8, y: to.y - sin(angle) * head * 0.8)
         ZStack {
             Path { p in p.move(to: from); p.addLine(to: end) }
-                .stroke(Theme.green.opacity(0.85), style: StrokeStyle(lineWidth: width, lineCap: .round))
+                .stroke(color, style: StrokeStyle(lineWidth: width, lineCap: .round))
             Path { p in
                 p.move(to: to)
                 p.addLine(to: CGPoint(x: to.x - cos(angle - 0.5) * head, y: to.y - sin(angle - 0.5) * head))
                 p.addLine(to: CGPoint(x: to.x - cos(angle + 0.5) * head, y: to.y - sin(angle + 0.5) * head))
                 p.closeSubpath()
             }
-            .fill(Theme.green.opacity(0.85))
+            .fill(color)
         }
     }
 }

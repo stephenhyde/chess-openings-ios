@@ -36,14 +36,17 @@ struct QuestionHeader: View {
 
 struct LearnCardView: View {
     let opening: Opening
+    /// A replay of a finished lesson: the card is a refresher rather than a new opening.
+    var isRefresher = false
     let onDone: () -> Void
     @State private var shown = 0
+    @State private var showWhy = false
 
     var body: some View {
         VStack(spacing: 14) {
             VStack(alignment: .leading, spacing: 6) {
                 HStack(spacing: 8) {
-                    Text("New opening")
+                    Text(isRefresher ? "Refresher" : "New opening")
                         .font(Theme.rounded(13, .heavy))
                         .textCase(.uppercase)
                         .foregroundStyle(Theme.purple)
@@ -53,6 +56,21 @@ struct LearnCardView: View {
                         .padding(.horizontal, 7)
                         .padding(.vertical, 2)
                         .background(Capsule().fill(Theme.purple))
+                    Spacer()
+                    if opening.hasWhy {
+                        Button {
+                            Haptics.tap()
+                            showWhy = true
+                        } label: {
+                            Label("Why?", systemImage: "lightbulb.fill")
+                                .font(Theme.rounded(14, .heavy))
+                                .foregroundStyle(Theme.blueLip)
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 6)
+                                .background(Capsule().fill(Theme.blue.opacity(0.1)))
+                        }
+                        .accessibilityLabel("Why does \(opening.title) work?")
+                    }
                 }
                 Text(opening.title)
                     .font(Theme.rounded(30, .black))
@@ -85,6 +103,9 @@ struct LearnCardView: View {
                 onDone()
             }
             .buttonStyle(ChunkyButtonStyle())
+        }
+        .sheet(isPresented: $showWhy) {
+            WhySheet(opening: opening)
         }
     }
 }

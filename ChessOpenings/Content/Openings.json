@@ -489,7 +489,49 @@
         "Nc6",
         "Bc4"
       ],
-      "idea": "White's bishop aims straight at f7, the weakest square near Black's king."
+      "idea": "White's bishop aims straight at f7, the weakest square near Black's king.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Italian Game: Giuoco Piano",
+          "eco": "C50",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Two Knights Defense",
+          "eco": "C55",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Nf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Evans Gambit",
+          "eco": "C51",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "b4"
+          ]
+        }
+      ]
     },
     {
       "id": "giuoco-piano",
@@ -504,7 +546,135 @@
         "Bc4",
         "Bc5"
       ],
-      "idea": "Black copies White: both bishops stare at the other side's f-pawn. Italian for \"the quiet game\"."
+      "idea": "Black copies White: both bishops stare at the other side's f-pawn. Italian for \"the quiet game\".",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "c3",
+        "Nf6",
+        "d4"
+      ],
+      "steps": [
+        {
+          "ply": 5,
+          "san": "Bc4",
+          "note": "White's bishop aims at f7, the square only Black's king defends.",
+          "arrows": [
+            [
+              "c4",
+              "f7"
+            ]
+          ],
+          "highlights": [
+            "f7"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "Bc5",
+          "note": "Black mirrors it. This bishop aims at f2.",
+          "arrows": [
+            [
+              "c5",
+              "f2"
+            ]
+          ],
+          "highlights": [
+            "f2"
+          ]
+        },
+        {
+          "ply": 7,
+          "san": "c3",
+          "note": "White prepares d4 to build a big centre.",
+          "arrows": [
+            [
+              "d2",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 8,
+          "san": "Nf6",
+          "note": "Black counterattacks e4 before the centre arrives.",
+          "arrows": [
+            [
+              "f6",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 9,
+          "san": "d4",
+          "note": "White strikes. After exd4 cxd4 the bishop on c5 will be hit and has to move.",
+          "arrows": [
+            [
+              "d4",
+              "e5"
+            ]
+          ],
+          "highlights": [
+            "c5"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Build a centre with c3 and d4, then use the space to attack on the kingside.",
+        "black": "Hit e4 with ...Nf6 and ...d5 when possible, and keep the bishop active."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Italian Game: Evans Gambit",
+          "eco": "C51",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "b4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Giuoco Pianissimo",
+          "eco": "C50",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "d3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Classical Variation",
+          "eco": "C53",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "c3"
+          ]
+        }
+      ]
     },
     {
       "id": "two-knights",
@@ -519,7 +689,135 @@
         "Bc4",
         "Nf6"
       ],
-      "idea": "Black skips the bishop and hits White's e4 pawn right away. Livelier than the Giuoco Piano."
+      "idea": "Black skips the bishop and hits White's e4 pawn right away. Livelier than the Giuoco Piano.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Nf6",
+        "Ng5",
+        "d5",
+        "exd5",
+        "Na5"
+      ],
+      "steps": [
+        {
+          "ply": 6,
+          "san": "Nf6",
+          "note": "Black skips ...Bc5 and attacks e4 at once.",
+          "arrows": [
+            [
+              "f6",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 7,
+          "san": "Ng5",
+          "note": "White ignores e4 and lines up knight and bishop against f7.",
+          "arrows": [
+            [
+              "g5",
+              "f7"
+            ],
+            [
+              "c4",
+              "f7"
+            ]
+          ],
+          "highlights": [
+            "f7"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "d5",
+          "note": "Black blocks the bishop's line to f7 with a pawn, the main defence.",
+          "arrows": [
+            [
+              "d5",
+              "c4"
+            ]
+          ],
+          "highlights": [
+            "d5"
+          ]
+        },
+        {
+          "ply": 9,
+          "san": "exd5",
+          "note": "White takes, and the pawn on d5 shields the bishop again.",
+          "arrows": [],
+          "highlights": [
+            "d5"
+          ]
+        },
+        {
+          "ply": 10,
+          "san": "Na5",
+          "note": "Black's best is to hit the bishop, giving a pawn for quick development.",
+          "arrows": [
+            [
+              "a5",
+              "c4"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Go after f7 with Ng5, or play quietly with d3. In the sharp lines, hang on to the extra pawn.",
+        "black": "Counterattack rather than defend. ...d5 and ...Na5 give a pawn for fast, active development."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Italian Game: Two Knights Defense, Knight Attack",
+          "eco": "C57",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Nf6",
+            "Ng5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Four Knights Game: Italian Variation",
+          "eco": "C47",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Nf6",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Two Knights Defense, Modern Bishop's Opening",
+          "eco": "C55",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Nf6",
+            "d3"
+          ]
+        }
+      ]
     },
     {
       "id": "evans-gambit",
@@ -535,7 +833,130 @@
         "Bc5",
         "b4"
       ],
-      "idea": "White throws in a pawn to drag Black's bishop away, then builds a big centre with c3 and d4."
+      "idea": "White throws in a pawn to drag Black's bishop away, then builds a big centre with c3 and d4.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "b4",
+        "Bxb4",
+        "c3",
+        "Ba5",
+        "d4"
+      ],
+      "steps": [
+        {
+          "ply": 6,
+          "san": "Bc5",
+          "note": "Black's bishop comes to c5, which is exactly the piece White wants to hit.",
+          "arrows": [],
+          "highlights": [
+            "c5"
+          ]
+        },
+        {
+          "ply": 7,
+          "san": "b4",
+          "note": "White offers a pawn to pull the bishop away.",
+          "arrows": [
+            [
+              "b4",
+              "c5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 8,
+          "san": "Bxb4",
+          "note": "Black accepts the gift.",
+          "arrows": [],
+          "highlights": [
+            "b4"
+          ]
+        },
+        {
+          "ply": 9,
+          "san": "c3",
+          "note": "c3 attacks the bishop again and prepares d4.",
+          "arrows": [
+            [
+              "c3",
+              "b4"
+            ],
+            [
+              "d2",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 11,
+          "san": "d4",
+          "note": "For one pawn, White has a big centre and quick development.",
+          "arrows": [],
+          "highlights": [
+            "d4",
+            "e4"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Use the time won to open the centre, castle fast, and attack f7 and Black's king.",
+        "black": "Take the pawn, give it back when needed, and get the king safe before White's attack lands."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Italian Game: Evans Gambit Accepted",
+          "eco": "C51",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "b4",
+            "Bxb4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Evans Gambit Declined",
+          "eco": "C51",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "b4",
+            "Bb6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Evans Gambit, Fontaine Countergambit",
+          "eco": "C51",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "b4",
+            "b5"
+          ]
+        }
+      ]
     },
     {
       "id": "knight-attack",
@@ -551,7 +972,54 @@
         "Nf6",
         "Ng5"
       ],
-      "idea": "Against the Two Knights, White's knight jumps to g5 so knight and bishop gang up on f7."
+      "idea": "Against the Two Knights, White's knight jumps to g5 so knight and bishop gang up on f7.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Italian Game: Two Knights Defense, Knight Attack, Normal Variation",
+          "eco": "C57",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Nf6",
+            "Ng5",
+            "d5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Two Knights Defense, Ponziani-Steinitz Gambit",
+          "eco": "C57",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Nf6",
+            "Ng5",
+            "Nxe4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Two Knights Defense, Traxler Counterattack",
+          "eco": "C57",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Nf6",
+            "Ng5",
+            "Bc5"
+          ]
+        }
+      ]
     },
     {
       "id": "fried-liver",
@@ -571,7 +1039,114 @@
         "Nxd5",
         "Nxf7"
       ],
-      "idea": "White sacrifices the knight on f7 to drag Black's king into the open. A classic trap at club level."
+      "idea": "White sacrifices the knight on f7 to drag Black's king into the open. A classic trap at club level.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Nf6",
+        "Ng5",
+        "d5",
+        "exd5",
+        "Nxd5",
+        "Nxf7",
+        "Kxf7",
+        "Qf3+",
+        "Ke6",
+        "Nc3"
+      ],
+      "steps": [
+        {
+          "ply": 7,
+          "san": "Ng5",
+          "note": "Knight and bishop both aim at f7.",
+          "arrows": [
+            [
+              "g5",
+              "f7"
+            ],
+            [
+              "c4",
+              "f7"
+            ]
+          ],
+          "highlights": [
+            "f7"
+          ]
+        },
+        {
+          "ply": 10,
+          "san": "Nxd5",
+          "note": "Taking back with the knight is natural but risky. It stands loose on d5 and f7 is still weak.",
+          "arrows": [],
+          "highlights": [
+            "d5",
+            "f7"
+          ]
+        },
+        {
+          "ply": 11,
+          "san": "Nxf7",
+          "note": "White gives up the knight. It forks queen and rook, so Black has to take it.",
+          "arrows": [
+            [
+              "f7",
+              "d8"
+            ],
+            [
+              "f7",
+              "h8"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 13,
+          "san": "Qf3+",
+          "note": "Check, and now queen and bishop both hit the d5 knight.",
+          "arrows": [
+            [
+              "f3",
+              "f7"
+            ],
+            [
+              "c4",
+              "d5"
+            ]
+          ],
+          "highlights": [
+            "d5"
+          ]
+        },
+        {
+          "ply": 14,
+          "san": "Ke6",
+          "note": "The king has to stay next to the knight to defend it, right in the middle of the board.",
+          "arrows": [],
+          "highlights": [
+            "e6"
+          ]
+        },
+        {
+          "ply": 15,
+          "san": "Nc3",
+          "note": "One more attacker on d5. White has a dangerous attack for the piece.",
+          "arrows": [
+            [
+              "c3",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Throw everything at the exposed king. Nc3, d4 and castling open lines while the king is stuck in the centre.",
+        "black": "Avoid it with ...Na5 earlier. If already in it, defend d5 with ...Ncb4 or ...Ne7 and hope to tuck the king away."
+      },
+      "whyDraft": true
     },
     {
       "id": "ruy-lopez",
@@ -585,7 +1160,137 @@
         "Nc6",
         "Bb5"
       ],
-      "idea": "The bishop pins down the knight that guards e5. Also called the Spanish Game, and one of the oldest openings there is."
+      "idea": "The bishop pins down the knight that guards e5. Also called the Spanish Game, and one of the oldest openings there is.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O"
+      ],
+      "steps": [
+        {
+          "ply": 3,
+          "san": "Nf3",
+          "note": "White attacks the e5 pawn.",
+          "arrows": [
+            [
+              "f3",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 4,
+          "san": "Nc6",
+          "note": "Black defends it with the knight.",
+          "arrows": [
+            [
+              "c6",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 5,
+          "san": "Bb5",
+          "note": "White attacks the defender. If the knight ever disappears, e5 is weak.",
+          "arrows": [
+            [
+              "b5",
+              "c6"
+            ]
+          ],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "a6",
+          "note": "Black asks the bishop right away whether it wants to take or retreat.",
+          "arrows": [
+            [
+              "a6",
+              "b5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 7,
+          "san": "Ba4",
+          "note": "Taking on c6 doesn't win e5 yet, since Black wins it back with ...Qd4, so the bishop keeps watching c6.",
+          "arrows": [
+            [
+              "a4",
+              "c6"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 9,
+          "san": "O-O",
+          "note": "Slow, lasting pressure on e5 and Black's queenside is the story of the whole opening.",
+          "arrows": [],
+          "highlights": [
+            "e5"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Keep long-term pressure on e5, prepare c3 and d4, and slowly build an advantage.",
+        "black": "Hold e5 firmly, kick the bishop with ...a6 and ...b5, and look for active play such as ...d5."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Berlin Defense",
+          "eco": "C65",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "Nf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Morphy Defense",
+          "eco": "C70",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Schliemann Defense",
+          "eco": "C63",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "f5"
+          ]
+        }
+      ]
     },
     {
       "id": "morphy",
@@ -600,7 +1305,53 @@
         "Bb5",
         "a6"
       ],
-      "idea": "Black asks the bishop a question straight away: retreat or trade? The most popular reply to the Ruy López."
+      "idea": "Black asks the bishop a question straight away: retreat or trade? The most popular reply to the Ruy López.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Exchange Variation",
+          "eco": "C68",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Bxc6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Bird's Defense Deferred",
+          "eco": "C70",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Ba4",
+            "Nd4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Exchange Variation, Lutikov Variation",
+          "eco": "C68",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Bxc6",
+            "bxc6"
+          ]
+        }
+      ]
     },
     {
       "id": "berlin",
@@ -615,7 +1366,142 @@
         "Bb5",
         "Nf6"
       ],
-      "idea": "Black counterattacks e4 instead of worrying about the bishop. Nicknamed the Berlin Wall for how hard it is to crack."
+      "idea": "Black counterattacks e4 instead of worrying about the bishop. Nicknamed the Berlin Wall for how hard it is to crack.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "Nf6",
+        "O-O",
+        "Nxe4",
+        "d4",
+        "Nd6",
+        "Bxc6",
+        "dxc6",
+        "dxe5",
+        "Nf5",
+        "Qxd8+",
+        "Kxd8"
+      ],
+      "steps": [
+        {
+          "ply": 6,
+          "san": "Nf6",
+          "note": "Black ignores the bishop and counterattacks e4.",
+          "arrows": [
+            [
+              "f6",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 7,
+          "san": "O-O",
+          "note": "White castles and allows ...Nxe4, expecting to win the pawn back.",
+          "arrows": [],
+          "highlights": [
+            "e4"
+          ]
+        },
+        {
+          "ply": 9,
+          "san": "d4",
+          "note": "After ...Nxe4, d4 opens lines while Black's king is still in the middle.",
+          "arrows": [
+            [
+              "d4",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 10,
+          "san": "Nd6",
+          "note": "The knight retreats with a threat to the bishop on b5.",
+          "arrows": [
+            [
+              "d6",
+              "b5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 15,
+          "san": "Qxd8+",
+          "note": "After Bxc6, dxe5 and ...Nf5 the queens come off with check.",
+          "arrows": [],
+          "highlights": [
+            "d8"
+          ]
+        },
+        {
+          "ply": 16,
+          "san": "Kxd8",
+          "note": "The Berlin endgame. Black can't castle and has doubled pawns, but the two bishops make it a fortress.",
+          "arrows": [],
+          "highlights": [
+            "d8",
+            "c6",
+            "c7"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Use the kingside pawn majority and the space from e5 to press for a slow, lasting edge.",
+        "black": "Use the bishop pair, keep the king in the centre (fine with no queens), and build a solid fortress."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Berlin Defense, Anti-Berlin Variation",
+          "eco": "C65",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "Nf6",
+            "d3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Halloween Attack",
+          "eco": "C65",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "Nf6",
+            "Nxe5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Berlin Defense, Anti-Berlin Variation, Mortimer Variation",
+          "eco": "C65",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "Nf6",
+            "d3",
+            "Ne7"
+          ]
+        }
+      ]
     },
     {
       "id": "steinitz",
@@ -645,7 +1531,51 @@
         "Bb5",
         "f5"
       ],
-      "idea": "A cheeky counter-punch: Black attacks e4 with the f-pawn and plays for the initiative."
+      "idea": "A cheeky counter-punch: Black attacks e4 with the f-pawn and plays for the initiative.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Schliemann Defense, Dyckhoff Variation",
+          "eco": "C63",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "f5",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Schliemann Defense, Exchange Variation",
+          "eco": "C63",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "f5",
+            "Bxc6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Schliemann Defense, Jaenisch Gambit Accepted",
+          "eco": "C63",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "f5",
+            "exf5"
+          ]
+        }
+      ]
     },
     {
       "id": "exchange-ruy",
@@ -661,7 +1591,130 @@
         "a6",
         "Bxc6"
       ],
-      "idea": "White gives up the bishop for the knight to leave Black with doubled pawns for the endgame."
+      "idea": "White gives up the bishop for the knight to leave Black with doubled pawns for the endgame.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Bxc6",
+        "dxc6",
+        "O-O",
+        "f6",
+        "d4"
+      ],
+      "steps": [
+        {
+          "ply": 7,
+          "san": "Bxc6",
+          "note": "White gives up the bishop to damage Black's pawns.",
+          "arrows": [],
+          "highlights": [
+            "c6"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "dxc6",
+          "note": "Black takes back with the d-pawn, opening lines for the queen and the c8 bishop.",
+          "arrows": [
+            [
+              "c8",
+              "g4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 9,
+          "san": "O-O",
+          "note": "Castling sets up a real threat to take e5, since ...Qd4 to win it back would run into Re1 on the open e-file.",
+          "arrows": [],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 10,
+          "san": "f6",
+          "note": "Black shores up e5 with a pawn.",
+          "arrows": [
+            [
+              "f6",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 11,
+          "san": "d4",
+          "note": "White wants to swap the centre pawns. In the endgame White's four kingside pawns can make a passed pawn, while Black's doubled c-pawns can't.",
+          "arrows": [
+            [
+              "d4",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Trade pieces, especially queens, and head for an endgame where the healthy kingside majority makes a passed pawn.",
+        "black": "Use the bishop pair and open lines for quick, active play, and avoid simple endgames."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Exchange Variation, Lutikov Variation",
+          "eco": "C68",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Bxc6",
+            "bxc6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Exchange Variation, Keres Variation",
+          "eco": "C68",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Bxc6",
+            "dxc6",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Exchange Variation, Normal Variation",
+          "eco": "C69",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Bxc6",
+            "dxc6",
+            "O-O"
+          ]
+        }
+      ]
     },
     {
       "id": "pianissimo",
@@ -677,7 +1730,40 @@
         "Bc5",
         "d3"
       ],
-      "idea": "The \"very quiet\" Italian. White plays d3, builds slowly and saves the fight for later. Hugely popular with top players."
+      "idea": "The \"very quiet\" Italian. White plays d3, builds slowly and saves the fight for later. Hugely popular with top players.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Italian Game: Giuoco Pianissimo, Lucchini Gambit",
+          "eco": "C50",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "d3",
+            "f5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Italian Game: Giuoco Pianissimo, Italian Four Knights Variation",
+          "eco": "C50",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bc4",
+            "Bc5",
+            "d3",
+            "Nf6",
+            "Nc3"
+          ]
+        }
+      ]
     },
     {
       "id": "closed-ruy",
@@ -696,7 +1782,63 @@
         "O-O",
         "Be7"
       ],
-      "idea": "Both sides develop calmly and get ready to castle. The main road of the Spanish, played for centuries."
+      "idea": "Both sides develop calmly and get ready to castle. The main road of the Spanish, played for centuries.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Closed, Center Attack",
+          "eco": "C84",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Ba4",
+            "Nf6",
+            "O-O",
+            "Be7",
+            "d4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Closed, Delayed Exchange",
+          "eco": "C85",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Ba4",
+            "Nf6",
+            "O-O",
+            "Be7",
+            "Bxc6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Closed, Martinez Variation",
+          "eco": "C84",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Ba4",
+            "Nf6",
+            "O-O",
+            "Be7",
+            "d3"
+          ]
+        }
+      ]
     },
     {
       "id": "marshall",
@@ -721,7 +1863,131 @@
         "c3",
         "d5"
       ],
-      "idea": "Black gives up a pawn with d5 for a fierce attack on White's king. Prepared at home and feared at every level."
+      "idea": "Black gives up a pawn with d5 for a fierce attack on White's king. Prepared at home and feared at every level.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O",
+        "Be7",
+        "Re1",
+        "b5",
+        "Bb3",
+        "O-O",
+        "c3",
+        "d5",
+        "exd5",
+        "Nxd5",
+        "Nxe5",
+        "Nxe5",
+        "Rxe5",
+        "c6"
+      ],
+      "steps": [
+        {
+          "ply": 15,
+          "san": "c3",
+          "note": "White prepares d4, the usual slow plan of the Closed Ruy López.",
+          "arrows": [
+            [
+              "d2",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 16,
+          "san": "d5",
+          "note": "Black gives up a pawn to open lines towards White's king.",
+          "arrows": [
+            [
+              "d5",
+              "e4"
+            ]
+          ],
+          "highlights": [
+            "d5"
+          ]
+        },
+        {
+          "ply": 17,
+          "san": "exd5",
+          "note": "White accepts the gambit.",
+          "arrows": [],
+          "highlights": [
+            "d5"
+          ]
+        },
+        {
+          "ply": 19,
+          "san": "Nxe5",
+          "note": "White grabs the e5 pawn as well.",
+          "arrows": [],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 21,
+          "san": "Rxe5",
+          "note": "White is a pawn up, but the rook has wandered off and the kingside is short of defenders.",
+          "arrows": [],
+          "highlights": [
+            "e5",
+            "g1"
+          ]
+        },
+        {
+          "ply": 22,
+          "san": "c6",
+          "note": "Black guards the d5 knight. Next come ...Bd6, ...Qh4 and ...Bg4, all aimed at White's king.",
+          "arrows": [
+            [
+              "e7",
+              "d6"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Keep the extra pawn, bring pieces back to defend (d4, Re1, Be3, Nd2), and survive the attack.",
+        "black": "Throw pieces at the king with ...Bd6, ...Qh4 and ...Bg4. The pawn is the price of the attack."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Marshall Attack, Steiner Variation",
+          "eco": "C89",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Ba4",
+            "Nf6",
+            "O-O",
+            "Be7",
+            "Re1",
+            "b5",
+            "Bb3",
+            "O-O",
+            "c3",
+            "d5",
+            "exd5",
+            "e4"
+          ]
+        }
+      ]
     },
     {
       "id": "kings-knight",
@@ -733,7 +1999,42 @@
         "e5",
         "Nf3"
       ],
-      "idea": "White develops a knight and attacks e5 at once. The most natural start after 1. e4 e5."
+      "idea": "White develops a knight and attacks e5 at once. The most natural start after 1. e4 e5.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Elephant Gambit",
+          "eco": "C40",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "d5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Latvian Gambit",
+          "eco": "C40",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "f5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Petrov's Defense",
+          "eco": "C42",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nf6"
+          ]
+        }
+      ]
     },
     {
       "id": "petrov",
@@ -746,7 +2047,128 @@
         "Nf3",
         "Nf6"
       ],
-      "idea": "Black ignores the threat to e5 and attacks e4 straight back. Solid and symmetrical, also called the Russian Game."
+      "idea": "Black ignores the threat to e5 and attacks e4 straight back. Solid and symmetrical, also called the Russian Game.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nf6",
+        "Nxe5",
+        "d6",
+        "Nf3",
+        "Nxe4"
+      ],
+      "steps": [
+        {
+          "ply": 3,
+          "san": "Nf3",
+          "note": "White's knight attacks the e5 pawn straight away.",
+          "arrows": [
+            [
+              "f3",
+              "e5"
+            ]
+          ],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 4,
+          "san": "Nf6",
+          "note": "Instead of defending e5, Black counterattacks e4. The position is a mirror image.",
+          "arrows": [
+            [
+              "f6",
+              "e4"
+            ]
+          ],
+          "highlights": [
+            "e4"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "Nxe5",
+          "note": "White grabs the pawn. Copying with ...Nxe4 right now is a known mistake, because Qe2 hits the knight on the open e-file.",
+          "arrows": [
+            [
+              "d1",
+              "e2"
+            ]
+          ],
+          "highlights": [
+            "e4"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "d6",
+          "note": "So Black first kicks the knight away from e5.",
+          "arrows": [
+            [
+              "d6",
+              "e5"
+            ]
+          ],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "Nxe4",
+          "note": "Now Black takes back the pawn. Material is level and the position is very solid.",
+          "arrows": [],
+          "highlights": [
+            "e4"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Develop quickly, castle, and use d4 and c4 to push the knight on e4 away and gain space.",
+        "black": "Stay solid and symmetrical, trade pieces, and head for an equal, low-risk middlegame."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Petrov's Defense: Stafford Gambit",
+          "eco": "C42",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nf6",
+            "Nxe5",
+            "Nc6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Petrov's Defense: Italian Variation",
+          "eco": "C42",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nf6",
+            "Bc4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Petrov's Defense: Modern Attack",
+          "eco": "C43",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nf6",
+            "d4"
+          ]
+        }
+      ]
     },
     {
       "id": "philidor",
@@ -759,7 +2181,48 @@
         "Nf3",
         "d6"
       ],
-      "idea": "Black guards e5 with a pawn instead of a knight. Sturdy but a little passive."
+      "idea": "Black guards e5 with a pawn instead of a knight. Sturdy but a little passive.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Philidor Defense: Exchange Variation",
+          "eco": "C41",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "d6",
+            "d4",
+            "exd4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Philidor Defense: Hanham Variation",
+          "eco": "C41",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "d6",
+            "d4",
+            "Nd7"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Philidor Defense: Lopez Countergambit",
+          "eco": "C41",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "d6",
+            "Bc4",
+            "f5"
+          ]
+        }
+      ]
     },
     {
       "id": "scotch",
@@ -773,7 +2236,116 @@
         "Nc6",
         "d4"
       ],
-      "idea": "White strikes in the centre with d4 straight away, opening the position early."
+      "idea": "White strikes in the centre with d4 straight away, opening the position early.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "d4",
+        "exd4",
+        "Nxd4"
+      ],
+      "steps": [
+        {
+          "ply": 4,
+          "san": "Nc6",
+          "note": "Black defends the e5 pawn with the knight.",
+          "arrows": [
+            [
+              "c6",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 5,
+          "san": "d4",
+          "note": "White strikes in the centre at once instead of building up slowly.",
+          "arrows": [
+            [
+              "d4",
+              "e5"
+            ]
+          ],
+          "highlights": [
+            "d4"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "exd4",
+          "note": "Black takes. Holding e5 is awkward because it is attacked twice.",
+          "arrows": [],
+          "highlights": [
+            "d4"
+          ]
+        },
+        {
+          "ply": 7,
+          "san": "Nxd4",
+          "note": "White recaptures and owns the centre, with a pawn on e4 and nothing of Black's in the middle.",
+          "arrows": [
+            [
+              "d4",
+              "c6"
+            ]
+          ],
+          "highlights": [
+            "e4",
+            "d4"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Use the open centre and the e4 pawn for fast development with Nc3, Be3 or Bc4, and castling.",
+        "black": "Hit the d4 knight with ...Bc5 or ...Nf6 and challenge e4 so White's space doesn't last."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Scotch Game: Lolli Variation",
+          "eco": "C44",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "Nxd4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Scotch Game: Göring Gambit",
+          "eco": "C44",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "exd4",
+            "c3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Scotch Game: Relfsson Gambit",
+          "eco": "C44",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "exd4",
+            "Bb5"
+          ]
+        }
+      ]
     },
     {
       "id": "scotch-classical",
@@ -790,7 +2362,59 @@
         "Nxd4",
         "Bc5"
       ],
-      "idea": "After the pawn trade, Black's bishop jumps to c5 to pressure White's centralised knight."
+      "idea": "After the pawn trade, Black's bishop jumps to c5 to pressure White's centralised knight.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Scotch Game: Potter Variation",
+          "eco": "C45",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "exd4",
+            "Nxd4",
+            "Bc5",
+            "Nb3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Scotch Game: Classical Variation, Intermezzo Variation",
+          "eco": "C45",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "exd4",
+            "Nxd4",
+            "Bc5",
+            "Nxc6",
+            "Qf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Scotch Game: Romanishin Variation",
+          "eco": "C45",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "exd4",
+            "Nxd4",
+            "Bc5",
+            "Nb3",
+            "Bb4+"
+          ]
+        }
+      ]
     },
     {
       "id": "four-knights",
@@ -805,7 +2429,64 @@
         "Nc3",
         "Nf6"
       ],
-      "idea": "Both sides bring out both knights before anything else. Simple, classical development."
+      "idea": "Both sides bring out both knights before anything else. Simple, classical development.",
+      "transpositions": [
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nf6",
+            "Nc3",
+            "Nc6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Four Knights Game: Glek System",
+          "eco": "C47",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Nc3",
+            "Nf6",
+            "g3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Four Knights Game: Gunsberg Variation",
+          "eco": "C47",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Nc3",
+            "Nf6",
+            "a3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Four Knights Game: Halloween Gambit",
+          "eco": "C47",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Nc3",
+            "Nf6",
+            "Nxe5"
+          ]
+        }
+      ]
     },
     {
       "id": "vienna",
@@ -817,7 +2498,43 @@
         "e5",
         "Nc3"
       ],
-      "idea": "White plays Nc3 before Nf3, keeping the f-pawn free to push to f4 later."
+      "idea": "White plays Nc3 before Nf3, keeping the f-pawn free to push to f4 later.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Vienna Game: Vienna Gambit",
+          "eco": "C29",
+          "moves": [
+            "e4",
+            "e5",
+            "Nc3",
+            "Nf6",
+            "f4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Vienna Game: Anderssen Defense",
+          "eco": "C25",
+          "moves": [
+            "e4",
+            "e5",
+            "Nc3",
+            "Bc5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Vienna Game: Falkbeer Variation",
+          "eco": "C26",
+          "moves": [
+            "e4",
+            "e5",
+            "Nc3",
+            "Nf6"
+          ]
+        }
+      ]
     },
     {
       "id": "bishops-opening",
@@ -829,7 +2546,42 @@
         "e5",
         "Bc4"
       ],
-      "idea": "White's bishop goes to c4 before the knight, eyeing f7 and keeping options open."
+      "idea": "White's bishop goes to c4 before the knight, eyeing f7 and keeping options open.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Bishop's Opening: Berlin Defense",
+          "eco": "C24",
+          "moves": [
+            "e4",
+            "e5",
+            "Bc4",
+            "Nf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Bishop's Opening: Boi Variation",
+          "eco": "C23",
+          "moves": [
+            "e4",
+            "e5",
+            "Bc4",
+            "Bc5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Bishop's Opening: Calabrese Countergambit",
+          "eco": "C23",
+          "moves": [
+            "e4",
+            "e5",
+            "Bc4",
+            "f5"
+          ]
+        }
+      ]
     },
     {
       "id": "ponziani",
@@ -843,7 +2595,119 @@
         "Nc6",
         "c3"
       ],
-      "idea": "White prepares d4 with c3, aiming for a big pawn centre. Rare but tricky."
+      "idea": "White prepares d4 with c3, aiming for a big pawn centre. Rare but tricky.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "c3",
+        "Nf6",
+        "d4",
+        "Nxe4"
+      ],
+      "steps": [
+        {
+          "ply": 5,
+          "san": "c3",
+          "note": "A quiet pawn move with a plan. It prepares d4, so a pawn can recapture there.",
+          "arrows": [
+            [
+              "d2",
+              "d4"
+            ]
+          ],
+          "highlights": [
+            "c3"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "Nf6",
+          "note": "Black uses the moment to attack e4. The c3 pawn has taken the knight's best square for defending it.",
+          "arrows": [
+            [
+              "f6",
+              "e4"
+            ]
+          ],
+          "highlights": [
+            "c3"
+          ]
+        },
+        {
+          "ply": 7,
+          "san": "d4",
+          "note": "White carries on with the plan and ignores the threat.",
+          "arrows": [
+            [
+              "d4",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 8,
+          "san": "Nxe4",
+          "note": "Black grabs the pawn. In this sharp line White hopes d5 will chase Black's knights around.",
+          "arrows": [
+            [
+              "d4",
+              "d5"
+            ]
+          ],
+          "highlights": [
+            "e4"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Build a full pawn centre with c3 and d4, then gain space with d5 while the knight sits on c6.",
+        "black": "Strike back fast with ...Nf6 or ...d5 before the centre settles, since c3 slowed White's development."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Ponziani Opening: Jaenisch Counterattack",
+          "eco": "C44",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "c3",
+            "Nf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ponziani Opening: Ponziani Countergambit",
+          "eco": "C44",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "c3",
+            "f5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ponziani Opening: Romanishin Variation",
+          "eco": "C44",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "c3",
+            "Be7"
+          ]
+        }
+      ]
     },
     {
       "id": "scandinavian",
@@ -854,7 +2718,109 @@
         "e4",
         "d5"
       ],
-      "idea": "Black challenges e4 with d5 on move one, often bringing the queen out early to recapture."
+      "idea": "Black challenges e4 with d5 on move one, often bringing the queen out early to recapture.",
+      "walk": [
+        "e4",
+        "d5",
+        "exd5",
+        "Qxd5",
+        "Nc3",
+        "Qa5"
+      ],
+      "steps": [
+        {
+          "ply": 2,
+          "san": "d5",
+          "note": "Black hits the e4 pawn on move one.",
+          "arrows": [
+            [
+              "d5",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 3,
+          "san": "exd5",
+          "note": "White takes. Black now has to win the d5 pawn back.",
+          "arrows": [],
+          "highlights": [
+            "d5"
+          ]
+        },
+        {
+          "ply": 4,
+          "san": "Qxd5",
+          "note": "Black recaptures with the queen, which comes out very early.",
+          "arrows": [],
+          "highlights": [
+            "d5"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "Nc3",
+          "note": "White develops and kicks the queen at the same time.",
+          "arrows": [
+            [
+              "c3",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 6,
+          "san": "Qa5",
+          "note": "The queen steps aside to a5, out of the way of White's pieces but still eyeing c3.",
+          "arrows": [
+            [
+              "a5",
+              "c3"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Develop with gain of time against the queen (Nc3, Nf3, d4, Bc4) and use the lead in development.",
+        "black": "Get the light bishop out to f5 or g4, play ...c6 and ...e6, and reach a solid position with no weaknesses."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Scandinavian Defense: Zilbermints Gambit",
+          "eco": "B01",
+          "moves": [
+            "e4",
+            "d5",
+            "b4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Zukertort Opening: Tennison Gambit",
+          "eco": "A06",
+          "moves": [
+            "e4",
+            "d5",
+            "Nf3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Scandinavian Defense: Blackburne-Kloosterboer Gambit",
+          "eco": "B01",
+          "moves": [
+            "e4",
+            "d5",
+            "exd5",
+            "c6"
+          ]
+        }
+      ]
     },
     {
       "id": "alekhine",
@@ -865,7 +2831,40 @@
         "e4",
         "Nf6"
       ],
-      "idea": "Black's knight provokes White's pawns forward, planning to attack the big centre later."
+      "idea": "Black's knight provokes White's pawns forward, planning to attack the big centre later.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Alekhine Defense: Krejcik Variation",
+          "eco": "B02",
+          "moves": [
+            "e4",
+            "Nf6",
+            "Bc4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Alekhine Defense: Maróczy Variation",
+          "eco": "B02",
+          "moves": [
+            "e4",
+            "Nf6",
+            "d3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Alekhine Defense: Brooklyn Variation",
+          "eco": "B02",
+          "moves": [
+            "e4",
+            "Nf6",
+            "e5",
+            "Ng8"
+          ]
+        }
+      ]
     },
     {
       "id": "pirc",
@@ -876,7 +2875,39 @@
         "e4",
         "d6"
       ],
-      "idea": "Black lets White build a centre, then fianchettoes the bishop to undermine it."
+      "idea": "Black lets White build a centre, then fianchettoes the bishop to undermine it.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Rat Defense: Harmonist",
+          "eco": "B00",
+          "moves": [
+            "e4",
+            "d6",
+            "f4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Rat Defense: Petruccioli Attack",
+          "eco": "B00",
+          "moves": [
+            "e4",
+            "d6",
+            "h4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Rat Defense: Spike Attack",
+          "eco": "B00",
+          "moves": [
+            "e4",
+            "d6",
+            "g4"
+          ]
+        }
+      ]
     },
     {
       "id": "sicilian",
@@ -887,7 +2918,99 @@
         "e4",
         "c5"
       ],
-      "idea": "Black answers 1. e4 with c5, fighting for d4 from the side. The most popular and combative reply to e4."
+      "idea": "Black answers 1. e4 with c5, fighting for d4 from the side. The most popular and combative reply to e4.",
+      "walk": [
+        "e4",
+        "c5",
+        "Nf3",
+        "d6",
+        "d4",
+        "cxd4",
+        "Nxd4"
+      ],
+      "steps": [
+        {
+          "ply": 2,
+          "san": "c5",
+          "note": "Black fights for d4 from the side instead of copying with ...e5.",
+          "arrows": [
+            [
+              "c5",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 5,
+          "san": "d4",
+          "note": "White opens the centre.",
+          "arrows": [
+            [
+              "d4",
+              "c5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 6,
+          "san": "cxd4",
+          "note": "Black swaps a side pawn for White's centre pawn.",
+          "arrows": [],
+          "highlights": [
+            "d4"
+          ]
+        },
+        {
+          "ply": 7,
+          "san": "Nxd4",
+          "note": "Black has two centre pawns to White's one and a half-open c-file. White is ahead in development.",
+          "arrows": [],
+          "highlights": [
+            "d6",
+            "e7",
+            "e4"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Use the lead in development and attack on the kingside, often with f4, f3 and g4, or castling long.",
+        "black": "Use the half-open c-file and the extra centre pawn for queenside play and a good endgame."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Alapin Variation",
+          "eco": "B22",
+          "moves": [
+            "e4",
+            "c5",
+            "c3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Closed",
+          "eco": "B23",
+          "moves": [
+            "e4",
+            "c5",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Smith-Morra Gambit",
+          "eco": "B21",
+          "moves": [
+            "e4",
+            "c5",
+            "d4"
+          ]
+        }
+      ]
     },
     {
       "id": "open-sicilian",
@@ -901,7 +3024,22 @@
         "Nc6",
         "d4"
       ],
-      "idea": "White plays d4 to open the centre, trading a central pawn for Black's c-pawn."
+      "idea": "White plays d4 to open the centre, trading a central pawn for Black's c-pawn.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Franco-Sicilian Variation",
+          "eco": "B32",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "e6"
+          ]
+        }
+      ]
     },
     {
       "id": "alapin",
@@ -932,7 +3070,134 @@
         "Nc3",
         "a6"
       ],
-      "idea": "Black's a6 keeps White's pieces off b5 and prepares queenside play. A favourite of world champions."
+      "idea": "Black's a6 keeps White's pieces off b5 and prepares queenside play. A favourite of world champions.",
+      "steps": [
+        {
+          "ply": 6,
+          "san": "cxd4",
+          "note": "Black swaps the c-pawn for White's d-pawn.",
+          "arrows": [],
+          "highlights": [
+            "d4"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "Nf6",
+          "note": "Black attacks e4, so White has to defend it with the knight from c3.",
+          "arrows": [
+            [
+              "f6",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 9,
+          "san": "Nc3",
+          "note": "Done. The knight guards e4.",
+          "arrows": [
+            [
+              "c3",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 10,
+          "san": "a6",
+          "note": "The Najdorf move keeps White's pieces off b5 and prepares ...e5 or ...b5.",
+          "arrows": [
+            [
+              "a6",
+              "b5"
+            ]
+          ],
+          "highlights": [
+            "b5"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Attack hard with Bg5, or Be3, f3 and g4, or play quietly with Be2 and castling.",
+        "black": "Play ...e5 or ...e6, then ...b5 and ...Bb7, and counterattack on the queenside and the c-file."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nf6",
+            "Nc3",
+            "d6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "a6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Najdorf Variation, Adams Attack",
+          "eco": "B90",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "d6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "a6",
+            "h3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Najdorf Variation, Amsterdam Variation",
+          "eco": "B93",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "d6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "a6",
+            "f4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Najdorf Variation, Dekker Gambit",
+          "eco": "B90",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "d6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "a6",
+            "g4"
+          ]
+        }
+      ]
     },
     {
       "id": "dragon",
@@ -951,7 +3216,80 @@
         "Nc3",
         "g6"
       ],
-      "idea": "Black fianchettoes the bishop on g7, where it breathes fire down the long diagonal."
+      "idea": "Black fianchettoes the bishop on g7, where it breathes fire down the long diagonal.",
+      "transpositions": [
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "g6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "d6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Dragon Variation, Classical Variation",
+          "eco": "B70",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "d6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "g6",
+            "Be2"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Dragon Variation, Fianchetto Variation",
+          "eco": "B70",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "d6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "g6",
+            "g3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Dragon Variation, Levenfish Variation",
+          "eco": "B71",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "d6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "g6",
+            "f4"
+          ]
+        }
+      ]
     },
     {
       "id": "scheveningen",
@@ -970,7 +3308,63 @@
         "Nc3",
         "d6"
       ],
-      "idea": "Black sets up a small pawn centre on e6 and d6, flexible and hard to break."
+      "idea": "Black sets up a small pawn centre on e6 and d6, flexible and hard to break.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Scheveningen Variation, Classical Variation",
+          "eco": "B83",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "d6",
+            "Be2"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Scheveningen Variation, Fianchetto Variation",
+          "eco": "B80",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "d6",
+            "g3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Scheveningen Variation, Keres Attack",
+          "eco": "B81",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "d6",
+            "g4"
+          ]
+        }
+      ]
     },
     {
       "id": "taimanov",
@@ -987,7 +3381,59 @@
         "Nxd4",
         "Nc6"
       ],
-      "idea": "Black develops the knight to c6 and keeps the d-pawn back, staying flexible."
+      "idea": "Black develops the knight to c6 and keeps the d-pawn back, staying flexible.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Taimanov Variation, Szén Variation",
+          "eco": "B44",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nc6",
+            "Nb5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Four Knights Variation",
+          "eco": "B45",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nc6",
+            "Nc3",
+            "Nf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Taimanov Variation, Bastrikov Variation",
+          "eco": "B47",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nc6",
+            "Nc3",
+            "Qc7"
+          ]
+        }
+      ]
     },
     {
       "id": "accelerated-dragon",
@@ -1004,7 +3450,57 @@
         "Nxd4",
         "g6"
       ],
-      "idea": "A Dragon setup without d6 first, so Black can later push d5 in one move."
+      "idea": "A Dragon setup without d6 first, so Black can later push d5 in one move.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Accelerated Dragon, Exchange Variation",
+          "eco": "B34",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "g6",
+            "Nxc6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Accelerated Dragon, Maróczy Bind",
+          "eco": "B36",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "g6",
+            "c4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Accelerated Dragon, Modern Variation",
+          "eco": "B34",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "g6",
+            "Nc3"
+          ]
+        }
+      ]
     },
     {
       "id": "sveshnikov",
@@ -1029,7 +3525,33 @@
         "Na3",
         "b5"
       ],
-      "idea": "Black plays e5 and accepts a hole on d5 in return for active pieces and space."
+      "idea": "Black plays e5 and accepts a hole on d5 in return for active pieces and space.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation, Chelyabinsk Variation",
+          "eco": "B33",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nc6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "Nf6",
+            "Nc3",
+            "e5",
+            "Ndb5",
+            "d6",
+            "Bg5",
+            "a6",
+            "Na3",
+            "b5",
+            "Nd5"
+          ]
+        }
+      ]
     },
     {
       "id": "closed-sicilian",
@@ -1041,7 +3563,44 @@
         "c5",
         "Nc3"
       ],
-      "idea": "White plays Nc3 and keeps the centre closed, often attacking later on the kingside."
+      "idea": "White plays Nc3 and keeps the centre closed, often attacking later on the kingside.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Grand Prix Attack",
+          "eco": "B23",
+          "moves": [
+            "e4",
+            "c5",
+            "Nc3",
+            "Nc6",
+            "f4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Closed, Traditional",
+          "eco": "B23",
+          "moves": [
+            "e4",
+            "c5",
+            "Nc3",
+            "Nc6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Closed, Chameleon Variation",
+          "eco": "B23",
+          "moves": [
+            "e4",
+            "c5",
+            "Nc3",
+            "Nc6",
+            "Nge2"
+          ]
+        }
+      ]
     },
     {
       "id": "rossolimo",
@@ -1055,7 +3614,49 @@
         "Nc6",
         "Bb5"
       ],
-      "idea": "White's bishop pins the c6 knight, often trading it to damage Black's pawns."
+      "idea": "White's bishop pins the c6 knight, often trading it to damage Black's pawns.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Brooklyn Retreat Defense",
+          "eco": "B30",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "Nb8"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation",
+          "eco": "B31",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "g6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, San Francisco Gambit",
+          "eco": "B30",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "Na5",
+            "b4"
+          ]
+        }
+      ]
     },
     {
       "id": "smith-morra",
@@ -1067,7 +3668,96 @@
         "c5",
         "d4"
       ],
-      "idea": "White gives up a pawn with d4 and c3 for fast development and open lines."
+      "idea": "White gives up a pawn with d4 and c3 for fast development and open lines.",
+      "walk": [
+        "e4",
+        "c5",
+        "d4",
+        "cxd4",
+        "c3",
+        "dxc3",
+        "Nxc3"
+      ],
+      "steps": [
+        {
+          "ply": 3,
+          "san": "d4",
+          "note": "White offers the d-pawn right away.",
+          "arrows": [
+            [
+              "d4",
+              "c5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 4,
+          "san": "cxd4",
+          "note": "Black takes.",
+          "arrows": [],
+          "highlights": [
+            "d4"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "c3",
+          "note": "And White offers a second pawn to open lines fast.",
+          "arrows": [
+            [
+              "c3",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 7,
+          "san": "Nxc3",
+          "note": "For one pawn, White has a big lead in development and open c- and d-files.",
+          "arrows": [
+            [
+              "f1",
+              "c4"
+            ]
+          ],
+          "highlights": [
+            "c3"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Develop fast with Bc4, Nf3, castling, Qe2 and Rd1, and pressure f7 and the d-file.",
+        "black": "Accept, develop carefully with ...e6, ...d6 and ...Nf6, and give the pawn back if needed."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Halasz Gambit",
+          "eco": "B21",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "f4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Morphy Gambit",
+          "eco": "B21",
+          "moves": [
+            "e4",
+            "c5",
+            "d4",
+            "cxd4",
+            "Nf3"
+          ]
+        }
+      ]
     },
     {
       "id": "french",
@@ -1078,7 +3768,39 @@
         "e4",
         "e6"
       ],
-      "idea": "Black plays e6, then d5 to challenge the centre. Solid, but the light bishop can get stuck."
+      "idea": "Black plays e6, then d5 to challenge the centre. Solid, but the light bishop can get stuck.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "French Defense: Banzai-Leong Gambit",
+          "eco": "C00",
+          "moves": [
+            "e4",
+            "e6",
+            "b4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Bird Invitation",
+          "eco": "C00",
+          "moves": [
+            "e4",
+            "e6",
+            "Bb5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Chigorin Variation",
+          "eco": "C00",
+          "moves": [
+            "e4",
+            "e6",
+            "Qe2"
+          ]
+        }
+      ]
     },
     {
       "id": "french-advance",
@@ -1092,7 +3814,130 @@
         "d5",
         "e5"
       ],
-      "idea": "White pushes e5 to grab space; Black hits back at the pawn chain with c5."
+      "idea": "White pushes e5 to grab space; Black hits back at the pawn chain with c5.",
+      "walk": [
+        "e4",
+        "e6",
+        "d4",
+        "d5",
+        "e5",
+        "c5",
+        "c3",
+        "Nc6",
+        "Nf3",
+        "Qb6"
+      ],
+      "steps": [
+        {
+          "ply": 2,
+          "san": "e6",
+          "note": "Black prepares ...d5 and will back it up with a pawn.",
+          "arrows": [
+            [
+              "e6",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 5,
+          "san": "e5",
+          "note": "White grabs space and cramps Black's kingside.",
+          "arrows": [],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "c5",
+          "note": "Black attacks the base of White's pawn chain at d4.",
+          "arrows": [
+            [
+              "c5",
+              "d4"
+            ]
+          ],
+          "highlights": [
+            "d4"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "Nc6",
+          "note": "More pressure on d4.",
+          "arrows": [
+            [
+              "c6",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 10,
+          "san": "Qb6",
+          "note": "The queen hits b2 and lines up behind the c5 pawn, ready to add to d4.",
+          "arrows": [
+            [
+              "b6",
+              "b2"
+            ]
+          ],
+          "highlights": [
+            "d4"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Keep the d4–e5 chain solid and use the space for a kingside attack.",
+        "black": "Attack the base of the chain with ...c5, ...Nc6 and ...Qb6, and later ...f6."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "French Defense: Advance Variation, Extended Bishop Swap",
+          "eco": "C02",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "e5",
+            "Bd7"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Advance Variation, Frenkel Gambit",
+          "eco": "C02",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "e5",
+            "c5",
+            "b4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Advance Variation, Nimzowitsch Attack",
+          "eco": "C02",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "e5",
+            "c5",
+            "Qg4"
+          ]
+        }
+      ]
     },
     {
       "id": "french-exchange",
@@ -1106,7 +3951,23 @@
         "d5",
         "exd5"
       ],
-      "idea": "White trades on d5, leading to a symmetrical and quieter position."
+      "idea": "White trades on d5, leading to a symmetrical and quieter position.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "French Defense: Exchange Variation, Monte Carlo Variation",
+          "eco": "C01",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "exd5",
+            "exd5",
+            "c4"
+          ]
+        }
+      ]
     },
     {
       "id": "winawer",
@@ -1121,7 +3982,51 @@
         "Nc3",
         "Bb4"
       ],
-      "idea": "Black pins White's knight with Bb4, often giving up the bishop to wreck White's pawns."
+      "idea": "Black pins White's knight with Bb4, often giving up the bishop to wreck White's pawns.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "French Defense: Winawer Variation, Advance Variation",
+          "eco": "C16",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nc3",
+            "Bb4",
+            "e5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Winawer Variation, Alekhine-Maróczy Gambit",
+          "eco": "C15",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nc3",
+            "Bb4",
+            "Ne2"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Winawer Variation, Delayed Exchange Variation",
+          "eco": "C15",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nc3",
+            "Bb4",
+            "exd5"
+          ]
+        }
+      ]
     },
     {
       "id": "french-classical",
@@ -1136,7 +4041,64 @@
         "Nc3",
         "Nf6"
       ],
-      "idea": "Black develops the knight to f6 and adds pressure to e4."
+      "idea": "Black develops the knight to f6 and adds pressure to e4.",
+      "transpositions": [
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "e4",
+            "e6",
+            "Nc3",
+            "d5",
+            "d4",
+            "Nf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Classical Variation, Delayed Exchange Variation",
+          "eco": "C11",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nc3",
+            "Nf6",
+            "exd5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Classical Variation, Steinitz Variation",
+          "eco": "C11",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nc3",
+            "Nf6",
+            "e5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Classical Variation, Swiss Variation",
+          "eco": "C11",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nc3",
+            "Nf6",
+            "Bd3"
+          ]
+        }
+      ]
     },
     {
       "id": "french-tarrasch",
@@ -1150,7 +4112,48 @@
         "d5",
         "Nd2"
       ],
-      "idea": "White's knight goes to d2 to avoid the Winawer pin and keep c3 free for a pawn."
+      "idea": "White's knight goes to d2 to avoid the Winawer pin and keep c3 free for a pawn.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "French Defense: Tarrasch Variation, Closed Variation",
+          "eco": "C05",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nd2",
+            "Nf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Tarrasch Variation, Guimard Defense",
+          "eco": "C03",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nd2",
+            "Nc6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "French Defense: Tarrasch Variation, Haberditz Variation",
+          "eco": "C03",
+          "moves": [
+            "e4",
+            "e6",
+            "d4",
+            "d5",
+            "Nd2",
+            "f5"
+          ]
+        }
+      ]
     },
     {
       "id": "caro-kann",
@@ -1161,7 +4164,39 @@
         "e4",
         "c6"
       ],
-      "idea": "Black plays c6 to support d5, keeping the light bishop free, unlike in the French."
+      "idea": "Black plays c6 to support d5, keeping the light bishop free, unlike in the French.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Accelerated Panov Attack",
+          "eco": "B10",
+          "moves": [
+            "e4",
+            "c6",
+            "c4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Breyer Variation",
+          "eco": "B10",
+          "moves": [
+            "e4",
+            "c6",
+            "d3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Euwe Attack",
+          "eco": "B10",
+          "moves": [
+            "e4",
+            "c6",
+            "b3"
+          ]
+        }
+      ]
     },
     {
       "id": "caro-advance",
@@ -1175,7 +4210,50 @@
         "d5",
         "e5"
       ],
-      "idea": "White pushes e5 for space; Black usually develops the bishop to f5 before e6."
+      "idea": "White pushes e5 for space; Black usually develops the bishop to f5 before e6.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Advance Variation, Botvinnik-Carls Defense",
+          "eco": "B12",
+          "moves": [
+            "e4",
+            "c6",
+            "d4",
+            "d5",
+            "e5",
+            "c5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Advance Variation, Bayonet Attack",
+          "eco": "B12",
+          "moves": [
+            "e4",
+            "c6",
+            "d4",
+            "d5",
+            "e5",
+            "Bf5",
+            "g4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Advance Variation, Bronstein Variation",
+          "eco": "B12",
+          "moves": [
+            "e4",
+            "c6",
+            "d4",
+            "d5",
+            "e5",
+            "Bf5",
+            "Ne2"
+          ]
+        }
+      ]
     },
     {
       "id": "caro-exchange",
@@ -1189,7 +4267,37 @@
         "d5",
         "exd5"
       ],
-      "idea": "White trades on d5 for a symmetrical pawn structure and easy development."
+      "idea": "White trades on d5 for a symmetrical pawn structure and easy development.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Panov Attack",
+          "eco": "B13",
+          "moves": [
+            "e4",
+            "c6",
+            "d4",
+            "d5",
+            "exd5",
+            "cxd5",
+            "c4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Exchange Variation, Bulla Attack",
+          "eco": "B13",
+          "moves": [
+            "e4",
+            "c6",
+            "d4",
+            "d5",
+            "exd5",
+            "cxd5",
+            "g4"
+          ]
+        }
+      ]
     },
     {
       "id": "caro-classical",
@@ -1206,7 +4314,59 @@
         "Nxe4",
         "Bf5"
       ],
-      "idea": "Black takes on e4 and develops the bishop to f5, hitting White's knight."
+      "idea": "Black takes on e4 and develops the bishop to f5, hitting White's knight.",
+      "steps": [
+        {
+          "ply": 2,
+          "san": "c6",
+          "note": "Black prepares ...d5 without shutting in the c8 bishop, unlike the French.",
+          "arrows": [
+            [
+              "c6",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 4,
+          "san": "d5",
+          "note": "Black challenges e4.",
+          "arrows": [
+            [
+              "d5",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 6,
+          "san": "dxe4",
+          "note": "Black gives up the centre in return for easy development.",
+          "arrows": [],
+          "highlights": [
+            "e4"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "Bf5",
+          "note": "The light bishop comes out before ...e6 and hits the knight on e4.",
+          "arrows": [
+            [
+              "f5",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Keep a space edge and gain time on the f5 bishop with Ng3 and h4–h5.",
+        "black": "Finish development with ...e6, ...Nd7 and ...Ngf6 for a solid, slightly passive but sound game."
+      },
+      "whyDraft": true
     },
     {
       "id": "panov",
@@ -1222,7 +4382,25 @@
         "cxd5",
         "c4"
       ],
-      "idea": "White plays c4 for an isolated d-pawn and active piece play."
+      "idea": "White plays c4 for an isolated d-pawn and active piece play.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Panov Attack, Gunderam Attack",
+          "eco": "B13",
+          "moves": [
+            "e4",
+            "c6",
+            "d4",
+            "d5",
+            "exd5",
+            "cxd5",
+            "c4",
+            "Nf6",
+            "c5"
+          ]
+        }
+      ]
     },
     {
       "id": "caro-two-knights",
@@ -1236,7 +4414,36 @@
         "d5",
         "Nf3"
       ],
-      "idea": "White develops both knights first, keeping the d-pawn flexible."
+      "idea": "White develops both knights first, keeping the d-pawn flexible.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Two Knights Attack, Mindeno Variation",
+          "eco": "B11",
+          "moves": [
+            "e4",
+            "c6",
+            "Nc3",
+            "d5",
+            "Nf3",
+            "Bg4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Caro-Kann Defense: Hector Gambit",
+          "eco": "B10",
+          "moves": [
+            "e4",
+            "c6",
+            "Nc3",
+            "d5",
+            "Nf3",
+            "dxe4",
+            "Ng5"
+          ]
+        }
+      ]
     },
     {
       "id": "queens-gambit",
@@ -1248,7 +4455,101 @@
         "d5",
         "c4"
       ],
-      "idea": "White offers the c-pawn to pull Black's d-pawn away from the centre."
+      "idea": "White offers the c-pawn to pull Black's d-pawn away from the centre.",
+      "walk": [
+        "d4",
+        "d5",
+        "c4",
+        "dxc4",
+        "e3",
+        "Nf6",
+        "Bxc4"
+      ],
+      "steps": [
+        {
+          "ply": 3,
+          "san": "c4",
+          "note": "Not a real gambit. White offers a side pawn to lure away Black's centre pawn.",
+          "arrows": [
+            [
+              "c4",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 4,
+          "san": "dxc4",
+          "note": "If Black takes, the pawn usually can't be kept.",
+          "arrows": [],
+          "highlights": [
+            "c4"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "e3",
+          "note": "e3 opens the bishop's path to c4.",
+          "arrows": [
+            [
+              "f1",
+              "c4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 7,
+          "san": "Bxc4",
+          "note": "The pawn is back, and White has the better centre.",
+          "arrows": [],
+          "highlights": [
+            "c4",
+            "d4"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Win the centre with e4, or keep the pressure on d5, and use the open c-file.",
+        "black": "Hold d5 with ...e6 or ...c6, or take on c4 and strike back with ...c5 or ...e5."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Accepted",
+          "eco": "D20",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "dxc4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined",
+          "eco": "D30",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Albin Countergambit",
+          "eco": "D08",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e5"
+          ]
+        }
+      ]
     },
     {
       "id": "qgd",
@@ -1261,7 +4562,47 @@
         "c4",
         "e6"
       ],
-      "idea": "Black holds the centre with e6 instead of taking the pawn. Classical and very solid."
+      "idea": "Black holds the centre with e6 instead of taking the pawn. Classical and very solid.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Tarrasch Defense",
+          "eco": "D32",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e6",
+            "Nc3",
+            "c5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Queen's Knight Variation",
+          "eco": "D31",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e6",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Charousek Variation",
+          "eco": "D31",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e6",
+            "Nc3",
+            "Be7"
+          ]
+        }
+      ]
     },
     {
       "id": "qga",
@@ -1274,7 +4615,45 @@
         "c4",
         "dxc4"
       ],
-      "idea": "Black takes the pawn, planning to give it back later for free development."
+      "idea": "Black takes the pawn, planning to give it back later for free development.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Accepted: Accelerated Mannheim Variation",
+          "eco": "D20",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "dxc4",
+            "Qa4+"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Accepted: Normal Variation",
+          "eco": "D21",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "dxc4",
+            "Nf3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Accepted: Old Variation",
+          "eco": "D20",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "dxc4",
+            "e3"
+          ]
+        }
+      ]
     },
     {
       "id": "slav",
@@ -1287,7 +4666,45 @@
         "c4",
         "c6"
       ],
-      "idea": "Black supports d5 with c6, keeping the light bishop free to come out."
+      "idea": "Black supports d5 with c6, keeping the light bishop free to come out.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Slav Defense: Exchange Variation",
+          "eco": "D10",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "c6",
+            "cxd5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Slav Defense: Diemer Gambit",
+          "eco": "D10",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "c6",
+            "e4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Slav Defense: Modern Line",
+          "eco": "D11",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "c6",
+            "Nf3"
+          ]
+        }
+      ]
     },
     {
       "id": "slav-exchange",
@@ -1318,7 +4735,86 @@
         "Nc3",
         "e6"
       ],
-      "idea": "Black combines c6 and e6 into a rock-solid setup with sharp counterplay later."
+      "idea": "Black combines c6 and e6 into a rock-solid setup with sharp counterplay later.",
+      "transpositions": [
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "d5",
+            "Nc3",
+            "c6"
+          ]
+        },
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "d4",
+            "d5",
+            "Nf3",
+            "Nf6",
+            "c4",
+            "c6",
+            "Nc3",
+            "e6"
+          ]
+        },
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "c6",
+            "Nc3",
+            "Nf6",
+            "Nf3",
+            "e6"
+          ]
+        },
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e6",
+            "Nc3",
+            "c6",
+            "Nf3",
+            "Nf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Semi-Slav Defense Accepted",
+          "eco": "D44",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "c6",
+            "Nf3",
+            "Nf6",
+            "Nc3",
+            "e6",
+            "Bg5",
+            "dxc4"
+          ]
+        }
+      ]
     },
     {
       "id": "qgd-exchange",
@@ -1334,7 +4830,39 @@
         "d5",
         "cxd5"
       ],
-      "idea": "White trades on d5 to fix Black's pawns and plan a queenside minority attack."
+      "idea": "White trades on d5 to fix Black's pawns and plan a queenside minority attack.",
+      "transpositions": [
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e6",
+            "Nc3",
+            "Nf6",
+            "cxd5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Exchange Variation, Positional Variation",
+          "eco": "D35",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "d5",
+            "cxd5",
+            "exd5",
+            "Bg5"
+          ]
+        }
+      ]
     },
     {
       "id": "qgd-orthodox",
@@ -1355,7 +4883,146 @@
         "e3",
         "Nbd7"
       ],
-      "idea": "The classical Queen's Gambit Declined: Black develops calmly and castles."
+      "idea": "The classical Queen's Gambit Declined: Black develops calmly and castles.",
+      "transpositions": [
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "Nf3",
+            "d5",
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Be7",
+            "Bg5",
+            "O-O",
+            "e3",
+            "Nbd7"
+          ]
+        },
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "d5",
+            "Bg5",
+            "Be7",
+            "e3",
+            "O-O",
+            "Nf3",
+            "Nbd7"
+          ]
+        },
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "d5",
+            "Nf3",
+            "Be7",
+            "Bg5",
+            "O-O",
+            "e3",
+            "Nbd7"
+          ]
+        },
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "d4",
+            "d5",
+            "Nf3",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Be7",
+            "Bg5",
+            "O-O",
+            "e3",
+            "Nbd7"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Orthodox Defense, Botvinnik Variation",
+          "eco": "D60",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "d5",
+            "Nc3",
+            "Be7",
+            "Bg5",
+            "O-O",
+            "e3",
+            "Nbd7",
+            "Bd3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Orthodox Defense, Main Line",
+          "eco": "D63",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "d5",
+            "Nc3",
+            "Be7",
+            "Bg5",
+            "O-O",
+            "e3",
+            "Nbd7",
+            "Rc1"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Orthodox Defense, Henneberger Variation",
+          "eco": "D63",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "d5",
+            "Nc3",
+            "Be7",
+            "Bg5",
+            "O-O",
+            "e3",
+            "Nbd7",
+            "Rc1",
+            "a6"
+          ]
+        }
+      ]
     },
     {
       "id": "tarrasch-defense",
@@ -1370,7 +5037,39 @@
         "Nc3",
         "c5"
       ],
-      "idea": "Black plays c5 early, accepting an isolated d-pawn for active pieces."
+      "idea": "Black plays c5 early, accepting an isolated d-pawn for active pieces.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Tarrasch Defense",
+          "eco": "D32",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e6",
+            "Nc3",
+            "c5",
+            "cxd5",
+            "exd5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Tarrasch Defense: Schara Gambit",
+          "eco": "D32",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "e6",
+            "Nc3",
+            "c5",
+            "cxd5",
+            "cxd4"
+          ]
+        }
+      ]
     },
     {
       "id": "catalan",
@@ -1384,7 +5083,36 @@
         "e6",
         "g3"
       ],
-      "idea": "White fianchettoes the bishop on g2 to put long-term pressure on the queenside."
+      "idea": "White fianchettoes the bishop on g2 to put long-term pressure on the queenside.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Catalan Opening: Hungarian Gambit",
+          "eco": "E00",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "g3",
+            "e5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Catalan Opening: Open Defense",
+          "eco": "E01",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "g3",
+            "d5",
+            "Bg2"
+          ]
+        }
+      ]
     },
     {
       "id": "albin",
@@ -1397,7 +5125,73 @@
         "c4",
         "e5"
       ],
-      "idea": "Black answers the gambit with a gambit, pushing e5 for quick, sharp play."
+      "idea": "Black answers the gambit with a gambit, pushing e5 for quick, sharp play.",
+      "walk": [
+        "d4",
+        "d5",
+        "c4",
+        "e5",
+        "dxe5",
+        "d4",
+        "Nf3",
+        "Nc6"
+      ],
+      "steps": [
+        {
+          "ply": 4,
+          "san": "e5",
+          "note": "Black answers the gambit with a pawn offer of their own.",
+          "arrows": [
+            [
+              "e5",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 5,
+          "san": "dxe5",
+          "note": "White takes.",
+          "arrows": [],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "d4",
+          "note": "The d4 pawn cramps White and covers c3 and e3. A careless e3 can even walk into a famous trap.",
+          "arrows": [
+            [
+              "d4",
+              "c3"
+            ],
+            [
+              "d4",
+              "e3"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 8,
+          "san": "Nc6",
+          "note": "Black develops and will try to win e5 back with ...Bg4 and ...Qe7.",
+          "arrows": [
+            [
+              "c6",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Develop calmly with Nf3, g3, Bg2 and Nbd2, then attack the advanced d4 pawn.",
+        "black": "Use the d4 wedge, castle long, and push pawns at White's king."
+      },
+      "whyDraft": true
     },
     {
       "id": "london",
@@ -1411,7 +5205,88 @@
         "Nf6",
         "Bf4"
       ],
-      "idea": "White develops the bishop to f4 and builds a solid, easy-to-learn setup."
+      "idea": "White develops the bishop to f4 and builds a solid, easy-to-learn setup.",
+      "walk": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "Bf4",
+        "e6",
+        "e3",
+        "c5",
+        "c3",
+        "Nc6",
+        "Nbd2"
+      ],
+      "steps": [
+        {
+          "ply": 5,
+          "san": "Bf4",
+          "note": "The bishop comes out before e3 can lock it in.",
+          "arrows": [
+            [
+              "f4",
+              "c7"
+            ]
+          ],
+          "highlights": [
+            "f4"
+          ]
+        },
+        {
+          "ply": 7,
+          "san": "e3",
+          "note": "Then e3, a solid pawn chain behind the bishop.",
+          "arrows": [],
+          "highlights": [
+            "e3",
+            "d4"
+          ]
+        },
+        {
+          "ply": 9,
+          "san": "c3",
+          "note": "c3 backs up d4 against ...c5.",
+          "arrows": [
+            [
+              "c3",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 11,
+          "san": "Nbd2",
+          "note": "The same setup works against almost anything Black plays.",
+          "arrows": [],
+          "highlights": [
+            "c3",
+            "d4",
+            "e3"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "The same setup every game. Pawns on c3, d4 and e3, Bd3, castle, then Ne5 and a kingside attack.",
+        "black": "Hit d4 with ...c5 and ...Qb6 (also hitting b2), or chase the f4 bishop with ...Nh5."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "d4",
+            "Nf6",
+            "Nf3",
+            "d5",
+            "Bf4"
+          ]
+        }
+      ]
     },
     {
       "id": "colle",
@@ -1425,7 +5300,22 @@
         "Nf6",
         "e3"
       ],
-      "idea": "White builds a quiet setup with e3 and plans a central e4 break later."
+      "idea": "White builds a quiet setup with e3 and plans a central e4 break later.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Queen's Pawn Game: Colle System, Anti-Colle",
+          "eco": "D04",
+          "moves": [
+            "d4",
+            "d5",
+            "Nf3",
+            "Nf6",
+            "e3",
+            "Bf5"
+          ]
+        }
+      ]
     },
     {
       "id": "trompowsky",
@@ -1437,7 +5327,44 @@
         "Nf6",
         "Bg5"
       ],
-      "idea": "White's bishop pins or trades the f6 knight on move two, avoiding main-line theory."
+      "idea": "White's bishop pins or trades the f6 knight on move two, avoiding main-line theory.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Trompowsky Attack: Classical Defense",
+          "eco": "A45",
+          "moves": [
+            "d4",
+            "Nf6",
+            "Bg5",
+            "e6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Trompowsky Attack: Classical Defense, Big Center Variation",
+          "eco": "A45",
+          "moves": [
+            "d4",
+            "Nf6",
+            "Bg5",
+            "e6",
+            "e4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Trompowsky Attack: Edge Variation",
+          "eco": "A45",
+          "moves": [
+            "d4",
+            "Nf6",
+            "Bg5",
+            "Ne4",
+            "Bh4"
+          ]
+        }
+      ]
     },
     {
       "id": "kid",
@@ -1453,7 +5380,127 @@
         "Bg7",
         "e4"
       ],
-      "idea": "Black lets White build a big centre, then attacks it with the g7 bishop and pawn breaks."
+      "idea": "Black lets White build a big centre, then attacks it with the g7 bishop and pawn breaks.",
+      "walk": [
+        "d4",
+        "Nf6",
+        "c4",
+        "g6",
+        "Nc3",
+        "Bg7",
+        "e4",
+        "d6",
+        "Nf3",
+        "O-O"
+      ],
+      "steps": [
+        {
+          "ply": 4,
+          "san": "g6",
+          "note": "Black lets White build a big centre.",
+          "arrows": [
+            [
+              "f8",
+              "g7"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 6,
+          "san": "Bg7",
+          "note": "The bishop on g7 aims through the centre.",
+          "arrows": [
+            [
+              "g7",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 7,
+          "san": "e4",
+          "note": "White takes the space on offer with pawns on c4, d4 and e4.",
+          "arrows": [],
+          "highlights": [
+            "c4",
+            "d4",
+            "e4"
+          ]
+        },
+        {
+          "ply": 10,
+          "san": "O-O",
+          "note": "King safe. Black strikes with ...e5 and, once the centre closes, ...f5 at White's king.",
+          "arrows": [
+            [
+              "e7",
+              "e5"
+            ],
+            [
+              "f7",
+              "f5"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Use the space, often closing the centre with d5 and attacking on the queenside with c5.",
+        "black": "Strike with ...e5, and after d5 attack the king with ...f5, ...f4 and ...g5."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "King's Indian Defense: Sämisch Variation",
+          "eco": "E80",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "f3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Indian Defense: Accelerated Averbakh Variation",
+          "eco": "E70",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "Bg5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Indian Defense: Four Pawns Attack",
+          "eco": "E76",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "f4"
+          ]
+        }
+      ]
     },
     {
       "id": "kid-orthodox",
@@ -1473,7 +5520,68 @@
         "O-O",
         "Be2"
       ],
-      "idea": "White develops calmly with Nf3 and Be2; Black castles and prepares e5."
+      "idea": "White develops calmly with Nf3 and Be2; Black castles and prepares e5.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "King's Indian Defense: Kazakh Variation",
+          "eco": "E91",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "Nf3",
+            "O-O",
+            "Be2",
+            "Na6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Indian Defense: Exchange Variation",
+          "eco": "E92",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "Nf3",
+            "O-O",
+            "Be2",
+            "e5",
+            "dxe5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Indian Defense: Orthodox Variation, Gligoric-Taimanov System",
+          "eco": "E92",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "Nf3",
+            "O-O",
+            "Be2",
+            "e5",
+            "Be3"
+          ]
+        }
+      ]
     },
     {
       "id": "grunfeld",
@@ -1488,7 +5596,132 @@
         "Nc3",
         "d5"
       ],
-      "idea": "Black strikes at the centre with d5, inviting White to build pawns that Black then attacks."
+      "idea": "Black strikes at the centre with d5, inviting White to build pawns that Black then attacks.",
+      "walk": [
+        "d4",
+        "Nf6",
+        "c4",
+        "g6",
+        "Nc3",
+        "d5",
+        "cxd5",
+        "Nxd5",
+        "e4",
+        "Nxc3",
+        "bxc3",
+        "Bg7"
+      ],
+      "steps": [
+        {
+          "ply": 6,
+          "san": "d5",
+          "note": "Black strikes at the centre straight away.",
+          "arrows": [
+            [
+              "d5",
+              "c4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 9,
+          "san": "e4",
+          "note": "White builds a big centre and gains time on the knight.",
+          "arrows": [
+            [
+              "e4",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 10,
+          "san": "Nxc3",
+          "note": "Black swaps knights.",
+          "arrows": [],
+          "highlights": [
+            "c3"
+          ]
+        },
+        {
+          "ply": 11,
+          "san": "bxc3",
+          "note": "White's centre is huge.",
+          "arrows": [],
+          "highlights": [
+            "c3",
+            "d4",
+            "e4"
+          ]
+        },
+        {
+          "ply": 12,
+          "san": "Bg7",
+          "note": "Black's plan is to attack it. The bishop hits d4, and ...c5 follows.",
+          "arrows": [
+            [
+              "g7",
+              "d4"
+            ],
+            [
+              "c7",
+              "c5"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Keep the big centre, push d5 when possible, and use the space.",
+        "black": "Pile up on d4 with ...c5, ...Nc6, ...Bg7 and ...Qa5. The centre is a target, not a strength."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Grünfeld Defense: Brinckmann Attack",
+          "eco": "D82",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "d5",
+            "Bf4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Grünfeld Defense: Gibbon Gambit",
+          "eco": "D80",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "d5",
+            "g4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Grünfeld Defense: Lutikov Variation",
+          "eco": "D80",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "d5",
+            "f3"
+          ]
+        }
+      ]
     },
     {
       "id": "nimzo",
@@ -1503,7 +5736,108 @@
         "Nc3",
         "Bb4"
       ],
-      "idea": "Black pins White's knight with Bb4 to fight for e4 with pieces, not pawns."
+      "idea": "Black pins White's knight with Bb4 to fight for e4 with pieces, not pawns.",
+      "steps": [
+        {
+          "ply": 2,
+          "san": "Nf6",
+          "note": "Black stops e4 for now.",
+          "arrows": [
+            [
+              "f6",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 4,
+          "san": "e6",
+          "note": "...e6 opens a path for the f8 bishop.",
+          "arrows": [
+            [
+              "f8",
+              "b4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 5,
+          "san": "Nc3",
+          "note": "White prepares e4.",
+          "arrows": [
+            [
+              "c3",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 6,
+          "san": "Bb4",
+          "note": "The pin. The c3 knight can no longer help push e4.",
+          "arrows": [
+            [
+              "b4",
+              "c3"
+            ]
+          ],
+          "highlights": [
+            "e4"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Win the bishop pair with a3 or Qc2 and use it once the position opens.",
+        "black": "Give up the bishop for the knight if asked, doubling White's pawns, and fight for e4 with ...b6 and ...Bb7 or ...d5."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Nimzo-Indian Defense: Classical Variation",
+          "eco": "E32",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "Qc2"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Nimzo-Indian Defense: Dilworth Gambit",
+          "eco": "E20",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "e4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Nimzo-Indian Defense: Kmoch Variation",
+          "eco": "E20",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "f3"
+          ]
+        }
+      ]
     },
     {
       "id": "nimzo-classical",
@@ -1519,7 +5853,54 @@
         "Bb4",
         "Qc2"
       ],
-      "idea": "White plays Qc2 so a trade on c3 can be met with the queen, keeping pawns intact."
+      "idea": "White plays Qc2 so a trade on c3 can be met with the queen, keeping pawns intact.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Nimzo-Indian Defense: Classical Variation, Berlin Variation",
+          "eco": "E38",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "Qc2",
+            "c5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Nimzo-Indian Defense: Classical Variation, Noa Variation",
+          "eco": "E34",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "Qc2",
+            "d5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Nimzo-Indian Defense: Classical Variation, Zurich Variation",
+          "eco": "E33",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nc3",
+            "Bb4",
+            "Qc2",
+            "Nc6"
+          ]
+        }
+      ]
     },
     {
       "id": "queens-indian",
@@ -1534,7 +5915,51 @@
         "Nf3",
         "b6"
       ],
-      "idea": "Black fianchettoes the queen's bishop to control e4 from a distance."
+      "idea": "Black fianchettoes the queen's bishop to control e4 from a distance.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Queen's Indian Defense: Fianchetto Variation",
+          "eco": "E15",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "b6",
+            "g3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Indian Defense: Kasparov Variation",
+          "eco": "E12",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "b6",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Indian Defense: Miles Variation",
+          "eco": "E12",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "b6",
+            "Bf4"
+          ]
+        }
+      ]
     },
     {
       "id": "benoni",
@@ -1549,7 +5974,69 @@
         "d5",
         "e6"
       ],
-      "idea": "Black gives White a big centre for queenside space and a sharp, unbalanced game."
+      "idea": "Black gives White a big centre for queenside space and a sharp, unbalanced game.",
+      "walk": [
+        "d4",
+        "Nf6",
+        "c4",
+        "c5",
+        "d5",
+        "e6",
+        "Nc3",
+        "exd5",
+        "cxd5",
+        "d6"
+      ],
+      "steps": [
+        {
+          "ply": 5,
+          "san": "d5",
+          "note": "White pushes past and gains space.",
+          "arrows": [],
+          "highlights": [
+            "d5"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "e6",
+          "note": "Black challenges the d5 pawn.",
+          "arrows": [
+            [
+              "e6",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 9,
+          "san": "cxd5",
+          "note": "An unbalanced structure. White has more pawns in the centre, Black more on the queenside.",
+          "arrows": [],
+          "highlights": [
+            "d5",
+            "c5"
+          ]
+        },
+        {
+          "ply": 10,
+          "san": "d6",
+          "note": "Black will put the bishop on g7 and push ...b5. White aims for e4 and e5.",
+          "arrows": [
+            [
+              "b7",
+              "b5"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Push e4 and e5 in the centre, backed up by pieces.",
+        "black": "Put the bishop on g7, then expand on the queenside with ...a6 and ...b5."
+      },
+      "whyDraft": true
     },
     {
       "id": "dutch",
@@ -1560,7 +6047,39 @@
         "d4",
         "f5"
       ],
-      "idea": "Black plays f5 to grab e4 and aim for a kingside attack."
+      "idea": "Black plays f5 to grab e4 and aim for a kingside attack.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Dutch Defense: Alapin Variation",
+          "eco": "A80",
+          "moves": [
+            "d4",
+            "f5",
+            "Qd3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Dutch Defense: Fianchetto Attack",
+          "eco": "A81",
+          "moves": [
+            "d4",
+            "f5",
+            "g3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Dutch Defense: Hopton Attack",
+          "eco": "A80",
+          "moves": [
+            "d4",
+            "f5",
+            "Bg5"
+          ]
+        }
+      ]
     },
     {
       "id": "bogo-indian",
@@ -1575,7 +6094,52 @@
         "Nf3",
         "Bb4+"
       ],
-      "idea": "Black checks with Bb4 to disturb White's development. A cousin of the Nimzo-Indian."
+      "idea": "Black checks with Bb4 to disturb White's development. A cousin of the Nimzo-Indian.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Bogo-Indian Defense: Grünfeld Variation",
+          "eco": "E11",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "Bb4+",
+            "Nbd2"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Bogo-Indian Defense: New England Variation",
+          "eco": "E11",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "Bb4+",
+            "Nfd2"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Bogo-Indian Defense: Exchange Variation",
+          "eco": "E11",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e6",
+            "Nf3",
+            "Bb4+",
+            "Bd2",
+            "Bxd2+"
+          ]
+        }
+      ]
     },
     {
       "id": "kings-gambit",
@@ -1587,7 +6151,115 @@
         "e5",
         "f4"
       ],
-      "idea": "White offers the f-pawn to open the f-file and attack. The romantic opening of the 1800s."
+      "idea": "White offers the f-pawn to open the f-file and attack. The romantic opening of the 1800s.",
+      "walk": [
+        "e4",
+        "e5",
+        "f4",
+        "exf4",
+        "Nf3",
+        "d5",
+        "exd5",
+        "Nf6"
+      ],
+      "steps": [
+        {
+          "ply": 3,
+          "san": "f4",
+          "note": "White offers a pawn to pull e5 away and open the f-file.",
+          "arrows": [
+            [
+              "f4",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 4,
+          "san": "exf4",
+          "note": "Black takes.",
+          "arrows": [],
+          "highlights": [
+            "f4"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "Nf3",
+          "note": "The knight stops ...Qh4+ and supports d4 for a big centre.",
+          "arrows": [
+            [
+              "d2",
+              "d4"
+            ]
+          ],
+          "highlights": [
+            "h4"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "d5",
+          "note": "A sensible answer. Black gives back a pawn in the centre to free the game.",
+          "arrows": [
+            [
+              "d5",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 8,
+          "san": "Nf6",
+          "note": "Black develops fast while the f4 pawn is still in place for now.",
+          "arrows": [],
+          "highlights": [
+            "f4"
+          ]
+        }
+      ],
+      "plans": {
+        "white": "Play d4 and Bxf4 to win the pawn back with a strong centre, and use the open f-file against f7.",
+        "black": "Hold the pawn with ...g5, or give it back with ...d5 for easy development."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "King's Gambit Accepted",
+          "eco": "C33",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "exf4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Gambit Declined: Classical Variation",
+          "eco": "C30",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "Bc5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Gambit Declined: Falkbeer Countergambit",
+          "eco": "C31",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "d5"
+          ]
+        }
+      ]
     },
     {
       "id": "kga",
@@ -1600,7 +6272,45 @@
         "f4",
         "exf4"
       ],
-      "idea": "Black takes the pawn and often tries to hold it, leading to wild play."
+      "idea": "Black takes the pawn and often tries to hold it, leading to wild play.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "King's Gambit Accepted: Basman Gambit",
+          "eco": "C33",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "exf4",
+            "Qe2"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Gambit Accepted: Bishop's Gambit",
+          "eco": "C33",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "exf4",
+            "Bc4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Gambit Accepted: Breyer Gambit",
+          "eco": "C33",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "exf4",
+            "Qf3"
+          ]
+        }
+      ]
     },
     {
       "id": "kgd-classical",
@@ -1613,7 +6323,34 @@
         "f4",
         "Bc5"
       ],
-      "idea": "Black declines with Bc5, stopping White from castling short easily."
+      "idea": "Black declines with Bc5, stopping White from castling short easily.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "King's Gambit Declined: Classical Variation, Walthoffen Attack",
+          "eco": "C30",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "Bc5",
+            "Qh5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Gambit Declined: Senechaud Countergambit",
+          "eco": "C30",
+          "moves": [
+            "e4",
+            "e5",
+            "f4",
+            "Bc5",
+            "Nf3",
+            "g5"
+          ]
+        }
+      ]
     },
     {
       "id": "danish",
@@ -1627,7 +6364,115 @@
         "exd4",
         "c3"
       ],
-      "idea": "White offers one or two pawns for a lightning attack with both bishops."
+      "idea": "White offers one or two pawns for a lightning attack with both bishops.",
+      "walk": [
+        "e4",
+        "e5",
+        "d4",
+        "exd4",
+        "c3",
+        "dxc3",
+        "Bc4",
+        "cxb2",
+        "Bxb2"
+      ],
+      "steps": [
+        {
+          "ply": 5,
+          "san": "c3",
+          "note": "White offers a second pawn.",
+          "arrows": [
+            [
+              "c3",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 6,
+          "san": "dxc3",
+          "note": "Black takes again.",
+          "arrows": [],
+          "highlights": [
+            "c3"
+          ]
+        },
+        {
+          "ply": 7,
+          "san": "Bc4",
+          "note": "And a third. White just develops.",
+          "arrows": [
+            [
+              "c4",
+              "f7"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 9,
+          "san": "Bxb2",
+          "note": "Two pawns down, but both bishops rake Black's kingside.",
+          "arrows": [
+            [
+              "c4",
+              "f7"
+            ],
+            [
+              "b2",
+              "g7"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Develop at lightning speed with Nf3 or Nc3 and Qb3, bishops aimed at f7 and g7.",
+        "black": "Give material back with ...d5 to blunt the bishops and finish development."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Danish Gambit Accepted",
+          "eco": "C21",
+          "moves": [
+            "e4",
+            "e5",
+            "d4",
+            "exd4",
+            "c3",
+            "dxc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Danish Gambit Accepted: Svenonius Defense",
+          "eco": "C21",
+          "moves": [
+            "e4",
+            "e5",
+            "d4",
+            "exd4",
+            "c3",
+            "Ne7"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Danish Gambit Declined: Sörensen Defense",
+          "eco": "C21",
+          "moves": [
+            "e4",
+            "e5",
+            "d4",
+            "exd4",
+            "c3",
+            "d5"
+          ]
+        }
+      ]
     },
     {
       "id": "vienna-gambit",
@@ -1641,7 +6486,36 @@
         "Nf6",
         "f4"
       ],
-      "idea": "The Vienna's point: White pushes f4 to open lines against Black's king."
+      "idea": "The Vienna's point: White pushes f4 to open lines against Black's king.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Vienna Game: Vienna Gambit, Main Line",
+          "eco": "C29",
+          "moves": [
+            "e4",
+            "e5",
+            "Nc3",
+            "Nf6",
+            "f4",
+            "d5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Vienna Game: Vienna Gambit, Steinitz Variation",
+          "eco": "C29",
+          "moves": [
+            "e4",
+            "e5",
+            "Nc3",
+            "Nf6",
+            "f4",
+            "d5",
+            "d3"
+          ]
+        }
+      ]
     },
     {
       "id": "blackmar-diemer",
@@ -1653,7 +6527,45 @@
         "d5",
         "e4"
       ],
-      "idea": "White gives a pawn after 1. d4 d5 to open the f-file for an attack."
+      "idea": "White gives a pawn after 1. d4 d5 to open the f-file for an attack.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Blackmar-Diemer Gambit: Blackmar Gambit",
+          "eco": "D00",
+          "moves": [
+            "d4",
+            "d5",
+            "e4",
+            "dxe4",
+            "f3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Blackmar-Diemer Gambit: Diemer-Rosenberg Attack",
+          "eco": "D00",
+          "moves": [
+            "d4",
+            "d5",
+            "e4",
+            "dxe4",
+            "Be3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Blackmar-Diemer Gambit: Fritz Attack",
+          "eco": "D00",
+          "moves": [
+            "d4",
+            "d5",
+            "e4",
+            "dxe4",
+            "Bc4"
+          ]
+        }
+      ]
     },
     {
       "id": "budapest",
@@ -1666,7 +6578,126 @@
         "c4",
         "e5"
       ],
-      "idea": "Black gives up the e-pawn to get pieces out fast and hunt White's extra pawn."
+      "idea": "Black gives up the e-pawn to get pieces out fast and hunt White's extra pawn.",
+      "walk": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e5",
+        "dxe5",
+        "Ng4",
+        "Bf4",
+        "Nc6",
+        "Nf3",
+        "Bb4+"
+      ],
+      "steps": [
+        {
+          "ply": 4,
+          "san": "e5",
+          "note": "Black offers a pawn to get the pieces moving.",
+          "arrows": [
+            [
+              "e5",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 6,
+          "san": "Ng4",
+          "note": "The knight attacks e5, and Black usually wins it back.",
+          "arrows": [
+            [
+              "g4",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 7,
+          "san": "Bf4",
+          "note": "White defends it.",
+          "arrows": [
+            [
+              "f4",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 8,
+          "san": "Nc6",
+          "note": "Black attacks it a second time.",
+          "arrows": [
+            [
+              "c6",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 10,
+          "san": "Bb4+",
+          "note": "Check brings the bishop out with tempo. The e5 pawn will soon fall.",
+          "arrows": [
+            [
+              "b4",
+              "e1"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Try to hold e5 for a while, or give it back for development and a space edge.",
+        "black": "Win the e5 pawn back with ...Ng4, ...Nc6 and ...Qe7, developing with tempo."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Indian Defense: Budapest Gambit Accepted",
+          "eco": "A51",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e5",
+            "dxe5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Indian Defense: Budapest Gambit Accepted, Fajarowicz Defense",
+          "eco": "A51",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e5",
+            "dxe5",
+            "Ne4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Indian Defense: Budapest Gambit Accepted, Main Line",
+          "eco": "A52",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e5",
+            "dxe5",
+            "Ng4"
+          ]
+        }
+      ]
     },
     {
       "id": "benko",
@@ -1681,7 +6712,51 @@
         "d5",
         "b5"
       ],
-      "idea": "Black sacrifices a queenside pawn for long-term pressure on open files."
+      "idea": "Black sacrifices a queenside pawn for long-term pressure on open files.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Benko Gambit Declined: Bishop Attack",
+          "eco": "A57",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "c5",
+            "d5",
+            "b5",
+            "Bg5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Benko Gambit Declined: Hjørring Countergambit",
+          "eco": "A57",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "c5",
+            "d5",
+            "b5",
+            "e4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Benko Gambit Declined: Main Line",
+          "eco": "A57",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "c5",
+            "d5",
+            "b5",
+            "Nf3"
+          ]
+        }
+      ]
     },
     {
       "id": "englund",
@@ -1692,7 +6767,39 @@
         "d4",
         "e5"
       ],
-      "idea": "Black offers the e-pawn on move one, hoping for quick traps."
+      "idea": "Black offers the e-pawn on move one, hoping for quick traps.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Englund Gambit Declined",
+          "eco": "A40",
+          "moves": [
+            "d4",
+            "e5",
+            "d5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Englund Gambit Declined: Reversed Alekhine",
+          "eco": "A40",
+          "moves": [
+            "d4",
+            "e5",
+            "Nf3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Englund Gambit Declined: Reversed French",
+          "eco": "A40",
+          "moves": [
+            "d4",
+            "e5",
+            "e3"
+          ]
+        }
+      ]
     },
     {
       "id": "stafford",
@@ -1707,7 +6814,87 @@
         "Nxe5",
         "Nc6"
       ],
-      "idea": "Black gives up the e5 pawn for fast development and lots of traps. Popular online."
+      "idea": "Black gives up the e5 pawn for fast development and lots of traps. Popular online.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nf6",
+        "Nxe5",
+        "Nc6",
+        "Nxc6",
+        "dxc6"
+      ],
+      "steps": [
+        {
+          "ply": 5,
+          "san": "Nxe5",
+          "note": "White takes the pawn.",
+          "arrows": [],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "Nc6",
+          "note": "Black offers the pawn for good, hoping for traps.",
+          "arrows": [
+            [
+              "c6",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 7,
+          "san": "Nxc6",
+          "note": "White takes the knight.",
+          "arrows": [],
+          "highlights": [
+            "c6"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "dxc6",
+          "note": "Black's queen and c8 bishop open up. Tricks with ...Bc5 and ...Ng4 aim at f2.",
+          "arrows": [
+            [
+              "c8",
+              "g4"
+            ],
+            [
+              "d8",
+              "d2"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Stay calm with d3, Nc3 or e5, and don't fall for the cheap tricks on f2.",
+        "black": "Develop fast with ...Bc5, ...Ng4 and ...Qh4 and hope White slips."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Petrov's Defense: Stafford Gambit Accepted",
+          "eco": "C42",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nf6",
+            "Nxe5",
+            "Nc6",
+            "Nxc6",
+            "dxc6"
+          ]
+        }
+      ]
     },
     {
       "id": "latvian",
@@ -1720,7 +6907,45 @@
         "Nf3",
         "f5"
       ],
-      "idea": "Black plays f5 on move two, a risky counter-gambit against the knight."
+      "idea": "Black plays f5 on move two, a risky counter-gambit against the knight.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Latvian Gambit Accepted",
+          "eco": "C40",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "f5",
+            "exf5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Latvian Gambit: Diepstraten Countergambit",
+          "eco": "C40",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "f5",
+            "c4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Latvian Gambit: Lobster Gambit",
+          "eco": "C40",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "f5",
+            "g4"
+          ]
+        }
+      ]
     },
     {
       "id": "elephant",
@@ -1733,7 +6958,35 @@
         "Nf3",
         "d5"
       ],
-      "idea": "Black strikes with d5 on move two, giving up a pawn for open lines."
+      "idea": "Black strikes with d5 on move two, giving up a pawn for open lines.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Elephant Gambit: Maróczy Gambit",
+          "eco": "C40",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "d5",
+            "exd5",
+            "Bd6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Elephant Gambit: Paulsen Countergambit",
+          "eco": "C40",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "d5",
+            "exd5",
+            "e4"
+          ]
+        }
+      ]
     },
     {
       "id": "indian",
@@ -1744,7 +6997,41 @@
         "d4",
         "Nf6"
       ],
-      "idea": "Black answers 1. d4 with Nf6 instead of d5, controlling e4 with a piece. The starting point of every Indian defence."
+      "idea": "Black answers 1. d4 with Nf6 instead of d5, controlling e4 with a piece. The starting point of every Indian defence.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Trompowsky Attack",
+          "eco": "A45",
+          "moves": [
+            "d4",
+            "Nf6",
+            "Bg5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Indian Defense: Budapest Gambit",
+          "eco": "A51",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "e5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Old Indian Defense",
+          "eco": "A53",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "d6"
+          ]
+        }
+      ]
     },
     {
       "id": "old-indian",
@@ -1756,7 +7043,20 @@
         "d6",
         "c4"
       ],
-      "idea": "Black plays d6 and later e5, a solid, older cousin of the King's Indian."
+      "idea": "Black plays d6 and later e5, a solid, older cousin of the King's Indian.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Rat Defense: English Rat",
+          "eco": "A41",
+          "moves": [
+            "d4",
+            "d6",
+            "c4",
+            "e5"
+          ]
+        }
+      ]
     },
     {
       "id": "modern",
@@ -1767,7 +7067,96 @@
         "e4",
         "g6"
       ],
-      "idea": "Black fianchettoes the bishop at once and lets White take the centre, planning to strike back later."
+      "idea": "Black fianchettoes the bishop at once and lets White take the centre, planning to strike back later.",
+      "walk": [
+        "e4",
+        "g6",
+        "d4",
+        "Bg7",
+        "Nc3",
+        "d6"
+      ],
+      "steps": [
+        {
+          "ply": 2,
+          "san": "g6",
+          "note": "Black lets White take the centre and prepares to put the bishop on g7.",
+          "arrows": [
+            [
+              "f8",
+              "g7"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 3,
+          "san": "d4",
+          "note": "White grabs space with two pawns in the middle.",
+          "arrows": [],
+          "highlights": [
+            "d4",
+            "e4"
+          ]
+        },
+        {
+          "ply": 4,
+          "san": "Bg7",
+          "note": "The bishop on the long diagonal aims at d4 and the centre from a distance.",
+          "arrows": [
+            [
+              "g7",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 6,
+          "san": "d6",
+          "note": "Black will hit back later with ...c5 or ...e5, hoping White's big centre turns into a target.",
+          "arrows": [
+            [
+              "c7",
+              "c5"
+            ],
+            [
+              "e7",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Use the space. Develop naturally, often with Be3, Qd2 and f3, and stop Black's central breaks.",
+        "black": "Keep the pieces flexible, then strike the centre with ...c5 or ...e5 and let the g7 bishop do the rest."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Modern Defense: Fianchetto Gambit",
+          "eco": "B06",
+          "moves": [
+            "e4",
+            "g6",
+            "d4",
+            "f5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Modern Defense: Norwegian Defense",
+          "eco": "B06",
+          "moves": [
+            "e4",
+            "g6",
+            "d4",
+            "Nf6"
+          ]
+        }
+      ]
     },
     {
       "id": "st-george",
@@ -1778,7 +7167,20 @@
         "e4",
         "a6"
       ],
-      "idea": "Black plays a6 and b5 to expand on the queenside. Rare, but famous for a win over a world champion."
+      "idea": "Black plays a6 and b5 to expand on the queenside. Rare, but famous for a win over a world champion.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "St. George Defense: Zilbermints Gambit",
+          "eco": "B00",
+          "moves": [
+            "e4",
+            "a6",
+            "d4",
+            "e5"
+          ]
+        }
+      ]
     },
     {
       "id": "owen",
@@ -1789,7 +7191,20 @@
         "e4",
         "b6"
       ],
-      "idea": "Black fianchettoes the queen's bishop on move one to pressure e4 from a distance."
+      "idea": "Black fianchettoes the queen's bishop on move one to pressure e4 from a distance.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Owen Defense: Guatemala Defense",
+          "eco": "B00",
+          "moves": [
+            "e4",
+            "b6",
+            "d4",
+            "Ba6"
+          ]
+        }
+      ]
     },
     {
       "id": "chigorin",
@@ -1802,7 +7217,48 @@
         "c4",
         "Nc6"
       ],
-      "idea": "Black defends against the Queen's Gambit with Nc6, preferring active pieces to a solid pawn chain."
+      "idea": "Black defends against the Queen's Gambit with Nc6, preferring active pieces to a solid pawn chain.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Chigorin Defense, Exchange Variation",
+          "eco": "D07",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "Nc6",
+            "cxd5",
+            "Qxd5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Chigorin Defense, Lazard Gambit",
+          "eco": "D07",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "Nc6",
+            "Nf3",
+            "e5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Queen's Gambit Declined: Chigorin Defense, Main Line",
+          "eco": "D07",
+          "moves": [
+            "d4",
+            "d5",
+            "c4",
+            "Nc6",
+            "Nf3",
+            "Bg4"
+          ]
+        }
+      ]
     },
     {
       "id": "english",
@@ -1812,7 +7268,108 @@
       "moves": [
         "c4"
       ],
-      "idea": "White starts with c4 to control d5 from the side. Flexible, and it often transposes into d4 openings."
+      "idea": "White starts with c4 to control d5 from the side. Flexible, and it often transposes into d4 openings.",
+      "walk": [
+        "c4",
+        "e5",
+        "Nc3",
+        "Nf6",
+        "g3",
+        "d5",
+        "cxd5",
+        "Nxd5",
+        "Bg2"
+      ],
+      "steps": [
+        {
+          "ply": 1,
+          "san": "c4",
+          "note": "White controls d5 from the side.",
+          "arrows": [
+            [
+              "c4",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 2,
+          "san": "e5",
+          "note": "Black takes the centre the other way.",
+          "arrows": [],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "g3",
+          "note": "White prepares to put the bishop on g2.",
+          "arrows": [
+            [
+              "f1",
+              "g2"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 8,
+          "san": "Nxd5",
+          "note": "A Sicilian with colours reversed, and White has an extra move.",
+          "arrows": [],
+          "highlights": [
+            "d5"
+          ]
+        },
+        {
+          "ply": 9,
+          "san": "Bg2",
+          "note": "The g2 bishop puts pressure on the d5 knight and the long diagonal.",
+          "arrows": [
+            [
+              "g2",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Control d5 with c4, Nc3, g3 and Bg2, then play on the queenside with a3 and b4.",
+        "black": "Take space in the centre with ...e5 and ...d5, or copy White with ...c5."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "English Opening: King's English Variation",
+          "eco": "A20",
+          "moves": [
+            "c4",
+            "e5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "English Opening: Symmetrical Variation",
+          "eco": "A30",
+          "moves": [
+            "c4",
+            "c5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "English Opening: Agincourt Defense",
+          "eco": "A13",
+          "moves": [
+            "c4",
+            "e6"
+          ]
+        }
+      ]
     },
     {
       "id": "english-symmetrical",
@@ -1823,7 +7380,40 @@
         "c4",
         "c5"
       ],
-      "idea": "Black mirrors White with c5, leading to a slow, manoeuvring game."
+      "idea": "Black mirrors White with c5, leading to a slow, manoeuvring game.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "English Opening: Symmetrical Variation, Normal Variation",
+          "eco": "A34",
+          "moves": [
+            "c4",
+            "c5",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "English Opening: Wing Gambit",
+          "eco": "A30",
+          "moves": [
+            "c4",
+            "c5",
+            "b4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "English Opening: Symmetrical Variation, Two Knights Variation",
+          "eco": "A35",
+          "moves": [
+            "c4",
+            "c5",
+            "Nc3",
+            "Nc6"
+          ]
+        }
+      ]
     },
     {
       "id": "english-kings",
@@ -1834,7 +7424,40 @@
         "c4",
         "e5"
       ],
-      "idea": "Black answers with e5: a Sicilian with colours reversed and White a move ahead."
+      "idea": "Black answers with e5: a Sicilian with colours reversed and White a move ahead.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "English Opening: King's English Variation, Nimzowitsch Variation",
+          "eco": "A20",
+          "moves": [
+            "c4",
+            "e5",
+            "Nf3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "English Opening: King's English Variation, Reversed Sicilian",
+          "eco": "A21",
+          "moves": [
+            "c4",
+            "e5",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "English Opening: Drill Variation",
+          "eco": "A20",
+          "moves": [
+            "c4",
+            "e5",
+            "g3",
+            "h5"
+          ]
+        }
+      ]
     },
     {
       "id": "reti",
@@ -1846,7 +7469,105 @@
         "d5",
         "c4"
       ],
-      "idea": "White develops the knight and hits d5 with c4, controlling the centre with pieces rather than pawns."
+      "idea": "White develops the knight and hits d5 with c4, controlling the centre with pieces rather than pawns.",
+      "walk": [
+        "Nf3",
+        "d5",
+        "c4",
+        "d4",
+        "e3"
+      ],
+      "steps": [
+        {
+          "ply": 1,
+          "san": "Nf3",
+          "note": "White develops and keeps every pawn flexible.",
+          "arrows": [
+            [
+              "f3",
+              "d4"
+            ],
+            [
+              "f3",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 3,
+          "san": "c4",
+          "note": "White hits d5 from the side, hypermodern style.",
+          "arrows": [
+            [
+              "c4",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 4,
+          "san": "d4",
+          "note": "Black pushes past and gains space.",
+          "arrows": [],
+          "highlights": [
+            "d4"
+          ]
+        },
+        {
+          "ply": 5,
+          "san": "e3",
+          "note": "White attacks the advanced pawn from behind.",
+          "arrows": [
+            [
+              "e3",
+              "d4"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Control the centre from the sides with c4, g3, Bg2, b3 and Bb2, then hit it.",
+        "black": "Hold the centre with ...d5 and ...e6 or ...c6, or push past with ...d4."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Réti Opening: Advance Variation",
+          "eco": "A09",
+          "moves": [
+            "Nf3",
+            "d5",
+            "c4",
+            "d4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Réti Opening: Réti Accepted",
+          "eco": "A09",
+          "moves": [
+            "Nf3",
+            "d5",
+            "c4",
+            "dxc4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Réti Opening: Zilbermints Gambit",
+          "eco": "A09",
+          "moves": [
+            "Nf3",
+            "d5",
+            "c4",
+            "b5"
+          ]
+        }
+      ]
     },
     {
       "id": "kia",
@@ -1858,7 +7579,52 @@
         "d5",
         "g3"
       ],
-      "idea": "White sets up the King's Indian structure with colours reversed: Nf3, g3, Bg2 and castles."
+      "idea": "White sets up the King's Indian structure with colours reversed: Nf3, g3, Bg2 and castles.",
+      "transpositions": [
+        {
+          "kind": "same_position",
+          "name": null,
+          "eco": null,
+          "moves": [
+            "g3",
+            "d5",
+            "Nf3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Indian Attack: Double Fianchetto",
+          "eco": "A07",
+          "moves": [
+            "Nf3",
+            "d5",
+            "g3",
+            "g6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Indian Attack: Keres Variation",
+          "eco": "A07",
+          "moves": [
+            "Nf3",
+            "d5",
+            "g3",
+            "Bg4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Indian Attack: Omega-Delta Gambit",
+          "eco": "A07",
+          "moves": [
+            "Nf3",
+            "d5",
+            "g3",
+            "e5"
+          ]
+        }
+      ]
     },
     {
       "id": "kings-fianchetto",
@@ -1868,7 +7634,36 @@
       "moves": [
         "g3"
       ],
-      "idea": "White plays g3 to fianchetto the bishop on g2 before committing the centre pawns."
+      "idea": "White plays g3 to fianchetto the bishop on g2 before committing the centre pawns.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Hungarian Opening: Dutch Defense",
+          "eco": "A00",
+          "moves": [
+            "g3",
+            "f5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Hungarian Opening: Indian Defense",
+          "eco": "A00",
+          "moves": [
+            "g3",
+            "Nf6"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Hungarian Opening: Myers Defense",
+          "eco": "A00",
+          "moves": [
+            "g3",
+            "g5"
+          ]
+        }
+      ]
     },
     {
       "id": "bird",
@@ -1878,7 +7673,107 @@
       "moves": [
         "f4"
       ],
-      "idea": "White plays f4 to control e5, a kind of Dutch Defense with an extra move."
+      "idea": "White plays f4 to control e5, a kind of Dutch Defense with an extra move.",
+      "walk": [
+        "f4",
+        "e5",
+        "fxe5",
+        "d6",
+        "exd6",
+        "Bxd6",
+        "Nf3",
+        "g5"
+      ],
+      "steps": [
+        {
+          "ply": 1,
+          "san": "f4",
+          "note": "White grabs control of e5, like a Dutch Defence with colours reversed.",
+          "arrows": [
+            [
+              "f4",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 2,
+          "san": "e5",
+          "note": "From's Gambit. Black gives a pawn to open lines at White's king.",
+          "arrows": [],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 6,
+          "san": "Bxd6",
+          "note": "The bishop aims straight at h2 and the weakened kingside.",
+          "arrows": [
+            [
+              "d6",
+              "h2"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 7,
+          "san": "Nf3",
+          "note": "The knight stops ...Qh4+.",
+          "arrows": [],
+          "highlights": [
+            "h4"
+          ]
+        },
+        {
+          "ply": 8,
+          "san": "g5",
+          "note": "Black wants ...g4 to chase the knight and renew the threat.",
+          "arrows": [
+            [
+              "g5",
+              "g4"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Control e5 with f4, Nf3, b3 and Bb2, castle short and attack on the kingside.",
+        "black": "Hit back in the centre with ...d5 and ...c5, or go for From's Gambit with ...e5."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Bird Opening: Dutch Variation",
+          "eco": "A03",
+          "moves": [
+            "f4",
+            "d5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Bird Opening: From's Gambit",
+          "eco": "A02",
+          "moves": [
+            "f4",
+            "e5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Bird Opening: Hobbs Gambit",
+          "eco": "A02",
+          "moves": [
+            "f4",
+            "g5"
+          ]
+        }
+      ]
     },
     {
       "id": "larsen",
@@ -1888,7 +7783,36 @@
       "moves": [
         "b3"
       ],
-      "idea": "White fianchettoes the queen's bishop on move one to control the long diagonal."
+      "idea": "White fianchettoes the queen's bishop on move one to control the long diagonal.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Nimzo-Larsen Attack: Classical Variation",
+          "eco": "A01",
+          "moves": [
+            "b3",
+            "d5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Nimzo-Larsen Attack: Dutch Variation",
+          "eco": "A01",
+          "moves": [
+            "b3",
+            "f5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Nimzo-Larsen Attack: English Variation",
+          "eco": "A01",
+          "moves": [
+            "b3",
+            "c5"
+          ]
+        }
+      ]
     },
     {
       "id": "polish",
@@ -1898,7 +7822,36 @@
       "moves": [
         "b4"
       ],
-      "idea": "White pushes b4 on move one to grab queenside space. Also called the Sokolsky."
+      "idea": "White pushes b4 on move one to grab queenside space. Also called the Sokolsky.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Polish Opening, with d5",
+          "eco": "A00",
+          "moves": [
+            "b4",
+            "d5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Polish Opening: Birmingham Gambit",
+          "eco": "A00",
+          "moves": [
+            "b4",
+            "c5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Polish Opening: Dutch Defense",
+          "eco": "A00",
+          "moves": [
+            "b4",
+            "f5"
+          ]
+        }
+      ]
     },
     {
       "id": "grob",
@@ -1908,7 +7861,37 @@
       "moves": [
         "g4"
       ],
-      "idea": "White pushes g4 on move one, an aggressive and risky opening full of traps."
+      "idea": "White pushes g4 on move one, an aggressive and risky opening full of traps.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Grob Opening: Alessi Gambit",
+          "eco": "A00",
+          "moves": [
+            "g4",
+            "f5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Grob Opening: Double Grob",
+          "eco": "A00",
+          "moves": [
+            "g4",
+            "g5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Grob Opening: Double Grob, Coca-Cola Gambit",
+          "eco": "A00",
+          "moves": [
+            "g4",
+            "g5",
+            "f4"
+          ]
+        }
+      ]
     },
     {
       "id": "open-ruy",
@@ -1927,7 +7910,155 @@
         "O-O",
         "Nxe4"
       ],
-      "idea": "Black grabs the e4 pawn with the knight, opening the game for active piece play instead of the slow Closed Ruy."
+      "idea": "Black grabs the e4 pawn with the knight, opening the game for active piece play instead of the slow Closed Ruy.",
+      "walk": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O",
+        "Nxe4",
+        "d4",
+        "b5",
+        "Bb3",
+        "d5",
+        "dxe5",
+        "Be6"
+      ],
+      "steps": [
+        {
+          "ply": 10,
+          "san": "Nxe4",
+          "note": "Black takes the centre pawn instead of playing ...Be7.",
+          "arrows": [],
+          "highlights": [
+            "e4"
+          ]
+        },
+        {
+          "ply": 11,
+          "san": "d4",
+          "note": "White doesn't take back at once. d4 opens the centre while Black's king is still uncastled.",
+          "arrows": [
+            [
+              "d4",
+              "e5"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 12,
+          "san": "b5",
+          "note": "The bishop on a4 is eyeing the c6 knight, so Black kicks it first.",
+          "arrows": [
+            [
+              "b5",
+              "a4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 14,
+          "san": "d5",
+          "note": "A pawn on d5 holds the knight on e4, the pride of the Open Ruy.",
+          "arrows": [
+            [
+              "d5",
+              "e4"
+            ]
+          ],
+          "highlights": []
+        },
+        {
+          "ply": 15,
+          "san": "dxe5",
+          "note": "White wins the pawn back, and the e5 pawn gives White space.",
+          "arrows": [],
+          "highlights": [
+            "e5"
+          ]
+        },
+        {
+          "ply": 16,
+          "san": "Be6",
+          "note": "Black guards d5. Black has active pieces, White has space.",
+          "arrows": [
+            [
+              "e6",
+              "d5"
+            ]
+          ],
+          "highlights": []
+        }
+      ],
+      "plans": {
+        "white": "Use the space from e5, and pressure d5 and the e4 knight with c3, Nbd2 and Bc2.",
+        "black": "Keep the e4 knight strong, use the active pieces, and look for ...c5 or ...f6 for counterplay."
+      },
+      "whyDraft": true,
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Morphy Defense, Tartakower Variation",
+          "eco": "C80",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Ba4",
+            "Nf6",
+            "O-O",
+            "Nxe4",
+            "Qe2"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Open, Knorre Variation",
+          "eco": "C80",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Ba4",
+            "Nf6",
+            "O-O",
+            "Nxe4",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Ruy Lopez: Open, Riga Variation",
+          "eco": "C80",
+          "moves": [
+            "e4",
+            "e5",
+            "Nf3",
+            "Nc6",
+            "Bb5",
+            "a6",
+            "Ba4",
+            "Nf6",
+            "O-O",
+            "Nxe4",
+            "d4",
+            "exd4"
+          ]
+        }
+      ]
     },
     {
       "id": "kan",
@@ -1944,7 +8075,57 @@
         "Nxd4",
         "a6"
       ],
-      "idea": "Black plays e6 and a6, a flexible setup that keeps White's pieces off b5 and delays development."
+      "idea": "Black plays e6 and a6, a flexible setup that keeps White's pieces off b5 and delays development.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Kan Variation, Knight Variation",
+          "eco": "B43",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "a6",
+            "Nc3"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Kan Variation, Maróczy Bind, Réti Variation",
+          "eco": "B41",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "a6",
+            "c4"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Kan Variation, Modern Variation",
+          "eco": "B42",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "e6",
+            "d4",
+            "cxd4",
+            "Nxd4",
+            "a6",
+            "Bd3"
+          ]
+        }
+      ]
     },
     {
       "id": "moscow",
@@ -1958,7 +8139,22 @@
         "d6",
         "Bb5+"
       ],
-      "idea": "White checks with Bb5 to trade pieces and sidestep the main Sicilian lines."
+      "idea": "White checks with Bb5 to trade pieces and sidestep the main Sicilian lines.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Sicilian Defense: Moscow Variation, Main Line",
+          "eco": "B52",
+          "moves": [
+            "e4",
+            "c5",
+            "Nf3",
+            "d6",
+            "Bb5+",
+            "Bd7"
+          ]
+        }
+      ]
     },
     {
       "id": "grand-prix",
@@ -1993,7 +8189,29 @@
         "O-O",
         "d5"
       ],
-      "idea": "Black sets pawns on c6, d5, e6 and f5: a stone wall that locks e4 and supports a kingside attack."
+      "idea": "Black sets pawns on c6, d5, e6 and f5: a stone wall that locks e4 and supports a kingside attack.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "Dutch Defense: Stonewall Variation, Botvinnik Variation",
+          "eco": "A93",
+          "moves": [
+            "d4",
+            "f5",
+            "c4",
+            "Nf6",
+            "g3",
+            "e6",
+            "Bg2",
+            "Be7",
+            "Nf3",
+            "O-O",
+            "O-O",
+            "d5",
+            "b3"
+          ]
+        }
+      ]
     },
     {
       "id": "dutch-leningrad",
@@ -2026,7 +8244,62 @@
         "d6",
         "f3"
       ],
-      "idea": "White plays f3 to cement e4 and often castles long to storm Black's king."
+      "idea": "White plays f3 to cement e4 and often castles long to storm Black's king.",
+      "transpositions": [
+        {
+          "kind": "related",
+          "name": "King's Indian Defense: Sämisch Variation, Normal Defense",
+          "eco": "E81",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "f3",
+            "O-O"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Indian Defense: Steiner Attack",
+          "eco": "E81",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "f3",
+            "O-O",
+            "Bg5"
+          ]
+        },
+        {
+          "kind": "related",
+          "name": "King's Indian Defense: Sämisch Variation, Bobotsov-Korchnoi-Petrosian Variation",
+          "eco": "E81",
+          "moves": [
+            "d4",
+            "Nf6",
+            "c4",
+            "g6",
+            "Nc3",
+            "Bg7",
+            "e4",
+            "d6",
+            "f3",
+            "O-O",
+            "Nge2"
+          ]
+        }
+      ]
     }
   ]
 }

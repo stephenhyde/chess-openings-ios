@@ -8,6 +8,9 @@ struct LessonView: View {
     @State private var outcome: LessonOutcome?
     @State private var showStreak = false
     @State private var confirmQuit = false
+    /// The opening whose "See why it works" chip shows on the current correct-answer banner.
+    @State private var whyOffer: Opening?
+    @State private var whyOpening: Opening?
 
     init(lesson: Lesson, alreadyCompleted: Bool) {
         _session = State(initialValue: LessonSession(lesson: lesson, alreadyCompleted: alreadyCompleted))
@@ -62,13 +65,28 @@ struct LessonView: View {
                 }
                 .accessibilityLabel("Quit lesson")
                 ProgressBar(value: session.progress)
+                if session.isReplay, case .learn = session.stage {
+                    Button {
+                        Haptics.tap()
+                        withAnimation(.easeInOut(duration: 0.25)) { session.skipLearning() }
+                    } label: {
+                        Text("Skip")
+                            .font(Theme.rounded(15, .heavy))
+                            .foregroundStyle(Theme.blueLip)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 6)
+                            .background(Capsule().fill(Theme.blue.opacity(0.1)))
+                    }
+                    .accessibilityLabel("Skip to the quiz")
+                    .transition(.opacity)
+                }
             }
             .padding(.top, 8)
 
             Group {
                 switch session.stage {
                 case .learn(let i):
-                    LearnCardView(opening: session.toLearn[i]) {
+                    LearnCardView(opening: session.toLearn[i], isRefresher: session.isReplay) {
                         withAnimation(.easeInOut(duration: 0.25)) { session.finishLearnCard() }
                     }
                     .id("learn-\(i)")
@@ -87,13 +105,17 @@ struct LessonView: View {
         .padding(.bottom, 8)
         .overlay(alignment: .bottom) {
             if let feedback = session.feedback {
-                FeedbackPanel(feedback: feedback) {
+                FeedbackPanel(feedback: feedback, onWhy: whyOffer.map { opening in { whyOpening = opening } }) {
+                    whyOffer = nil
                     withAnimation(.easeInOut(duration: 0.25)) { session.advance() }
                 }
                 .transition(.move(edge: .bottom))
             }
         }
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: session.feedback != nil)
+        .sheet(item: $whyOpening) { opening in
+            WhySheet(opening: opening)
+        }
         .confirmationDialog("Quit this lesson?", isPresented: $confirmQuit, titleVisibility: .visible) {
             Button("Quit", role: .destructive) { dismiss() }
             Button("Keep learning", role: .cancel) {}
@@ -119,6 +141,11 @@ struct LessonView: View {
         correct ? Haptics.success() : Haptics.error()
         var headline: String?
         if !correct, case .playIt = session.current?.kind { headline = "Almost! A wrong move on the way" }
+        // The first correct answer for an opening with a walkthrough offers it, once ever.
+        if correct, let opening = session.current?.opening, WhyOffers.shouldOffer(opening) {
+            WhyOffers.markOffered(opening)
+            whyOffer = opening
+        }
         session.answer(correct: correct, answer: text, headline: headline)
     }
 }
@@ -142,6 +169,8 @@ struct ProgressBar: View {
 
 struct FeedbackPanel: View {
     let feedback: LessonSession.Feedback
+    /// Shows a "See why it works" chip when set.
+    var onWhy: (() -> Void)? = nil
     let onContinue: () -> Void
     @State private var praise = ["Nice!", "Great job!", "Spot on!", "Excellent!", "You got it!", "Brilliant!"].randomElement()!
 
@@ -152,6 +181,22 @@ struct FeedbackPanel: View {
                     .font(.system(size: 30, weight: .bold))
                 Text(feedback.correct ? praise : feedback.headline ?? "Not quite")
                     .font(Theme.rounded(feedback.headline == nil ? 24 : 20, .black))
+                Spacer(minLength: 0)
+                if feedback.correct, let onWhy {
+                    Button {
+                        Haptics.tap()
+                        onWhy()
+                    } label: {
+                        Label("See why it works", systemImage: "lightbulb.fill")
+                            .font(Theme.rounded(14, .heavy))
+                            .foregroundStyle(Theme.greenLip)
+                            .padding(.horizontal, 12)
+                            .padding(.vertical, 7)
+                            .background(Capsule().fill(Color.white))
+                            .overlay(Capsule().strokeBorder(Theme.green.opacity(0.5), lineWidth: 1.5))
+                    }
+                    .transition(.scale.combined(with: .opacity))
+                }
             }
             .foregroundStyle(feedback.correct ? Theme.greenLip : Theme.redLip)
 
