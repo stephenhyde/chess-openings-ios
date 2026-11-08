@@ -34,6 +34,7 @@ struct ServerCurriculum: Decodable {
         let number: Int
         let title: String
         let subtitle: String?
+        var color: String? = nil
         let lessons: [ServerLesson]
     }
     struct ServerOpening: Decodable {

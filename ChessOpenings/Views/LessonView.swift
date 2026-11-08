@@ -11,13 +11,17 @@ struct LessonView: View {
     /// The opening whose "See why it works" chip shows on the current correct-answer banner.
     @State private var whyOffer: Opening?
     @State private var whyOpening: Opening?
+    /// The lesson's unit colour; the brand teal for the mixed review.
+    private let tint: UnitColor
 
     init(lesson: Lesson, alreadyCompleted: Bool) {
         _session = State(initialValue: LessonSession(lesson: lesson, alreadyCompleted: alreadyCompleted))
+        tint = UnitColor(lesson: lesson)
     }
 
     init(review openings: [Opening]) {
         _session = State(initialValue: LessonSession(review: openings))
+        tint = .brand
     }
 
     var body: some View {
@@ -51,6 +55,7 @@ struct LessonView: View {
             Haptics.celebrate()
             withAnimation(.spring) { outcome = result }
         }
+        .environment(\.unitColor, tint)
     }
 
     private var quiz: some View {
@@ -72,10 +77,10 @@ struct LessonView: View {
                     } label: {
                         Text("Skip")
                             .font(Theme.rounded(15, .heavy))
-                            .foregroundStyle(Theme.blueLip)
+                            .foregroundStyle(tint.lip)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
-                            .background(Capsule().fill(Theme.blue.opacity(0.1)))
+                            .background(Capsule().fill(tint.soft))
                     }
                     .accessibilityLabel("Skip to the quiz")
                     .transition(.opacity)
@@ -115,6 +120,7 @@ struct LessonView: View {
         .animation(.spring(response: 0.35, dampingFraction: 0.85), value: session.feedback != nil)
         .sheet(item: $whyOpening) { opening in
             WhySheet(opening: opening)
+                .environment(\.unitColor, tint)
         }
         .confirmationDialog("Quit this lesson?", isPresented: $confirmQuit, titleVisibility: .visible) {
             Button("Quit", role: .destructive) { dismiss() }
@@ -152,13 +158,14 @@ struct LessonView: View {
 
 struct ProgressBar: View {
     let value: Double
+    @Environment(\.unitColor) private var tint
 
     var body: some View {
         GeometryReader { geo in
             ZStack(alignment: .leading) {
                 Capsule().fill(Theme.locked)
                 Capsule()
-                    .fill(Theme.blue)
+                    .fill(tint.fill)
                     .frame(width: max(8, geo.size.width * value))
             }
         }

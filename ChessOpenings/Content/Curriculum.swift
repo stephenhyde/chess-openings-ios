@@ -71,6 +71,8 @@ struct Unit: Codable, Identifiable {
     let title: String
     let subtitle: String
     let lessons: [Lesson]
+    /// The unit's colour on the path, as "#RRGGBB" (see `UnitColor`).
+    var color: String? = nil
 }
 
 final class Curriculum {
@@ -114,7 +116,7 @@ final class Curriculum {
     static func usable(_ cached: File, over bundled: File) -> File? {
         guard Set(bundled.units.map(\.id)).isSubset(of: cached.units.map(\.id)),
               Set(bundled.openings.map(\.id)).isSubset(of: cached.openings.map(\.id)) else { return nil }
-        return fillingWhy(cached, from: bundled)
+        return fillingColors(fillingWhy(cached, from: bundled), from: bundled)
     }
 
     /// A curriculum cached from a server that doesn't send walkthroughs yet borrows them from the
@@ -134,6 +136,18 @@ final class Curriculum {
         return File(units: file.units, openings: openings)
     }
 
+    /// A curriculum cached from a server that doesn't send unit colours yet borrows them from the bundled copy.
+    private static func fillingColors(_ file: File, from bundled: File) -> File {
+        let colors = Dictionary(uniqueKeysWithValues: bundled.units.map { ($0.id, $0.color) })
+        let units = file.units.map { u -> Unit in
+            guard u.color == nil, let color = colors[u.id] ?? nil else { return u }
+            var u = u
+            u.color = color
+            return u
+        }
+        return File(units: units, openings: file.openings)
+    }
+
     private static func loadCached() -> File? {
         guard let data = try? Data(contentsOf: CurriculumSync.cacheURL),
               let server = try? APIClient.shared.decode(ServerCurriculum.self, from: data),
@@ -143,7 +157,8 @@ final class Curriculum {
                  lessons: u.lessons.map {
                      Lesson(id: $0.id, title: $0.title, openings: $0.openingIds,
                             isReview: $0.review ? true : nil, piece: $0.piece)
-                 })
+                 },
+                 color: u.color)
         }
         let openings = server.openings.map {
             Opening(id: $0.id, eco: $0.eco, lichessName: $0.lichessName, title: $0.title, moves: $0.moves, idea: $0.idea,

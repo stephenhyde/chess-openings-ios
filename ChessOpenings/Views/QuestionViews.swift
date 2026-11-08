@@ -8,6 +8,7 @@ struct QuestionHeader: View {
     let title: String
     var subtitle: String? = nil
     var isRetry = false
+    @Environment(\.unitColor) private var tint
 
     var body: some View {
         VStack(alignment: .leading, spacing: 6) {
@@ -17,7 +18,7 @@ struct QuestionHeader: View {
             }
             .font(Theme.rounded(13, .heavy))
             .textCase(.uppercase)
-            .foregroundStyle(isRetry ? Theme.flame : color)
+            .foregroundStyle(isRetry ? tint.lip : color)
             Text(title)
                 .font(Theme.rounded(24, .heavy))
                 .foregroundStyle(Theme.ink)
@@ -41,6 +42,7 @@ struct LearnCardView: View {
     let onDone: () -> Void
     @State private var shown = 0
     @State private var showWhy = false
+    @Environment(\.unitColor) private var tint
 
     var body: some View {
         VStack(spacing: 14) {
@@ -49,13 +51,13 @@ struct LearnCardView: View {
                     Text(isRefresher ? "Refresher" : "New opening")
                         .font(Theme.rounded(13, .heavy))
                         .textCase(.uppercase)
-                        .foregroundStyle(Theme.purple)
+                        .foregroundStyle(tint.lip)
                     Text(opening.eco)
                         .font(Theme.rounded(12, .heavy))
                         .foregroundStyle(.white)
                         .padding(.horizontal, 7)
                         .padding(.vertical, 2)
-                        .background(Capsule().fill(Theme.purple))
+                        .background(Capsule().fill(tint.lip))
                     Spacer()
                     if opening.hasWhy {
                         Button {
@@ -64,10 +66,10 @@ struct LearnCardView: View {
                         } label: {
                             Label("Why?", systemImage: "lightbulb.fill")
                                 .font(Theme.rounded(14, .heavy))
-                                .foregroundStyle(Theme.blueLip)
+                                .foregroundStyle(tint.lip)
                                 .padding(.horizontal, 12)
                                 .padding(.vertical, 6)
-                                .background(Capsule().fill(Theme.blue.opacity(0.1)))
+                                .background(Capsule().fill(tint.soft))
                         }
                         .accessibilityLabel("Why does \(opening.title) work?")
                     }
@@ -106,6 +108,7 @@ struct LearnCardView: View {
         }
         .sheet(isPresented: $showWhy) {
             WhySheet(opening: opening)
+                .environment(\.unitColor, tint)
         }
     }
 }
@@ -118,10 +121,11 @@ struct NameItView: View {
     let answered: Bool
     let onAnswer: (Bool, String) -> Void
     @State private var choice: String?
+    @Environment(\.unitColor) private var tint
 
     var body: some View {
         VStack(spacing: 14) {
-            QuestionHeader(tag: "Name it", icon: "eye.fill", color: Theme.blue,
+            QuestionHeader(tag: "Name it", icon: "eye.fill", color: tint.fill,
                            title: "Which opening is this?", isRetry: question.isRetry)
             LineBoard(moves: question.opening.moves, stepDelay: 0.6)
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
@@ -214,12 +218,13 @@ struct PlayItView: View {
     @State private var hadMistake = false
     @State private var busy = true
     @State private var shake: CGFloat = 0
+    @Environment(\.unitColor) private var tint
 
     private var moves: [String] { question.opening.moves }
 
     var body: some View {
         VStack(spacing: 14) {
-            QuestionHeader(tag: "Play it", icon: "hand.tap.fill", color: Theme.purple,
+            QuestionHeader(tag: "Play it", icon: "hand.tap.fill", color: tint.lip,
                            title: "Play the \(question.opening.title)",
                            subtitle: autoPlies > 0 ? "The first moves are set up. You finish the line." : "Make every move, for both sides.",
                            isRetry: question.isRetry)
