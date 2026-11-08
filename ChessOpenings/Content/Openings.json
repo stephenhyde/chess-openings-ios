@@ -119,7 +119,8 @@
           "openings": [
             "pianissimo",
             "closed-ruy",
-            "marshall"
+            "marshall",
+            "open-ruy"
           ]
         },
         {
@@ -176,6 +177,16 @@
             "smith-morra"
           ],
           "piece": "R"
+        },
+        {
+          "id": "sicilian-5",
+          "title": "Sicilian sidelines",
+          "openings": [
+            "kan",
+            "moscow",
+            "grand-prix"
+          ],
+          "piece": "Q"
         },
         {
           "id": "sicilian-review",
@@ -328,7 +339,8 @@
           "openings": [
             "kid-orthodox",
             "grunfeld",
-            "old-indian"
+            "old-indian",
+            "kid-samisch"
           ],
           "piece": "B"
         },
@@ -344,10 +356,12 @@
         },
         {
           "id": "indian-4",
-          "title": "Sharp replies to d4",
+          "title": "Benoni and Dutch",
           "openings": [
             "benoni",
-            "dutch"
+            "dutch",
+            "dutch-stonewall",
+            "dutch-leningrad"
           ],
           "piece": "Q"
         },
@@ -1895,6 +1909,124 @@
         "g4"
       ],
       "idea": "White pushes g4 on move one, an aggressive and risky opening full of traps."
+    },
+    {
+      "id": "open-ruy",
+      "eco": "C80",
+      "lichessName": "Ruy Lopez: Open",
+      "title": "Open Ruy López",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O",
+        "Nxe4"
+      ],
+      "idea": "Black grabs the e4 pawn with the knight, opening the game for active piece play instead of the slow Closed Ruy."
+    },
+    {
+      "id": "kan",
+      "eco": "B41",
+      "lichessName": "Sicilian Defense: Kan Variation",
+      "title": "Kan Variation",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "e6",
+        "d4",
+        "cxd4",
+        "Nxd4",
+        "a6"
+      ],
+      "idea": "Black plays e6 and a6, a flexible setup that keeps White's pieces off b5 and delays development."
+    },
+    {
+      "id": "moscow",
+      "eco": "B51",
+      "lichessName": "Sicilian Defense: Moscow Variation",
+      "title": "Moscow Variation",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "d6",
+        "Bb5+"
+      ],
+      "idea": "White checks with Bb5 to trade pieces and sidestep the main Sicilian lines."
+    },
+    {
+      "id": "grand-prix",
+      "eco": "B23",
+      "lichessName": "Sicilian Defense: Grand Prix Attack",
+      "title": "Grand Prix Attack",
+      "moves": [
+        "e4",
+        "c5",
+        "Nc3",
+        "Nc6",
+        "f4"
+      ],
+      "idea": "White plays Nc3 and f4 for a quick kingside attack, avoiding the Open Sicilian."
+    },
+    {
+      "id": "dutch-stonewall",
+      "eco": "A92",
+      "lichessName": "Dutch Defense: Stonewall Variation",
+      "title": "Stonewall Dutch",
+      "moves": [
+        "d4",
+        "f5",
+        "c4",
+        "Nf6",
+        "g3",
+        "e6",
+        "Bg2",
+        "Be7",
+        "Nf3",
+        "O-O",
+        "O-O",
+        "d5"
+      ],
+      "idea": "Black sets pawns on c6, d5, e6 and f5: a stone wall that locks e4 and supports a kingside attack."
+    },
+    {
+      "id": "dutch-leningrad",
+      "eco": "A86",
+      "lichessName": "Dutch Defense: Leningrad Variation",
+      "title": "Leningrad Dutch",
+      "moves": [
+        "d4",
+        "f5",
+        "c4",
+        "Nf6",
+        "g3",
+        "g6"
+      ],
+      "idea": "Black combines f5 with a g7 fianchetto, a sharp, King's Indian-style Dutch."
+    },
+    {
+      "id": "kid-samisch",
+      "eco": "E80",
+      "lichessName": "King's Indian Defense: Sämisch Variation",
+      "title": "KID Sämisch",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "g6",
+        "Nc3",
+        "Bg7",
+        "e4",
+        "d6",
+        "f3"
+      ],
+      "idea": "White plays f3 to cement e4 and often castles long to storm Black's king."
     }
   ]
 }
