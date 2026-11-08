@@ -169,12 +169,13 @@ struct NextMoveView: View {
                            title: "\(question.opening.title): \(side)'s \(Notation.ordinal(ply / 2 + 1)) move?",
                            isRetry: question.isRetry)
             LineBoard(moves: Array(question.opening.moves.prefix(ply)),
-                      instant: max(0, ply - 4), stepDelay: 0.45, showReplay: false, extraMove: reveal)
+                      instant: max(0, ply - 4), stepDelay: 0.45, showReplay: false, extraMove: reveal ?? choice)
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)], spacing: 10) {
                 ForEach(options, id: \.self) { option in
                     ChoiceTile(label: Notation.figurine(option), look: look(option), size: 24) {
+                        // Tapping a choice previews it on the board; tapping it again takes it back.
                         Haptics.tap()
-                        choice = option
+                        choice = choice == option ? nil : option
                     }
                 }
             }

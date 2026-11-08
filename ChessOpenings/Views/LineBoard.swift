@@ -7,13 +7,20 @@ struct LineBoard: View {
     var instant = 0
     var stepDelay = 0.7
     var showReplay = true
-    /// A move played on top of the line once it's set (used to reveal an answer).
+    /// A move shown on top of the finished line: a previewed choice, or the revealed answer.
+    /// Changing it takes the old move back before playing the new one; nil returns to the line's end.
     var extraMove: String? = nil
     var onPly: (Int) -> Void = { _ in }
 
     @State private var position = Position.start
     @State private var lastMove: Move?
     @State private var run = 0
+    /// The position at the end of the line, and the move that reached it.
+    @State private var base = Position.start
+    @State private var baseLastMove: Move?
+    @State private var lineDone = false
+    /// The extra move currently on the board.
+    @State private var shownExtra: String?
 
     var body: some View {
         VStack(spacing: 8) {
@@ -36,16 +43,15 @@ struct LineBoard: View {
             }
         }
         .task(id: run) { await play() }
-        .onChange(of: extraMove) { _, san in
-            guard let san, let move = position.resolve(san) else { return }
-            position.apply(move)
-            lastMove = move
-            Haptics.move()
-        }
+        // `task(id:)` cancels the previous run, so rapid taps never stack animations.
+        .task(id: extraMove) { await showExtra(extraMove) }
     }
 
     private func play() async {
+        lineDone = false
+        shownExtra = nil
         var p = Position.after(moves, count: instant)
+        var last: Move?
         var transaction = Transaction()
         transaction.disablesAnimations = true
         withTransaction(transaction) {
@@ -57,12 +63,45 @@ struct LineBoard: View {
         for (i, san) in moves.enumerated().dropFirst(instant) {
             guard !Task.isCancelled, let move = p.resolve(san) else { return }
             p.apply(move)
+            last = move
+            if extraMove != nil { continue }  // a choice was tapped: skip to the end of the line
             position = p
             lastMove = move
             onPly(i + 1)
             Haptics.move()
-            try? await Task.sleep(for: .seconds(stepDelay))
+            if i + 1 < moves.count { try? await Task.sleep(for: .seconds(stepDelay)) }
         }
+        guard !Task.isCancelled else { return }
+        base = p
+        baseLastMove = last
+        position = p
+        lastMove = last
+        onPly(moves.count)
+        lineDone = true
+        await showExtra(extraMove)
+    }
+
+    /// Puts `san` on top of the finished line, taking back whatever extra move is showing first.
+    private func showExtra(_ san: String?) async {
+        while !lineDone {
+            try? await Task.sleep(for: .milliseconds(40))
+            if Task.isCancelled { return }
+        }
+        guard san != shownExtra else { return }
+        if shownExtra != nil {
+            position = base
+            lastMove = baseLastMove
+            shownExtra = nil
+            guard san != nil else { return }
+            // Let the take-back land before the next move starts.
+            try? await Task.sleep(for: .milliseconds(280))
+            guard !Task.isCancelled else { return }
+        }
+        guard let san, let move = base.resolve(san) else { return }
+        position = base.applying(move)
+        lastMove = move
+        shownExtra = san
+        Haptics.move()
     }
 }
 

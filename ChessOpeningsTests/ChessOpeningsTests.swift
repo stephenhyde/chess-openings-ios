@@ -76,4 +76,20 @@ final class ChessOpeningsTests: XCTestCase {
         XCTAssertEqual(store.streak, 0)
         XCTAssertEqual(store.recordLesson(lesson, correctFirstTry: 9, questions: 9).streak, 1)
     }
+
+    /// Next-move choices are previewed on the board, so every one must be playable from the question position.
+    func testNextMoveChoicesAreAllPlayable() {
+        let pool = Curriculum.shared.openings
+        for opening in pool {
+            guard case let .nextMove(ply, options) = QuestionMaker.nextMove(opening, pool).kind else {
+                return XCTFail("expected a next-move question")
+            }
+            let position = Position.after(opening.moves, count: ply)
+            XCTAssertEqual(options.count, 4, opening.title)
+            XCTAssertTrue(options.contains(opening.moves[ply]), opening.title)
+            for option in options {
+                XCTAssertNotNil(position.resolve(option), "\(opening.title): \(option) can't be previewed")
+            }
+        }
+    }
 }
