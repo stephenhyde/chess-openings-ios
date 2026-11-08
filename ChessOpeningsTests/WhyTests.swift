@@ -65,3 +65,13 @@ final class WhyTests: XCTestCase {
         XCTAssertFalse(WhyOffers.shouldOffer(withWhy, defaults: defaults))
     }
 }
+
+final class CurriculumCacheTests: XCTestCase {
+    func testACacheOlderThanTheAppIsIgnored() {
+        let bundled = Curriculum.loadBundled()
+        let oneUnit = Curriculum.File(units: [bundled.units[1]],
+                                      openings: bundled.openings.filter { o in bundled.units[1].lessons.contains { $0.openings.contains(o.id) } })
+        XCTAssertNil(Curriculum.usable(oneUnit, over: bundled))
+        XCTAssertNotNil(Curriculum.usable(bundled, over: bundled))
+    }
+}

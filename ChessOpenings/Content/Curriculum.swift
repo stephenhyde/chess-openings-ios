@@ -83,7 +83,7 @@ final class Curriculum {
     private let byID: [String: Opening]
     private let unitByLesson: [String: Unit]
 
-    private struct File: Codable {
+    struct File: Codable {
         let units: [Unit]
         let openings: [Opening]
     }
@@ -91,7 +91,7 @@ final class Curriculum {
     /// Uses the copy last downloaded from the server when there is one, else the one bundled with the app.
     init() {
         let bundled = Self.loadBundled()
-        let file = Self.loadCached().map { Self.fillingWhy($0, from: bundled) } ?? bundled
+        let file = Self.loadCached().flatMap { Self.usable($0, over: bundled) } ?? bundled
         units = file.units
         openings = file.openings
         lessons = file.units.flatMap(\.lessons)
@@ -99,13 +99,22 @@ final class Curriculum {
         unitByLesson = Dictionary(uniqueKeysWithValues: file.units.flatMap { u in u.lessons.map { ($0.id, u) } })
     }
 
-    private static func loadBundled() -> File {
+    static func loadBundled() -> File {
         guard let url = Bundle.main.url(forResource: "Openings", withExtension: "json"),
               let data = try? Data(contentsOf: url),
               let file = try? JSONDecoder().decode(File.self, from: data) else {
             fatalError("Openings.json missing or invalid")
         }
         return file
+    }
+
+    /// The server copy wins, unless it is older than the app: a cache missing units or openings
+    /// that ship in the app (say, downloaded before they were added, from a server the device can no
+    /// longer reach) would otherwise hide them for good.
+    static func usable(_ cached: File, over bundled: File) -> File? {
+        guard Set(bundled.units.map(\.id)).isSubset(of: cached.units.map(\.id)),
+              Set(bundled.openings.map(\.id)).isSubset(of: cached.openings.map(\.id)) else { return nil }
+        return fillingWhy(cached, from: bundled)
     }
 
     /// A curriculum cached from a server that doesn't send walkthroughs yet borrows them from the
