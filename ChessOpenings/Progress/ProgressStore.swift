@@ -90,18 +90,24 @@ final class ProgressStore {
 
     func timesCompleted(_ lesson: Lesson) -> Int { state.completedLessons[lesson.id] ?? 0 }
 
-    func isUnlocked(_ lesson: Lesson, in unit: Unit) -> Bool {
-        guard let index = unit.lessons.firstIndex(of: lesson), index > 0 else { return true }
-        return timesCompleted(unit.lessons[index - 1]) > 0
+    /// A lesson opens when the one before it on the path is done. Nothing that was open is ever
+    /// locked again: a lesson also stays open if it, or a later lesson in its unit, is done.
+    func isUnlocked(_ lesson: Lesson, in curriculum: Curriculum) -> Bool {
+        let lessons = curriculum.lessons
+        guard let index = lessons.firstIndex(of: lesson), index > 0 else { return true }
+        if timesCompleted(lessons[index - 1]) > 0 { return true }
+        let unitLessons = curriculum.unit(of: lesson)?.lessons ?? [lesson]
+        let position = unitLessons.firstIndex(of: lesson) ?? 0
+        return unitLessons[position...].contains { timesCompleted($0) > 0 }
     }
 
-    /// First lesson not yet completed, which the path highlights.
-    func currentLesson(in unit: Unit) -> Lesson? {
-        unit.lessons.first { timesCompleted($0) == 0 }
+    /// First open lesson not yet completed, which the path highlights.
+    func currentLesson(in curriculum: Curriculum) -> Lesson? {
+        curriculum.lessons.first { timesCompleted($0) == 0 && isUnlocked($0, in: curriculum) }
     }
 
-    func openingsLearned(in curriculum: Curriculum) -> Int {
-        curriculum.unit.lessons.filter { timesCompleted($0) > 0 }
+    func openingsLearned(in curriculum: Curriculum, unit: Unit? = nil) -> Int {
+        (unit?.lessons ?? curriculum.lessons).filter { timesCompleted($0) > 0 }
             .flatMap { $0.review ? [] : $0.openings }.uniqued().count
     }
 

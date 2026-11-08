@@ -19,7 +19,7 @@ final class APISyncTests: XCTestCase {
         XCTAssertEqual(progress.xp, 0)
 
         // Play lesson 1 perfectly: every question answered right on the first try.
-        let lesson = Curriculum.shared.unit.lessons[0]
+        let lesson = Curriculum.shared.lessons[0]
         let session = LessonSession(lesson: lesson, alreadyCompleted: true)
         while session.stage != .complete {
             session.answer(correct: true, answer: "")

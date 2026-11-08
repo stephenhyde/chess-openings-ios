@@ -33,21 +33,26 @@ struct Unit: Codable, Identifiable {
 final class Curriculum {
     static let shared = Curriculum()
 
-    let unit: Unit
+    let units: [Unit]
     let openings: [Opening]
+    /// Every lesson in path order, across units.
+    let lessons: [Lesson]
     private let byID: [String: Opening]
+    private let unitByLesson: [String: Unit]
 
     private struct File: Codable {
-        let unit: Unit
+        let units: [Unit]
         let openings: [Opening]
     }
 
     /// Uses the copy last downloaded from the server when there is one, else the one bundled with the app.
     init() {
         let file = Self.loadCached() ?? Self.loadBundled()
-        unit = file.unit
+        units = file.units
         openings = file.openings
+        lessons = file.units.flatMap(\.lessons)
         byID = Dictionary(uniqueKeysWithValues: file.openings.map { ($0.id, $0) })
+        unitByLesson = Dictionary(uniqueKeysWithValues: file.units.flatMap { u in u.lessons.map { ($0.id, u) } })
     }
 
     private static func loadBundled() -> File {
@@ -62,32 +67,38 @@ final class Curriculum {
     private static func loadCached() -> File? {
         guard let data = try? Data(contentsOf: CurriculumSync.cacheURL),
               let server = try? APIClient.shared.decode(ServerCurriculum.self, from: data),
-              let first = server.units.first else { return nil }
-        let unit = Unit(id: first.id, number: first.number, title: first.title, subtitle: first.subtitle ?? "",
-                        lessons: first.lessons.map {
-                            Lesson(id: $0.id, title: $0.title, openings: $0.openingIds,
-                                   isReview: $0.review ? true : nil, piece: $0.piece)
-                        })
+              !server.units.isEmpty else { return nil }
+        let units = server.units.map { u in
+            Unit(id: u.id, number: u.number, title: u.title, subtitle: u.subtitle ?? "",
+                 lessons: u.lessons.map {
+                     Lesson(id: $0.id, title: $0.title, openings: $0.openingIds,
+                            isReview: $0.review ? true : nil, piece: $0.piece)
+                 })
+        }
         let openings = server.openings.map {
             Opening(id: $0.id, eco: $0.eco, lichessName: $0.lichessName, title: $0.title, moves: $0.moves, idea: $0.idea)
         }
         // Every lesson must point at openings we have, or the cache is ignored.
         let ids = Set(openings.map(\.id))
-        guard unit.lessons.allSatisfy({ $0.openings.allSatisfy(ids.contains) }) else { return nil }
-        return File(unit: unit, openings: openings)
+        guard units.allSatisfy({ $0.lessons.allSatisfy { $0.openings.allSatisfy(ids.contains) } }) else { return nil }
+        return File(units: units, openings: openings)
     }
 
     func opening(_ id: String) -> Opening? { byID[id] }
 
-    /// Openings taught in this lesson (the review lesson covers the whole unit).
+    func unit(of lesson: Lesson) -> Unit? { unitByLesson[lesson.id] }
+
+    /// Openings taught in this lesson (a unit's review lesson covers that whole unit).
     func openings(in lesson: Lesson) -> [Opening] {
-        lesson.review ? openings : lesson.openings.compactMap { byID[$0] }
+        guard lesson.review else { return lesson.openings.compactMap { byID[$0] } }
+        return (unit(of: lesson)?.lessons ?? []).filter { !$0.review }
+            .flatMap { $0.openings.compactMap { byID[$0] } }.uniqued()
     }
 
     /// Everything taught up to and including this lesson, used for answer choices.
     func openingsLearned(through lesson: Lesson) -> [Opening] {
-        guard let index = unit.lessons.firstIndex(of: lesson) else { return openings(in: lesson) }
-        return unit.lessons[...index].flatMap { openings(in: $0) }.uniqued()
+        guard let index = lessons.firstIndex(of: lesson) else { return openings(in: lesson) }
+        return lessons[...index].flatMap { openings(in: $0) }.uniqued()
     }
 }
 

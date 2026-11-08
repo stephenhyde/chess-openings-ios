@@ -16,15 +16,16 @@ struct PathView: View {
             header
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
-                    unitCard
-                    timeline
-                    comingSoon
+                    ForEach(curriculum.units) { unit in
+                        unitCard(unit)
+                        timeline(unit)
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 8)
                 .padding(.bottom, 24)
             }
-            if let next = progress.currentLesson(in: curriculum.unit) {
+            if let next = progress.currentLesson(in: curriculum) {
                 Button(startTitle(next)) {
                     Haptics.tap()
                     playing = next
@@ -43,7 +44,7 @@ struct PathView: View {
             }
         }) { lesson in
             LessonSheet(lesson: lesson, number: number(of: lesson),
-                        unlocked: progress.isUnlocked(lesson, in: curriculum.unit),
+                        unlocked: progress.isUnlocked(lesson, in: curriculum),
                         completed: progress.timesCompleted(lesson) > 0) {
                 startNext = lesson
                 picked = nil
@@ -96,30 +97,31 @@ struct PathView: View {
         .padding(.vertical, 12)
     }
 
-    private var unitCard: some View {
-        let learned = progress.openingsLearned(in: curriculum)
-        let total = curriculum.openings.count
+    private func unitCard(_ unit: Unit) -> some View {
+        let learned = progress.openingsLearned(in: curriculum, unit: unit)
+        let total = unit.lessons.filter { !$0.review }.flatMap(\.openings).uniqued().count
         return VStack(alignment: .leading, spacing: 6) {
-            Text("Unit \(curriculum.unit.number) · \(learned) of \(total) learned")
+            Text("Unit \(unit.number) · \(learned) of \(total) learned")
                 .font(Theme.rounded(14, .medium))
                 .foregroundStyle(Theme.inkSoft)
-            Text(curriculum.unit.title)
+            Text(unit.title)
                 .font(Theme.rounded(26, .bold))
                 .foregroundStyle(Theme.ink)
-            Text(curriculum.unit.subtitle)
+            Text(unit.subtitle)
                 .font(Theme.rounded(15, .regular))
                 .foregroundStyle(Theme.inkSoft)
-            ProgressBar(value: Double(learned) / Double(total))
+            ProgressBar(value: total == 0 ? 0 : Double(learned) / Double(total))
                 .padding(.top, 8)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
         .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card))
         .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.line, lineWidth: 1))
+        .padding(.top, unit.number == 1 ? 0 : 16)
     }
 
-    private var timeline: some View {
-        let lessons = curriculum.unit.lessons
+    private func timeline(_ unit: Unit) -> some View {
+        let lessons = unit.lessons
         return VStack(spacing: 0) {
             ForEach(Array(lessons.enumerated()), id: \.element.id) { index, lesson in
                 if index > 0 {
@@ -142,38 +144,27 @@ struct PathView: View {
         CGFloat(sin(Double(index) * .pi / 2.5)) * 80
     }
 
-    private var comingSoon: some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Label("Next up: the Sicilian", systemImage: "lock")
-                .font(Theme.rounded(16, .semibold))
-                .foregroundStyle(Theme.inkSoft)
-            Text("French and Caro-Kann, Queen's Gambit, London and Indian systems, and gambits follow.")
-                .font(Theme.rounded(14, .regular))
-                .foregroundStyle(Theme.inkSoft)
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(16)
-        .background(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.line, style: StrokeStyle(lineWidth: 1, dash: [5, 4])))
-    }
-
     private func offerSaveProgress() {
         guard !savePromptShown, !account.isSignedIn, account.canSignIn,
-              curriculum.unit.lessons.contains(where: { progress.timesCompleted($0) > 0 }) else { return }
+              curriculum.lessons.contains(where: { progress.timesCompleted($0) > 0 }) else { return }
         savePromptShown = true
         showSavePrompt = true
     }
 
     private func number(of lesson: Lesson) -> Int {
-        (curriculum.unit.lessons.firstIndex(of: lesson) ?? 0) + 1
+        (curriculum.unit(of: lesson)?.lessons.firstIndex(of: lesson) ?? 0) + 1
     }
 
     private func startTitle(_ lesson: Lesson) -> String {
-        number(of: lesson) == 1 ? "Start lesson 1" : "Continue with lesson \(number(of: lesson))"
+        if curriculum.lessons.first == lesson { return "Start lesson 1" }
+        let unitNumber = curriculum.unit(of: lesson)?.number ?? 1
+        return lesson.review ? "Continue with the unit \(unitNumber) review"
+                             : "Continue with unit \(unitNumber), lesson \(number(of: lesson))"
     }
 
     private func state(of lesson: Lesson) -> LessonNode.NodeState {
         if progress.timesCompleted(lesson) > 0 { return .done }
-        if progress.isUnlocked(lesson, in: curriculum.unit) { return .current }
+        if progress.isUnlocked(lesson, in: curriculum) { return .current }
         return .locked
     }
 }
@@ -306,7 +297,7 @@ struct LessonSheet: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Lesson \(number) of \(curriculum.unit.lessons.count)")
+            Text("Unit \(curriculum.unit(of: lesson)?.number ?? 1) · Lesson \(number) of \(curriculum.unit(of: lesson)?.lessons.count ?? 1)")
                 .font(Theme.rounded(14, .heavy))
                 .textCase(.uppercase)
                 .foregroundStyle(Theme.inkSoft)
@@ -314,7 +305,7 @@ struct LessonSheet: View {
                 .font(Theme.rounded(26, .black))
                 .foregroundStyle(Theme.ink)
             if lesson.review {
-                Text("A mixed quiz on all \(curriculum.openings.count) openings in this unit.")
+                Text("A mixed quiz on all \(curriculum.openings(in: lesson).count) openings in this unit.")
                     .font(Theme.rounded(16, .medium))
                     .foregroundStyle(Theme.inkSoft)
             } else {

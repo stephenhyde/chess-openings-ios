@@ -1,64 +1,1659 @@
 {
   "source": "Names, ECO codes and move orders from lichess-org/chess-openings (CC0 public domain). Ideas written for this app.",
-  "unit": {
-    "id": "italian-ruy",
-    "number": 1,
-    "title": "Italian & Ruy López",
-    "subtitle": "1. e4 e5 2. Nf3 Nc6, then where does the bishop go?",
-    "lessons": [
-      { "id": "italian-1", "piece": "B", "title": "The Italian Game", "openings": ["italian", "giuoco-piano", "two-knights"] },
-      { "id": "italian-2", "piece": "N", "title": "Sharp Italians", "openings": ["evans-gambit", "knight-attack", "fried-liver"] },
-      { "id": "ruy-1", "piece": "B", "title": "The Ruy López", "openings": ["ruy-lopez", "morphy", "berlin"] },
-      { "id": "ruy-2", "piece": "P", "title": "Ruy López side roads", "openings": ["steinitz", "schliemann", "exchange-ruy"] },
-      { "id": "main-lines", "piece": "R", "title": "Main lines", "openings": ["pianissimo", "closed-ruy", "marshall"] },
-      { "id": "unit-review", "piece": "K", "title": "Unit review", "openings": [], "isReview": true }
-    ]
-  },
+  "units": [
+    {
+      "id": "e4-basics",
+      "number": 1,
+      "title": "King's Pawn basics",
+      "subtitle": "1. e4: the most popular first move, and how Black answers it.",
+      "lessons": [
+        {
+          "id": "e4-1",
+          "title": "First replies to e4 e5",
+          "openings": [
+            "kings-knight",
+            "petrov",
+            "philidor"
+          ],
+          "piece": "P"
+        },
+        {
+          "id": "e4-2",
+          "title": "Scotch and Four Knights",
+          "openings": [
+            "scotch",
+            "scotch-classical",
+            "four-knights"
+          ],
+          "piece": "N"
+        },
+        {
+          "id": "e4-3",
+          "title": "Vienna and friends",
+          "openings": [
+            "vienna",
+            "bishops-opening",
+            "ponziani"
+          ],
+          "piece": "B"
+        },
+        {
+          "id": "e4-4",
+          "title": "Other answers to e4",
+          "openings": [
+            "scandinavian",
+            "alekhine",
+            "pirc"
+          ],
+          "piece": "Q"
+        },
+        {
+          "id": "e4-review",
+          "title": "Unit review",
+          "openings": [],
+          "isReview": true,
+          "piece": "K"
+        }
+      ]
+    },
+    {
+      "id": "italian-ruy",
+      "number": 2,
+      "title": "Italian & Ruy López",
+      "subtitle": "1. e4 e5 2. Nf3 Nc6, then where does the bishop go?",
+      "lessons": [
+        {
+          "id": "italian-1",
+          "piece": "B",
+          "title": "The Italian Game",
+          "openings": [
+            "italian",
+            "giuoco-piano",
+            "two-knights"
+          ]
+        },
+        {
+          "id": "italian-2",
+          "piece": "N",
+          "title": "Sharp Italians",
+          "openings": [
+            "evans-gambit",
+            "knight-attack",
+            "fried-liver"
+          ]
+        },
+        {
+          "id": "ruy-1",
+          "piece": "B",
+          "title": "The Ruy López",
+          "openings": [
+            "ruy-lopez",
+            "morphy",
+            "berlin"
+          ]
+        },
+        {
+          "id": "ruy-2",
+          "piece": "P",
+          "title": "Ruy López side roads",
+          "openings": [
+            "steinitz",
+            "schliemann",
+            "exchange-ruy"
+          ]
+        },
+        {
+          "id": "main-lines",
+          "piece": "R",
+          "title": "Main lines",
+          "openings": [
+            "pianissimo",
+            "closed-ruy",
+            "marshall"
+          ]
+        },
+        {
+          "id": "unit-review",
+          "piece": "K",
+          "title": "Unit review",
+          "openings": [],
+          "isReview": true
+        }
+      ]
+    },
+    {
+      "id": "sicilian",
+      "number": 3,
+      "title": "The Sicilian",
+      "subtitle": "1. e4 c5: Black's sharpest answer to e4.",
+      "lessons": [
+        {
+          "id": "sicilian-1",
+          "title": "Meet the Sicilian",
+          "openings": [
+            "sicilian",
+            "open-sicilian",
+            "alapin"
+          ],
+          "piece": "P"
+        },
+        {
+          "id": "sicilian-2",
+          "title": "Najdorf and Dragon",
+          "openings": [
+            "najdorf",
+            "dragon",
+            "scheveningen"
+          ],
+          "piece": "N"
+        },
+        {
+          "id": "sicilian-3",
+          "title": "More Open Sicilians",
+          "openings": [
+            "taimanov",
+            "accelerated-dragon",
+            "sveshnikov"
+          ],
+          "piece": "B"
+        },
+        {
+          "id": "sicilian-4",
+          "title": "Anti-Sicilians",
+          "openings": [
+            "closed-sicilian",
+            "rossolimo",
+            "smith-morra"
+          ],
+          "piece": "R"
+        },
+        {
+          "id": "sicilian-review",
+          "title": "Unit review",
+          "openings": [],
+          "isReview": true,
+          "piece": "K"
+        }
+      ]
+    },
+    {
+      "id": "french-caro",
+      "number": 4,
+      "title": "French and Caro-Kann",
+      "subtitle": "1. e4 e6 and 1. e4 c6: two rock-solid defences.",
+      "lessons": [
+        {
+          "id": "french-1",
+          "title": "The French Defense",
+          "openings": [
+            "french",
+            "french-advance",
+            "french-exchange"
+          ],
+          "piece": "P"
+        },
+        {
+          "id": "french-2",
+          "title": "French main lines",
+          "openings": [
+            "winawer",
+            "french-classical",
+            "french-tarrasch"
+          ],
+          "piece": "N"
+        },
+        {
+          "id": "caro-1",
+          "title": "The Caro-Kann",
+          "openings": [
+            "caro-kann",
+            "caro-advance",
+            "caro-exchange"
+          ],
+          "piece": "B"
+        },
+        {
+          "id": "caro-2",
+          "title": "Caro-Kann main lines",
+          "openings": [
+            "caro-classical",
+            "panov",
+            "caro-two-knights"
+          ],
+          "piece": "R"
+        },
+        {
+          "id": "french-caro-review",
+          "title": "Unit review",
+          "openings": [],
+          "isReview": true,
+          "piece": "K"
+        }
+      ]
+    },
+    {
+      "id": "queens-gambit",
+      "number": 5,
+      "title": "Queen's Gambit",
+      "subtitle": "1. d4 d5 2. c4: the classical way to play d4.",
+      "lessons": [
+        {
+          "id": "qg-1",
+          "title": "The Queen's Gambit",
+          "openings": [
+            "queens-gambit",
+            "qgd",
+            "qga"
+          ],
+          "piece": "P"
+        },
+        {
+          "id": "qg-2",
+          "title": "Slav and Semi-Slav",
+          "openings": [
+            "slav",
+            "slav-exchange",
+            "semi-slav"
+          ],
+          "piece": "N"
+        },
+        {
+          "id": "qg-3",
+          "title": "Declined in depth",
+          "openings": [
+            "qgd-exchange",
+            "qgd-orthodox",
+            "tarrasch-defense"
+          ],
+          "piece": "B"
+        },
+        {
+          "id": "qg-4",
+          "title": "Catalan and Albin",
+          "openings": [
+            "catalan",
+            "albin"
+          ],
+          "piece": "R"
+        },
+        {
+          "id": "qg-review",
+          "title": "Unit review",
+          "openings": [],
+          "isReview": true,
+          "piece": "K"
+        }
+      ]
+    },
+    {
+      "id": "london-indian",
+      "number": 6,
+      "title": "London and Indian systems",
+      "subtitle": "Setups for White, and Black's Indian defences to 1. d4.",
+      "lessons": [
+        {
+          "id": "system-1",
+          "title": "System openings",
+          "openings": [
+            "london",
+            "colle",
+            "trompowsky"
+          ],
+          "piece": "P"
+        },
+        {
+          "id": "indian-1",
+          "title": "King's Indian and Grünfeld",
+          "openings": [
+            "kid",
+            "kid-orthodox",
+            "grunfeld"
+          ],
+          "piece": "N"
+        },
+        {
+          "id": "indian-2",
+          "title": "Nimzo and Queen's Indian",
+          "openings": [
+            "nimzo",
+            "nimzo-classical",
+            "queens-indian"
+          ],
+          "piece": "B"
+        },
+        {
+          "id": "indian-3",
+          "title": "Sharp replies to d4",
+          "openings": [
+            "benoni",
+            "dutch",
+            "bogo-indian"
+          ],
+          "piece": "R"
+        },
+        {
+          "id": "london-indian-review",
+          "title": "Unit review",
+          "openings": [],
+          "isReview": true,
+          "piece": "K"
+        }
+      ]
+    },
+    {
+      "id": "gambits",
+      "number": 7,
+      "title": "Gambits",
+      "subtitle": "Give a pawn, get an attack: the famous gambits for both sides.",
+      "lessons": [
+        {
+          "id": "gambits-1",
+          "title": "The King's Gambit",
+          "openings": [
+            "kings-gambit",
+            "kga",
+            "kgd-classical"
+          ],
+          "piece": "P"
+        },
+        {
+          "id": "gambits-2",
+          "title": "Gambits for White",
+          "openings": [
+            "danish",
+            "vienna-gambit",
+            "blackmar-diemer"
+          ],
+          "piece": "N"
+        },
+        {
+          "id": "gambits-3",
+          "title": "Gambits for Black",
+          "openings": [
+            "budapest",
+            "benko",
+            "englund"
+          ],
+          "piece": "B"
+        },
+        {
+          "id": "gambits-4",
+          "title": "Tricky traps",
+          "openings": [
+            "stafford",
+            "latvian",
+            "elephant"
+          ],
+          "piece": "R"
+        },
+        {
+          "id": "gambits-review",
+          "title": "Unit review",
+          "openings": [],
+          "isReview": true,
+          "piece": "K"
+        }
+      ]
+    }
+  ],
   "openings": [
-    { "id": "italian", "eco": "C50", "lichessName": "Italian Game", "title": "Italian Game",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4"],
-      "idea": "White's bishop aims straight at f7, the weakest square near Black's king." },
-    { "id": "giuoco-piano", "eco": "C50", "lichessName": "Italian Game: Giuoco Piano", "title": "Giuoco Piano",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5"],
-      "idea": "Black copies White: both bishops stare at the other side's f-pawn. Italian for \"the quiet game\"." },
-    { "id": "two-knights", "eco": "C55", "lichessName": "Italian Game: Two Knights Defense", "title": "Two Knights Defense",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Nf6"],
-      "idea": "Black skips the bishop and hits White's e4 pawn right away. Livelier than the Giuoco Piano." },
-    { "id": "evans-gambit", "eco": "C51", "lichessName": "Italian Game: Evans Gambit", "title": "Evans Gambit",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "b4"],
-      "idea": "White throws in a pawn to drag Black's bishop away, then builds a big centre with c3 and d4." },
-    { "id": "knight-attack", "eco": "C57", "lichessName": "Italian Game: Two Knights Defense, Knight Attack", "title": "Knight Attack",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Nf6", "Ng5"],
-      "idea": "Against the Two Knights, White's knight jumps to g5 so knight and bishop gang up on f7." },
-    { "id": "fried-liver", "eco": "C57", "lichessName": "Italian Game: Two Knights Defense, Fried Liver Attack", "title": "Fried Liver Attack",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Nf6", "Ng5", "d5", "exd5", "Nxd5", "Nxf7"],
-      "idea": "White sacrifices the knight on f7 to drag Black's king into the open. A classic trap at club level." },
-    { "id": "ruy-lopez", "eco": "C60", "lichessName": "Ruy Lopez", "title": "Ruy López",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5"],
-      "idea": "The bishop pins down the knight that guards e5. Also called the Spanish Game, and one of the oldest openings there is." },
-    { "id": "morphy", "eco": "C70", "lichessName": "Ruy Lopez: Morphy Defense", "title": "Morphy Defense",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6"],
-      "idea": "Black asks the bishop a question straight away: retreat or trade? The most popular reply to the Ruy López." },
-    { "id": "berlin", "eco": "C65", "lichessName": "Ruy Lopez: Berlin Defense", "title": "Berlin Defense",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "Nf6"],
-      "idea": "Black counterattacks e4 instead of worrying about the bishop. Nicknamed the Berlin Wall for how hard it is to crack." },
-    { "id": "steinitz", "eco": "C62", "lichessName": "Ruy Lopez: Steinitz Defense", "title": "Steinitz Defense",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "d6"],
-      "idea": "Black props up e5 with a pawn. Rock solid but a little cramped." },
-    { "id": "schliemann", "eco": "C63", "lichessName": "Ruy Lopez: Schliemann Defense", "title": "Schliemann Defense",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "f5"],
-      "idea": "A cheeky counter-punch: Black attacks e4 with the f-pawn and plays for the initiative." },
-    { "id": "exchange-ruy", "eco": "C68", "lichessName": "Ruy Lopez: Exchange Variation", "title": "Exchange Variation",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Bxc6"],
-      "idea": "White gives up the bishop for the knight to leave Black with doubled pawns for the endgame." },
-    { "id": "pianissimo", "eco": "C50", "lichessName": "Italian Game: Giuoco Pianissimo", "title": "Giuoco Pianissimo",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "d3"],
-      "idea": "The \"very quiet\" Italian. White plays d3, builds slowly and saves the fight for later. Hugely popular with top players." },
-    { "id": "closed-ruy", "eco": "C84", "lichessName": "Ruy Lopez: Closed", "title": "Closed Ruy López",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Ba4", "Nf6", "O-O", "Be7"],
-      "idea": "Both sides develop calmly and get ready to castle. The main road of the Spanish, played for centuries." },
-    { "id": "marshall", "eco": "C89", "lichessName": "Ruy Lopez: Marshall Attack", "title": "Marshall Attack",
-      "moves": ["e4", "e5", "Nf3", "Nc6", "Bb5", "a6", "Ba4", "Nf6", "O-O", "Be7", "Re1", "b5", "Bb3", "O-O", "c3", "d5"],
-      "idea": "Black gives up a pawn with d5 for a fierce attack on White's king. Prepared at home and feared at every level." }
+    {
+      "id": "italian",
+      "eco": "C50",
+      "lichessName": "Italian Game",
+      "title": "Italian Game",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4"
+      ],
+      "idea": "White's bishop aims straight at f7, the weakest square near Black's king."
+    },
+    {
+      "id": "giuoco-piano",
+      "eco": "C50",
+      "lichessName": "Italian Game: Giuoco Piano",
+      "title": "Giuoco Piano",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5"
+      ],
+      "idea": "Black copies White: both bishops stare at the other side's f-pawn. Italian for \"the quiet game\"."
+    },
+    {
+      "id": "two-knights",
+      "eco": "C55",
+      "lichessName": "Italian Game: Two Knights Defense",
+      "title": "Two Knights Defense",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Nf6"
+      ],
+      "idea": "Black skips the bishop and hits White's e4 pawn right away. Livelier than the Giuoco Piano."
+    },
+    {
+      "id": "evans-gambit",
+      "eco": "C51",
+      "lichessName": "Italian Game: Evans Gambit",
+      "title": "Evans Gambit",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "b4"
+      ],
+      "idea": "White throws in a pawn to drag Black's bishop away, then builds a big centre with c3 and d4."
+    },
+    {
+      "id": "knight-attack",
+      "eco": "C57",
+      "lichessName": "Italian Game: Two Knights Defense, Knight Attack",
+      "title": "Knight Attack",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Nf6",
+        "Ng5"
+      ],
+      "idea": "Against the Two Knights, White's knight jumps to g5 so knight and bishop gang up on f7."
+    },
+    {
+      "id": "fried-liver",
+      "eco": "C57",
+      "lichessName": "Italian Game: Two Knights Defense, Fried Liver Attack",
+      "title": "Fried Liver Attack",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Nf6",
+        "Ng5",
+        "d5",
+        "exd5",
+        "Nxd5",
+        "Nxf7"
+      ],
+      "idea": "White sacrifices the knight on f7 to drag Black's king into the open. A classic trap at club level."
+    },
+    {
+      "id": "ruy-lopez",
+      "eco": "C60",
+      "lichessName": "Ruy Lopez",
+      "title": "Ruy López",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5"
+      ],
+      "idea": "The bishop pins down the knight that guards e5. Also called the Spanish Game, and one of the oldest openings there is."
+    },
+    {
+      "id": "morphy",
+      "eco": "C70",
+      "lichessName": "Ruy Lopez: Morphy Defense",
+      "title": "Morphy Defense",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6"
+      ],
+      "idea": "Black asks the bishop a question straight away: retreat or trade? The most popular reply to the Ruy López."
+    },
+    {
+      "id": "berlin",
+      "eco": "C65",
+      "lichessName": "Ruy Lopez: Berlin Defense",
+      "title": "Berlin Defense",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "Nf6"
+      ],
+      "idea": "Black counterattacks e4 instead of worrying about the bishop. Nicknamed the Berlin Wall for how hard it is to crack."
+    },
+    {
+      "id": "steinitz",
+      "eco": "C62",
+      "lichessName": "Ruy Lopez: Steinitz Defense",
+      "title": "Steinitz Defense",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "d6"
+      ],
+      "idea": "Black props up e5 with a pawn. Rock solid but a little cramped."
+    },
+    {
+      "id": "schliemann",
+      "eco": "C63",
+      "lichessName": "Ruy Lopez: Schliemann Defense",
+      "title": "Schliemann Defense",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "f5"
+      ],
+      "idea": "A cheeky counter-punch: Black attacks e4 with the f-pawn and plays for the initiative."
+    },
+    {
+      "id": "exchange-ruy",
+      "eco": "C68",
+      "lichessName": "Ruy Lopez: Exchange Variation",
+      "title": "Exchange Variation",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Bxc6"
+      ],
+      "idea": "White gives up the bishop for the knight to leave Black with doubled pawns for the endgame."
+    },
+    {
+      "id": "pianissimo",
+      "eco": "C50",
+      "lichessName": "Italian Game: Giuoco Pianissimo",
+      "title": "Giuoco Pianissimo",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bc4",
+        "Bc5",
+        "d3"
+      ],
+      "idea": "The \"very quiet\" Italian. White plays d3, builds slowly and saves the fight for later. Hugely popular with top players."
+    },
+    {
+      "id": "closed-ruy",
+      "eco": "C84",
+      "lichessName": "Ruy Lopez: Closed",
+      "title": "Closed Ruy López",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O",
+        "Be7"
+      ],
+      "idea": "Both sides develop calmly and get ready to castle. The main road of the Spanish, played for centuries."
+    },
+    {
+      "id": "marshall",
+      "eco": "C89",
+      "lichessName": "Ruy Lopez: Marshall Attack",
+      "title": "Marshall Attack",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Bb5",
+        "a6",
+        "Ba4",
+        "Nf6",
+        "O-O",
+        "Be7",
+        "Re1",
+        "b5",
+        "Bb3",
+        "O-O",
+        "c3",
+        "d5"
+      ],
+      "idea": "Black gives up a pawn with d5 for a fierce attack on White's king. Prepared at home and feared at every level."
+    },
+    {
+      "id": "kings-knight",
+      "eco": "C40",
+      "lichessName": "King's Knight Opening",
+      "title": "King's Knight Opening",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3"
+      ],
+      "idea": "White develops a knight and attacks e5 at once. The most natural start after 1. e4 e5."
+    },
+    {
+      "id": "petrov",
+      "eco": "C42",
+      "lichessName": "Petrov's Defense",
+      "title": "Petrov's Defense",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nf6"
+      ],
+      "idea": "Black ignores the threat to e5 and attacks e4 straight back. Solid and symmetrical, also called the Russian Game."
+    },
+    {
+      "id": "philidor",
+      "eco": "C41",
+      "lichessName": "Philidor Defense",
+      "title": "Philidor Defense",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "d6"
+      ],
+      "idea": "Black guards e5 with a pawn instead of a knight. Sturdy but a little passive."
+    },
+    {
+      "id": "scotch",
+      "eco": "C44",
+      "lichessName": "Scotch Game",
+      "title": "Scotch Game",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "d4"
+      ],
+      "idea": "White strikes in the centre with d4 straight away, opening the position early."
+    },
+    {
+      "id": "scotch-classical",
+      "eco": "C45",
+      "lichessName": "Scotch Game: Classical Variation",
+      "title": "Scotch Classical",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "d4",
+        "exd4",
+        "Nxd4",
+        "Bc5"
+      ],
+      "idea": "After the pawn trade, Black's bishop jumps to c5 to pressure White's centralised knight."
+    },
+    {
+      "id": "four-knights",
+      "eco": "C47",
+      "lichessName": "Four Knights Game",
+      "title": "Four Knights Game",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "Nc3",
+        "Nf6"
+      ],
+      "idea": "Both sides bring out both knights before anything else. Simple, classical development."
+    },
+    {
+      "id": "vienna",
+      "eco": "C25",
+      "lichessName": "Vienna Game",
+      "title": "Vienna Game",
+      "moves": [
+        "e4",
+        "e5",
+        "Nc3"
+      ],
+      "idea": "White plays Nc3 before Nf3, keeping the f-pawn free to push to f4 later."
+    },
+    {
+      "id": "bishops-opening",
+      "eco": "C23",
+      "lichessName": "Bishop's Opening",
+      "title": "Bishop's Opening",
+      "moves": [
+        "e4",
+        "e5",
+        "Bc4"
+      ],
+      "idea": "White's bishop goes to c4 before the knight, eyeing f7 and keeping options open."
+    },
+    {
+      "id": "ponziani",
+      "eco": "C44",
+      "lichessName": "Ponziani Opening",
+      "title": "Ponziani Opening",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nc6",
+        "c3"
+      ],
+      "idea": "White prepares d4 with c3, aiming for a big pawn centre. Rare but tricky."
+    },
+    {
+      "id": "scandinavian",
+      "eco": "B01",
+      "lichessName": "Scandinavian Defense",
+      "title": "Scandinavian Defense",
+      "moves": [
+        "e4",
+        "d5"
+      ],
+      "idea": "Black challenges e4 with d5 on move one, often bringing the queen out early to recapture."
+    },
+    {
+      "id": "alekhine",
+      "eco": "B02",
+      "lichessName": "Alekhine Defense",
+      "title": "Alekhine Defense",
+      "moves": [
+        "e4",
+        "Nf6"
+      ],
+      "idea": "Black's knight provokes White's pawns forward, planning to attack the big centre later."
+    },
+    {
+      "id": "pirc",
+      "eco": "B00",
+      "lichessName": "Pirc Defense",
+      "title": "Pirc Defense",
+      "moves": [
+        "e4",
+        "d6"
+      ],
+      "idea": "Black lets White build a centre, then fianchettoes the bishop to undermine it."
+    },
+    {
+      "id": "sicilian",
+      "eco": "B20",
+      "lichessName": "Sicilian Defense",
+      "title": "Sicilian Defense",
+      "moves": [
+        "e4",
+        "c5"
+      ],
+      "idea": "Black answers 1. e4 with c5, fighting for d4 from the side. The most popular and combative reply to e4."
+    },
+    {
+      "id": "open-sicilian",
+      "eco": "B32",
+      "lichessName": "Sicilian Defense: Open",
+      "title": "Open Sicilian",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "Nc6",
+        "d4"
+      ],
+      "idea": "White plays d4 to open the centre, trading a central pawn for Black's c-pawn."
+    },
+    {
+      "id": "alapin",
+      "eco": "B22",
+      "lichessName": "Sicilian Defense: Alapin Variation",
+      "title": "Alapin Variation",
+      "moves": [
+        "e4",
+        "c5",
+        "c3"
+      ],
+      "idea": "White plays c3 to prepare d4 and keep a full pawn centre, avoiding the sharp main lines."
+    },
+    {
+      "id": "najdorf",
+      "eco": "B90",
+      "lichessName": "Sicilian Defense: Najdorf Variation",
+      "title": "Najdorf Variation",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "d6",
+        "d4",
+        "cxd4",
+        "Nxd4",
+        "Nf6",
+        "Nc3",
+        "a6"
+      ],
+      "idea": "Black's a6 keeps White's pieces off b5 and prepares queenside play. A favourite of world champions."
+    },
+    {
+      "id": "dragon",
+      "eco": "B70",
+      "lichessName": "Sicilian Defense: Dragon Variation",
+      "title": "Dragon Variation",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "d6",
+        "d4",
+        "cxd4",
+        "Nxd4",
+        "Nf6",
+        "Nc3",
+        "g6"
+      ],
+      "idea": "Black fianchettoes the bishop on g7, where it breathes fire down the long diagonal."
+    },
+    {
+      "id": "scheveningen",
+      "eco": "B80",
+      "lichessName": "Sicilian Defense: Scheveningen Variation",
+      "title": "Scheveningen Variation",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "e6",
+        "d4",
+        "cxd4",
+        "Nxd4",
+        "Nf6",
+        "Nc3",
+        "d6"
+      ],
+      "idea": "Black sets up a small pawn centre on e6 and d6, flexible and hard to break."
+    },
+    {
+      "id": "taimanov",
+      "eco": "B44",
+      "lichessName": "Sicilian Defense: Taimanov Variation",
+      "title": "Taimanov Variation",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "e6",
+        "d4",
+        "cxd4",
+        "Nxd4",
+        "Nc6"
+      ],
+      "idea": "Black develops the knight to c6 and keeps the d-pawn back, staying flexible."
+    },
+    {
+      "id": "accelerated-dragon",
+      "eco": "B32",
+      "lichessName": "Sicilian Defense: Accelerated Dragon",
+      "title": "Accelerated Dragon",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "Nc6",
+        "d4",
+        "cxd4",
+        "Nxd4",
+        "g6"
+      ],
+      "idea": "A Dragon setup without d6 first, so Black can later push d5 in one move."
+    },
+    {
+      "id": "sveshnikov",
+      "eco": "B33",
+      "lichessName": "Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation",
+      "title": "Sveshnikov Variation",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "Nc6",
+        "d4",
+        "cxd4",
+        "Nxd4",
+        "Nf6",
+        "Nc3",
+        "e5",
+        "Ndb5",
+        "d6",
+        "Bg5",
+        "a6",
+        "Na3",
+        "b5"
+      ],
+      "idea": "Black plays e5 and accepts a hole on d5 in return for active pieces and space."
+    },
+    {
+      "id": "closed-sicilian",
+      "eco": "B23",
+      "lichessName": "Sicilian Defense: Closed",
+      "title": "Closed Sicilian",
+      "moves": [
+        "e4",
+        "c5",
+        "Nc3"
+      ],
+      "idea": "White plays Nc3 and keeps the centre closed, often attacking later on the kingside."
+    },
+    {
+      "id": "rossolimo",
+      "eco": "B30",
+      "lichessName": "Sicilian Defense: Nyezhmetdinov-Rossolimo Attack",
+      "title": "Rossolimo Attack",
+      "moves": [
+        "e4",
+        "c5",
+        "Nf3",
+        "Nc6",
+        "Bb5"
+      ],
+      "idea": "White's bishop pins the c6 knight, often trading it to damage Black's pawns."
+    },
+    {
+      "id": "smith-morra",
+      "eco": "B21",
+      "lichessName": "Sicilian Defense: Smith-Morra Gambit",
+      "title": "Smith-Morra Gambit",
+      "moves": [
+        "e4",
+        "c5",
+        "d4"
+      ],
+      "idea": "White gives up a pawn with d4 and c3 for fast development and open lines."
+    },
+    {
+      "id": "french",
+      "eco": "C00",
+      "lichessName": "French Defense",
+      "title": "French Defense",
+      "moves": [
+        "e4",
+        "e6"
+      ],
+      "idea": "Black plays e6, then d5 to challenge the centre. Solid, but the light bishop can get stuck."
+    },
+    {
+      "id": "french-advance",
+      "eco": "C02",
+      "lichessName": "French Defense: Advance Variation",
+      "title": "Advance French",
+      "moves": [
+        "e4",
+        "e6",
+        "d4",
+        "d5",
+        "e5"
+      ],
+      "idea": "White pushes e5 to grab space; Black hits back at the pawn chain with c5."
+    },
+    {
+      "id": "french-exchange",
+      "eco": "C01",
+      "lichessName": "French Defense: Exchange Variation",
+      "title": "Exchange French",
+      "moves": [
+        "e4",
+        "e6",
+        "d4",
+        "d5",
+        "exd5"
+      ],
+      "idea": "White trades on d5, leading to a symmetrical and quieter position."
+    },
+    {
+      "id": "winawer",
+      "eco": "C15",
+      "lichessName": "French Defense: Winawer Variation",
+      "title": "Winawer Variation",
+      "moves": [
+        "e4",
+        "e6",
+        "d4",
+        "d5",
+        "Nc3",
+        "Bb4"
+      ],
+      "idea": "Black pins White's knight with Bb4, often giving up the bishop to wreck White's pawns."
+    },
+    {
+      "id": "french-classical",
+      "eco": "C11",
+      "lichessName": "French Defense: Classical Variation",
+      "title": "Classical French",
+      "moves": [
+        "e4",
+        "e6",
+        "d4",
+        "d5",
+        "Nc3",
+        "Nf6"
+      ],
+      "idea": "Black develops the knight to f6 and adds pressure to e4."
+    },
+    {
+      "id": "french-tarrasch",
+      "eco": "C03",
+      "lichessName": "French Defense: Tarrasch Variation",
+      "title": "Tarrasch Variation",
+      "moves": [
+        "e4",
+        "e6",
+        "d4",
+        "d5",
+        "Nd2"
+      ],
+      "idea": "White's knight goes to d2 to avoid the Winawer pin and keep c3 free for a pawn."
+    },
+    {
+      "id": "caro-kann",
+      "eco": "B10",
+      "lichessName": "Caro-Kann Defense",
+      "title": "Caro-Kann Defense",
+      "moves": [
+        "e4",
+        "c6"
+      ],
+      "idea": "Black plays c6 to support d5, keeping the light bishop free, unlike in the French."
+    },
+    {
+      "id": "caro-advance",
+      "eco": "B12",
+      "lichessName": "Caro-Kann Defense: Advance Variation",
+      "title": "Advance Caro-Kann",
+      "moves": [
+        "e4",
+        "c6",
+        "d4",
+        "d5",
+        "e5"
+      ],
+      "idea": "White pushes e5 for space; Black usually develops the bishop to f5 before e6."
+    },
+    {
+      "id": "caro-exchange",
+      "eco": "B13",
+      "lichessName": "Caro-Kann Defense: Exchange Variation",
+      "title": "Exchange Caro-Kann",
+      "moves": [
+        "e4",
+        "c6",
+        "d4",
+        "d5",
+        "exd5"
+      ],
+      "idea": "White trades on d5 for a symmetrical pawn structure and easy development."
+    },
+    {
+      "id": "caro-classical",
+      "eco": "B18",
+      "lichessName": "Caro-Kann Defense: Classical Variation",
+      "title": "Classical Caro-Kann",
+      "moves": [
+        "e4",
+        "c6",
+        "d4",
+        "d5",
+        "Nd2",
+        "dxe4",
+        "Nxe4",
+        "Bf5"
+      ],
+      "idea": "Black takes on e4 and develops the bishop to f5, hitting White's knight."
+    },
+    {
+      "id": "panov",
+      "eco": "B13",
+      "lichessName": "Caro-Kann Defense: Panov Attack",
+      "title": "Panov Attack",
+      "moves": [
+        "e4",
+        "c6",
+        "d4",
+        "d5",
+        "exd5",
+        "cxd5",
+        "c4"
+      ],
+      "idea": "White plays c4 for an isolated d-pawn and active piece play."
+    },
+    {
+      "id": "caro-two-knights",
+      "eco": "B10",
+      "lichessName": "Caro-Kann Defense: Two Knights Attack",
+      "title": "Two Knights Attack",
+      "moves": [
+        "e4",
+        "c6",
+        "Nc3",
+        "d5",
+        "Nf3"
+      ],
+      "idea": "White develops both knights first, keeping the d-pawn flexible."
+    },
+    {
+      "id": "queens-gambit",
+      "eco": "D06",
+      "lichessName": "Queen's Gambit",
+      "title": "Queen's Gambit",
+      "moves": [
+        "d4",
+        "d5",
+        "c4"
+      ],
+      "idea": "White offers the c-pawn to pull Black's d-pawn away from the centre."
+    },
+    {
+      "id": "qgd",
+      "eco": "D30",
+      "lichessName": "Queen's Gambit Declined",
+      "title": "Queen's Gambit Declined",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6"
+      ],
+      "idea": "Black holds the centre with e6 instead of taking the pawn. Classical and very solid."
+    },
+    {
+      "id": "qga",
+      "eco": "D20",
+      "lichessName": "Queen's Gambit Accepted",
+      "title": "Queen's Gambit Accepted",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "dxc4"
+      ],
+      "idea": "Black takes the pawn, planning to give it back later for free development."
+    },
+    {
+      "id": "slav",
+      "eco": "D10",
+      "lichessName": "Slav Defense",
+      "title": "Slav Defense",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "c6"
+      ],
+      "idea": "Black supports d5 with c6, keeping the light bishop free to come out."
+    },
+    {
+      "id": "slav-exchange",
+      "eco": "D10",
+      "lichessName": "Slav Defense: Exchange Variation",
+      "title": "Exchange Slav",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "cxd5"
+      ],
+      "idea": "White trades on d5 for a symmetrical, quiet position."
+    },
+    {
+      "id": "semi-slav",
+      "eco": "D43",
+      "lichessName": "Semi-Slav Defense",
+      "title": "Semi-Slav Defense",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "c6",
+        "Nf3",
+        "Nf6",
+        "Nc3",
+        "e6"
+      ],
+      "idea": "Black combines c6 and e6 into a rock-solid setup with sharp counterplay later."
+    },
+    {
+      "id": "qgd-exchange",
+      "eco": "D35",
+      "lichessName": "Queen's Gambit Declined: Exchange Variation",
+      "title": "QGD Exchange",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e6",
+        "Nc3",
+        "d5",
+        "cxd5"
+      ],
+      "idea": "White trades on d5 to fix Black's pawns and plan a queenside minority attack."
+    },
+    {
+      "id": "qgd-orthodox",
+      "eco": "D60",
+      "lichessName": "Queen's Gambit Declined: Orthodox Defense",
+      "title": "Orthodox Defense",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e6",
+        "Nf3",
+        "d5",
+        "Nc3",
+        "Be7",
+        "Bg5",
+        "O-O",
+        "e3",
+        "Nbd7"
+      ],
+      "idea": "The classical Queen's Gambit Declined: Black develops calmly and castles."
+    },
+    {
+      "id": "tarrasch-defense",
+      "eco": "D32",
+      "lichessName": "Tarrasch Defense",
+      "title": "Tarrasch Defense",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e6",
+        "Nc3",
+        "c5"
+      ],
+      "idea": "Black plays c5 early, accepting an isolated d-pawn for active pieces."
+    },
+    {
+      "id": "catalan",
+      "eco": "E00",
+      "lichessName": "Catalan Opening",
+      "title": "Catalan Opening",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e6",
+        "g3"
+      ],
+      "idea": "White fianchettoes the bishop on g2 to put long-term pressure on the queenside."
+    },
+    {
+      "id": "albin",
+      "eco": "D08",
+      "lichessName": "Queen's Gambit Declined: Albin Countergambit",
+      "title": "Albin Countergambit",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "e5"
+      ],
+      "idea": "Black answers the gambit with a gambit, pushing e5 for quick, sharp play."
+    },
+    {
+      "id": "london",
+      "eco": "D02",
+      "lichessName": "Queen's Pawn Game: London System",
+      "title": "London System",
+      "moves": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "Bf4"
+      ],
+      "idea": "White develops the bishop to f4 and builds a solid, easy-to-learn setup."
+    },
+    {
+      "id": "colle",
+      "eco": "D04",
+      "lichessName": "Queen's Pawn Game: Colle System",
+      "title": "Colle System",
+      "moves": [
+        "d4",
+        "d5",
+        "Nf3",
+        "Nf6",
+        "e3"
+      ],
+      "idea": "White builds a quiet setup with e3 and plans a central e4 break later."
+    },
+    {
+      "id": "trompowsky",
+      "eco": "A45",
+      "lichessName": "Trompowsky Attack",
+      "title": "Trompowsky Attack",
+      "moves": [
+        "d4",
+        "Nf6",
+        "Bg5"
+      ],
+      "idea": "White's bishop pins or trades the f6 knight on move two, avoiding main-line theory."
+    },
+    {
+      "id": "kid",
+      "eco": "E70",
+      "lichessName": "King's Indian Defense: Normal Variation",
+      "title": "King's Indian Defense",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "g6",
+        "Nc3",
+        "Bg7",
+        "e4"
+      ],
+      "idea": "Black lets White build a big centre, then attacks it with the g7 bishop and pawn breaks."
+    },
+    {
+      "id": "kid-orthodox",
+      "eco": "E91",
+      "lichessName": "King's Indian Defense: Orthodox Variation",
+      "title": "KID Orthodox",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "g6",
+        "Nc3",
+        "Bg7",
+        "e4",
+        "d6",
+        "Nf3",
+        "O-O",
+        "Be2"
+      ],
+      "idea": "White develops calmly with Nf3 and Be2; Black castles and prepares e5."
+    },
+    {
+      "id": "grunfeld",
+      "eco": "D80",
+      "lichessName": "Grünfeld Defense",
+      "title": "Grünfeld Defense",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "g6",
+        "Nc3",
+        "d5"
+      ],
+      "idea": "Black strikes at the centre with d5, inviting White to build pawns that Black then attacks."
+    },
+    {
+      "id": "nimzo",
+      "eco": "E20",
+      "lichessName": "Nimzo-Indian Defense",
+      "title": "Nimzo-Indian Defense",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e6",
+        "Nc3",
+        "Bb4"
+      ],
+      "idea": "Black pins White's knight with Bb4 to fight for e4 with pieces, not pawns."
+    },
+    {
+      "id": "nimzo-classical",
+      "eco": "E32",
+      "lichessName": "Nimzo-Indian Defense: Classical Variation",
+      "title": "Classical Nimzo-Indian",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e6",
+        "Nc3",
+        "Bb4",
+        "Qc2"
+      ],
+      "idea": "White plays Qc2 so a trade on c3 can be met with the queen, keeping pawns intact."
+    },
+    {
+      "id": "queens-indian",
+      "eco": "E12",
+      "lichessName": "Queen's Indian Defense",
+      "title": "Queen's Indian Defense",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e6",
+        "Nf3",
+        "b6"
+      ],
+      "idea": "Black fianchettoes the queen's bishop to control e4 from a distance."
+    },
+    {
+      "id": "benoni",
+      "eco": "A60",
+      "lichessName": "Benoni Defense: Modern Variation",
+      "title": "Modern Benoni",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "c5",
+        "d5",
+        "e6"
+      ],
+      "idea": "Black gives White a big centre for queenside space and a sharp, unbalanced game."
+    },
+    {
+      "id": "dutch",
+      "eco": "A80",
+      "lichessName": "Dutch Defense",
+      "title": "Dutch Defense",
+      "moves": [
+        "d4",
+        "f5"
+      ],
+      "idea": "Black plays f5 to grab e4 and aim for a kingside attack."
+    },
+    {
+      "id": "bogo-indian",
+      "eco": "E11",
+      "lichessName": "Bogo-Indian Defense",
+      "title": "Bogo-Indian Defense",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e6",
+        "Nf3",
+        "Bb4+"
+      ],
+      "idea": "Black checks with Bb4 to disturb White's development. A cousin of the Nimzo-Indian."
+    },
+    {
+      "id": "kings-gambit",
+      "eco": "C30",
+      "lichessName": "King's Gambit",
+      "title": "King's Gambit",
+      "moves": [
+        "e4",
+        "e5",
+        "f4"
+      ],
+      "idea": "White offers the f-pawn to open the f-file and attack. The romantic opening of the 1800s."
+    },
+    {
+      "id": "kga",
+      "eco": "C33",
+      "lichessName": "King's Gambit Accepted",
+      "title": "King's Gambit Accepted",
+      "moves": [
+        "e4",
+        "e5",
+        "f4",
+        "exf4"
+      ],
+      "idea": "Black takes the pawn and often tries to hold it, leading to wild play."
+    },
+    {
+      "id": "kgd-classical",
+      "eco": "C30",
+      "lichessName": "King's Gambit Declined: Classical Variation",
+      "title": "King's Gambit Declined",
+      "moves": [
+        "e4",
+        "e5",
+        "f4",
+        "Bc5"
+      ],
+      "idea": "Black declines with Bc5, stopping White from castling short easily."
+    },
+    {
+      "id": "danish",
+      "eco": "C21",
+      "lichessName": "Danish Gambit",
+      "title": "Danish Gambit",
+      "moves": [
+        "e4",
+        "e5",
+        "d4",
+        "exd4",
+        "c3"
+      ],
+      "idea": "White offers one or two pawns for a lightning attack with both bishops."
+    },
+    {
+      "id": "vienna-gambit",
+      "eco": "C29",
+      "lichessName": "Vienna Game: Vienna Gambit",
+      "title": "Vienna Gambit",
+      "moves": [
+        "e4",
+        "e5",
+        "Nc3",
+        "Nf6",
+        "f4"
+      ],
+      "idea": "The Vienna's point: White pushes f4 to open lines against Black's king."
+    },
+    {
+      "id": "blackmar-diemer",
+      "eco": "D00",
+      "lichessName": "Blackmar-Diemer Gambit",
+      "title": "Blackmar-Diemer Gambit",
+      "moves": [
+        "d4",
+        "d5",
+        "e4"
+      ],
+      "idea": "White gives a pawn after 1. d4 d5 to open the f-file for an attack."
+    },
+    {
+      "id": "budapest",
+      "eco": "A51",
+      "lichessName": "Indian Defense: Budapest Gambit",
+      "title": "Budapest Gambit",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "e5"
+      ],
+      "idea": "Black gives up the e-pawn to get pieces out fast and hunt White's extra pawn."
+    },
+    {
+      "id": "benko",
+      "eco": "A57",
+      "lichessName": "Benko Gambit",
+      "title": "Benko Gambit",
+      "moves": [
+        "d4",
+        "Nf6",
+        "c4",
+        "c5",
+        "d5",
+        "b5"
+      ],
+      "idea": "Black sacrifices a queenside pawn for long-term pressure on open files."
+    },
+    {
+      "id": "englund",
+      "eco": "A40",
+      "lichessName": "Englund Gambit",
+      "title": "Englund Gambit",
+      "moves": [
+        "d4",
+        "e5"
+      ],
+      "idea": "Black offers the e-pawn on move one, hoping for quick traps."
+    },
+    {
+      "id": "stafford",
+      "eco": "C42",
+      "lichessName": "Petrov's Defense: Stafford Gambit",
+      "title": "Stafford Gambit",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "Nf6",
+        "Nxe5",
+        "Nc6"
+      ],
+      "idea": "Black gives up the e5 pawn for fast development and lots of traps. Popular online."
+    },
+    {
+      "id": "latvian",
+      "eco": "C40",
+      "lichessName": "Latvian Gambit",
+      "title": "Latvian Gambit",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "f5"
+      ],
+      "idea": "Black plays f5 on move two, a risky counter-gambit against the knight."
+    },
+    {
+      "id": "elephant",
+      "eco": "C40",
+      "lichessName": "Elephant Gambit",
+      "title": "Elephant Gambit",
+      "moves": [
+        "e4",
+        "e5",
+        "Nf3",
+        "d5"
+      ],
+      "idea": "Black strikes with d5 on move two, giving up a pawn for open lines."
+    }
   ]
 }

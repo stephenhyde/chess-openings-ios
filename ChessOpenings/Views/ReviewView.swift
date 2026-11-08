@@ -97,7 +97,7 @@ struct ReviewView: View {
 
     /// Openings from every lesson the player has finished.
     private var learned: [Opening] {
-        curriculum.unit.lessons.filter { !$0.review && progress.timesCompleted($0) > 0 }
+        curriculum.lessons.filter { !$0.review && progress.timesCompleted($0) > 0 }
             .flatMap { curriculum.openings(in: $0) }.uniqued()
     }
 

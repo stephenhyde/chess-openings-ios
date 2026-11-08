@@ -14,6 +14,19 @@ final class ChessOpeningsTests: XCTestCase {
         }
     }
 
+    func testCurriculumIsConsistent() {
+        let curriculum = Curriculum.shared
+        XCTAssertEqual(curriculum.units.map(\.number), Array(1...curriculum.units.count))
+        XCTAssertEqual(Set(curriculum.openings.map(\.title)).count, curriculum.openings.count, "titles must be unique")
+        XCTAssertEqual(Set(curriculum.lessons.map(\.id)).count, curriculum.lessons.count)
+        let taught = curriculum.lessons.filter { !$0.review }.flatMap(\.openings)
+        XCTAssertEqual(Set(taught).count, taught.count, "each opening is taught in exactly one lesson")
+        XCTAssertEqual(Set(taught), Set(curriculum.openings.map(\.id)), "every opening is taught somewhere")
+        for unit in curriculum.units {
+            XCTAssertTrue(unit.lessons.last?.review ?? false, "\(unit.title) ends with a review")
+        }
+    }
+
     func testCastlingMovesTheRook() {
         let p = Position.after(["e4", "e5", "Nf3", "Nc6", "Bc4", "Bc5", "O-O"])
         XCTAssertEqual(p.board[Square("g1")!]?.kind, .king)
@@ -32,7 +45,7 @@ final class ChessOpeningsTests: XCTestCase {
     }
 
     func testEveryLessonMakesQuestionsWithFourChoicesWhenPossible() {
-        for lesson in Curriculum.shared.unit.lessons {
+        for lesson in Curriculum.shared.lessons {
             let questions = QuestionMaker.lesson(lesson)
             XCTAssertFalse(questions.isEmpty, lesson.title)
             for q in questions {
@@ -53,7 +66,7 @@ final class ChessOpeningsTests: XCTestCase {
     func testStreakGrowsDayByDayAndBreaks() {
         let defaults = UserDefaults(suiteName: "test-\(UUID())")!
         let store = ProgressStore(defaults: defaults)
-        let lesson = Curriculum.shared.unit.lessons[0]
+        let lesson = Curriculum.shared.lessons[0]
         XCTAssertEqual(store.recordLesson(lesson, correctFirstTry: 9, questions: 9).streak, 1)
         XCTAssertFalse(store.recordLesson(lesson, correctFirstTry: 9, questions: 9).streakExtended)
         store.pretendADayPassed()
