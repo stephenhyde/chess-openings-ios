@@ -253,6 +253,23 @@ struct Position: Hashable {
         return move
     }
 
+    /// A short SAN for a legal move ("Nf3", "exd5", "O-O"), checked by resolving it back.
+    func san(for move: Move) -> String? {
+        guard let piece = board[move.from] else { return nil }
+        var text: String
+        if piece.kind == .king && abs(move.to.file - move.from.file) == 2 {
+            text = move.to.file == 6 ? "O-O" : "O-O-O"
+        } else if piece.kind == .pawn {
+            let capture = move.from.file != move.to.file
+            text = (capture ? String(move.from.name.prefix(1)) + "x" : "") + move.to.name
+            if let promo = move.promotion { text += "=\(promo.rawValue)" }
+        } else {
+            text = String(piece.kind.rawValue) + (board[move.to] != nil ? "x" : "") + move.to.name
+        }
+        guard let back = resolve(text), back.from == move.from, back.to == move.to else { return nil }
+        return text
+    }
+
     func applying(san: String) -> Position? {
         resolve(san).map { applying($0) }
     }

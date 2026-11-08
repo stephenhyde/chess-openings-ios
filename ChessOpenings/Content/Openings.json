@@ -48,6 +48,16 @@
           "piece": "Q"
         },
         {
+          "id": "e4-5",
+          "title": "Hypermodern replies",
+          "openings": [
+            "modern",
+            "st-george",
+            "owen"
+          ],
+          "piece": "R"
+        },
+        {
           "id": "e4-review",
           "title": "Unit review",
           "openings": [],
@@ -269,10 +279,11 @@
         },
         {
           "id": "qg-4",
-          "title": "Catalan and Albin",
+          "title": "Catalan, Albin and Chigorin",
           "openings": [
             "catalan",
-            "albin"
+            "albin",
+            "chigorin"
           ],
           "piece": "R"
         },
@@ -303,33 +314,42 @@
         },
         {
           "id": "indian-1",
-          "title": "King's Indian and Grünfeld",
+          "title": "Meet the Indian defences",
           "openings": [
+            "indian",
             "kid",
-            "kid-orthodox",
-            "grunfeld"
+            "nimzo"
           ],
           "piece": "N"
         },
         {
           "id": "indian-2",
-          "title": "Nimzo and Queen's Indian",
+          "title": "King's Indian and Grünfeld",
           "openings": [
-            "nimzo",
-            "nimzo-classical",
-            "queens-indian"
+            "kid-orthodox",
+            "grunfeld",
+            "old-indian"
           ],
           "piece": "B"
         },
         {
           "id": "indian-3",
-          "title": "Sharp replies to d4",
+          "title": "Nimzo and Queen's Indian",
           "openings": [
-            "benoni",
-            "dutch",
+            "nimzo-classical",
+            "queens-indian",
             "bogo-indian"
           ],
           "piece": "R"
+        },
+        {
+          "id": "indian-4",
+          "title": "Sharp replies to d4",
+          "openings": [
+            "benoni",
+            "dutch"
+          ],
+          "piece": "Q"
         },
         {
           "id": "london-indian-review",
@@ -388,6 +408,52 @@
         },
         {
           "id": "gambits-review",
+          "title": "Unit review",
+          "openings": [],
+          "isReview": true,
+          "piece": "K"
+        }
+      ]
+    },
+    {
+      "id": "flank",
+      "number": 8,
+      "title": "Flank openings",
+      "subtitle": "Beyond 1. e4 and 1. d4: the English, Réti and other first moves.",
+      "lessons": [
+        {
+          "id": "flank-1",
+          "title": "The English Opening",
+          "openings": [
+            "english",
+            "english-symmetrical",
+            "english-kings"
+          ],
+          "piece": "P"
+        },
+        {
+          "id": "flank-2",
+          "title": "Réti and fianchettos",
+          "openings": [
+            "reti",
+            "kia",
+            "kings-fianchetto"
+          ],
+          "piece": "N"
+        },
+        {
+          "id": "flank-3",
+          "title": "Offbeat first moves",
+          "openings": [
+            "bird",
+            "larsen",
+            "polish",
+            "grob"
+          ],
+          "piece": "B"
+        },
+        {
+          "id": "flank-review",
           "title": "Unit review",
           "openings": [],
           "isReview": true,
@@ -1654,6 +1720,181 @@
         "d5"
       ],
       "idea": "Black strikes with d5 on move two, giving up a pawn for open lines."
+    },
+    {
+      "id": "indian",
+      "eco": "A45",
+      "lichessName": "Indian Defense",
+      "title": "Indian Defense",
+      "moves": [
+        "d4",
+        "Nf6"
+      ],
+      "idea": "Black answers 1. d4 with Nf6 instead of d5, controlling e4 with a piece. The starting point of every Indian defence."
+    },
+    {
+      "id": "old-indian",
+      "eco": "A41",
+      "lichessName": "Old Indian Defense",
+      "title": "Old Indian Defense",
+      "moves": [
+        "d4",
+        "d6",
+        "c4"
+      ],
+      "idea": "Black plays d6 and later e5, a solid, older cousin of the King's Indian."
+    },
+    {
+      "id": "modern",
+      "eco": "B06",
+      "lichessName": "Modern Defense",
+      "title": "Modern Defense",
+      "moves": [
+        "e4",
+        "g6"
+      ],
+      "idea": "Black fianchettoes the bishop at once and lets White take the centre, planning to strike back later."
+    },
+    {
+      "id": "st-george",
+      "eco": "B00",
+      "lichessName": "St. George Defense",
+      "title": "St. George Defense",
+      "moves": [
+        "e4",
+        "a6"
+      ],
+      "idea": "Black plays a6 and b5 to expand on the queenside. Rare, but famous for a win over a world champion."
+    },
+    {
+      "id": "owen",
+      "eco": "B00",
+      "lichessName": "Owen Defense",
+      "title": "Owen Defense",
+      "moves": [
+        "e4",
+        "b6"
+      ],
+      "idea": "Black fianchettoes the queen's bishop on move one to pressure e4 from a distance."
+    },
+    {
+      "id": "chigorin",
+      "eco": "D07",
+      "lichessName": "Queen's Gambit Declined: Chigorin Defense",
+      "title": "Chigorin Defense",
+      "moves": [
+        "d4",
+        "d5",
+        "c4",
+        "Nc6"
+      ],
+      "idea": "Black defends against the Queen's Gambit with Nc6, preferring active pieces to a solid pawn chain."
+    },
+    {
+      "id": "english",
+      "eco": "A10",
+      "lichessName": "English Opening",
+      "title": "English Opening",
+      "moves": [
+        "c4"
+      ],
+      "idea": "White starts with c4 to control d5 from the side. Flexible, and it often transposes into d4 openings."
+    },
+    {
+      "id": "english-symmetrical",
+      "eco": "A30",
+      "lichessName": "English Opening: Symmetrical Variation",
+      "title": "Symmetrical English",
+      "moves": [
+        "c4",
+        "c5"
+      ],
+      "idea": "Black mirrors White with c5, leading to a slow, manoeuvring game."
+    },
+    {
+      "id": "english-kings",
+      "eco": "A20",
+      "lichessName": "English Opening: King's English Variation",
+      "title": "King's English",
+      "moves": [
+        "c4",
+        "e5"
+      ],
+      "idea": "Black answers with e5: a Sicilian with colours reversed and White a move ahead."
+    },
+    {
+      "id": "reti",
+      "eco": "A09",
+      "lichessName": "Réti Opening",
+      "title": "Réti Opening",
+      "moves": [
+        "Nf3",
+        "d5",
+        "c4"
+      ],
+      "idea": "White develops the knight and hits d5 with c4, controlling the centre with pieces rather than pawns."
+    },
+    {
+      "id": "kia",
+      "eco": "A07",
+      "lichessName": "King's Indian Attack",
+      "title": "King's Indian Attack",
+      "moves": [
+        "Nf3",
+        "d5",
+        "g3"
+      ],
+      "idea": "White sets up the King's Indian structure with colours reversed: Nf3, g3, Bg2 and castles."
+    },
+    {
+      "id": "kings-fianchetto",
+      "eco": "A00",
+      "lichessName": "Hungarian Opening",
+      "title": "King's Fianchetto Opening",
+      "moves": [
+        "g3"
+      ],
+      "idea": "White plays g3 to fianchetto the bishop on g2 before committing the centre pawns."
+    },
+    {
+      "id": "bird",
+      "eco": "A02",
+      "lichessName": "Bird Opening",
+      "title": "Bird's Opening",
+      "moves": [
+        "f4"
+      ],
+      "idea": "White plays f4 to control e5, a kind of Dutch Defense with an extra move."
+    },
+    {
+      "id": "larsen",
+      "eco": "A01",
+      "lichessName": "Nimzo-Larsen Attack",
+      "title": "Nimzowitsch-Larsen Attack",
+      "moves": [
+        "b3"
+      ],
+      "idea": "White fianchettoes the queen's bishop on move one to control the long diagonal."
+    },
+    {
+      "id": "polish",
+      "eco": "A00",
+      "lichessName": "Polish Opening",
+      "title": "Polish Opening",
+      "moves": [
+        "b4"
+      ],
+      "idea": "White pushes b4 on move one to grab queenside space. Also called the Sokolsky."
+    },
+    {
+      "id": "grob",
+      "eco": "A00",
+      "lichessName": "Grob Opening",
+      "title": "Grob Opening",
+      "moves": [
+        "g4"
+      ],
+      "idea": "White pushes g4 on move one, an aggressive and risky opening full of traps."
     }
   ]
 }

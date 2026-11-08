@@ -76,9 +76,13 @@ enum QuestionMaker {
         let siblings = pool.filter { $0.moves.count > ply && Array($0.moves.prefix(ply)) == Array(opening.moves.prefix(ply)) }
             .map { $0.moves[ply] }
         let common = position.sideToMove == .white
-            ? ["d4", "Nc3", "d3", "c3", "O-O", "Bc4", "Bb5", "h3", "Re1", "Bxc6", "Ng5", "b4"]
-            : ["Nf6", "Bc5", "d6", "a6", "Be7", "f5", "d5", "h6", "g6", "Nd4", "b5", "Bb4"]
-        let distractors = (siblings.shuffled() + common.shuffled())
+            ? ["d4", "Nc3", "d3", "c3", "O-O", "Bc4", "Bb5", "h3", "Re1", "Bxc6", "Ng5", "b4",
+               "Nf3", "e3", "e4", "g3", "Bg5", "Bf4", "Qc2", "a3", "cxd5", "f3"]
+            : ["Nf6", "Bc5", "d6", "a6", "Be7", "f5", "d5", "h6", "g6", "Nd4", "b5", "Bb4",
+               "e6", "c6", "c5", "e5", "Bg7", "b6", "O-O", "Nbd7", "dxc4", "Nc6"]
+        // Last resort: any legal move, so there are always four choices.
+        let anyLegal = position.allLegalMoves.compactMap { position.san(for: $0) }.shuffled()
+        let distractors = (siblings.shuffled() + common.shuffled() + anyLegal)
             .filter { $0 != answer && position.resolve($0) != nil }
             .uniqued()
             .prefix(3)
