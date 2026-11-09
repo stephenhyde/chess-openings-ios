@@ -34,6 +34,49 @@ enum Theme {
     }
 }
 
+/// A unit's colour on the path and inside its lessons: the fill, a darker lip under chunky
+/// buttons and for text on light backgrounds, and a light tint for banners and selected tiles.
+/// Only the fill comes from the curriculum; the other two are derived from it.
+struct UnitColor: Equatable {
+    let fill: Color
+    let lip: Color
+    let soft: Color
+
+    /// The brand teal, used outside units and when a unit has no colour.
+    static let brand = UnitColor(fill: Theme.blue, lip: Theme.blueLip, soft: Theme.accentSoft)
+
+    init(fill: Color, lip: Color, soft: Color) {
+        self.fill = fill
+        self.lip = lip
+        self.soft = soft
+    }
+
+    /// From "#RRGGBB": the lip is the fill at 78% brightness, the tint the fill at 9% on white.
+    init?(hex string: String?) {
+        guard var digits = string?.trimmingCharacters(in: .whitespaces) else { return nil }
+        if digits.hasPrefix("#") { digits.removeFirst() }
+        guard digits.count == 6, let value = UInt32(digits, radix: 16) else { return nil }
+        let r = Double((value >> 16) & 0xFF) / 255, g = Double((value >> 8) & 0xFF) / 255, b = Double(value & 0xFF) / 255
+        fill = Color(red: r, green: g, blue: b)
+        lip = Color(red: r * 0.78, green: g * 0.78, blue: b * 0.78)
+        soft = Color(red: 1 - (1 - r) * 0.09, green: 1 - (1 - g) * 0.09, blue: 1 - (1 - b) * 0.09)
+    }
+
+    init(unit: Unit?) {
+        self = UnitColor(hex: unit?.color) ?? .brand
+    }
+
+    /// The colour of the unit a lesson belongs to.
+    init(lesson: Lesson) {
+        self.init(unit: Curriculum.shared.unit(of: lesson))
+    }
+}
+
+extension EnvironmentValues {
+    /// The colour of the unit being shown; the brand teal everywhere else.
+    @Entry var unitColor: UnitColor = .brand
+}
+
 extension Color {
     init(hex: UInt32) {
         self.init(red: Double((hex >> 16) & 0xFF) / 255,
@@ -44,13 +87,16 @@ extension Color {
 
 /// Big rounded button with a darker lip underneath that squashes when pressed.
 struct ChunkyButtonStyle: ButtonStyle {
-    var fill: Color = Theme.blue
-    var lip: Color = Theme.blueLip
+    /// Nil uses the unit colour from the environment (the brand teal outside units).
+    var fill: Color? = nil
+    var lip: Color? = nil
     var text: Color = .white
     @Environment(\.isEnabled) private var isEnabled
+    @Environment(\.unitColor) private var unitColor
 
     func makeBody(configuration: Configuration) -> some View {
         let pressed = configuration.isPressed && isEnabled
+        let fill = fill ?? unitColor.fill, lip = lip ?? unitColor.lip
         configuration.label
             .font(Theme.rounded(17, .semibold))
             .foregroundStyle(isEnabled ? text : Theme.inkSoft)
@@ -70,6 +116,7 @@ struct ChoiceTile: View {
     let look: Look
     var size: CGFloat = 17
     let action: () -> Void
+    @Environment(\.unitColor) private var tint
 
     var body: some View {
         Button(action: action) {
@@ -87,7 +134,7 @@ struct ChoiceTile: View {
     private var border: Color {
         switch look {
         case .idle, .faded: return Theme.line
-        case .selected: return Theme.blue
+        case .selected: return tint.fill
         case .right: return Theme.green
         case .wrong: return Theme.red
         }
@@ -96,7 +143,7 @@ struct ChoiceTile: View {
     private var lip: Color {
         switch look {
         case .idle, .faded: return Theme.lineLip
-        case .selected: return Theme.blueLip
+        case .selected: return tint.lip
         case .right: return Theme.greenLip
         case .wrong: return Theme.redLip
         }
@@ -104,7 +151,7 @@ struct ChoiceTile: View {
 
     private var fill: Color {
         switch look {
-        case .selected: return Theme.accentSoft
+        case .selected: return tint.soft
         case .right: return Theme.greenSoft
         case .wrong: return Theme.redSoft
         default: return Theme.card
@@ -113,7 +160,7 @@ struct ChoiceTile: View {
 
     private var textColor: Color {
         switch look {
-        case .selected: return Theme.blueLip
+        case .selected: return tint.lip
         case .right: return Theme.greenLip
         case .wrong: return Theme.redLip
         default: return Theme.ink

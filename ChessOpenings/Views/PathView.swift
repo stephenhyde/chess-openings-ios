@@ -17,8 +17,11 @@ struct PathView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 18) {
                     ForEach(curriculum.units) { unit in
-                        unitCard(unit)
-                        timeline(unit)
+                        Group {
+                            unitCard(unit)
+                            timeline(unit)
+                        }
+                        .environment(\.unitColor, UnitColor(unit: unit))
                     }
                 }
                 .padding(.horizontal, 20)
@@ -100,10 +103,11 @@ struct PathView: View {
     private func unitCard(_ unit: Unit) -> some View {
         let learned = progress.openingsLearned(in: curriculum, unit: unit)
         let total = unit.lessons.filter { !$0.review }.flatMap(\.openings).uniqued().count
+        let tint = UnitColor(unit: unit)
         return VStack(alignment: .leading, spacing: 6) {
             Text("Unit \(unit.number) · \(learned) of \(total) learned")
-                .font(Theme.rounded(14, .medium))
-                .foregroundStyle(Theme.inkSoft)
+                .font(Theme.rounded(14, .semibold))
+                .foregroundStyle(tint.lip)
             Text(unit.title)
                 .font(Theme.rounded(26, .bold))
                 .foregroundStyle(Theme.ink)
@@ -115,8 +119,13 @@ struct PathView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(16)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.card))
-        .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(Theme.line, lineWidth: 1))
+        .background(RoundedRectangle(cornerRadius: 16).fill(tint.soft))
+        .overlay(alignment: .leading) {
+            UnevenRoundedRectangle(topLeadingRadius: 16, bottomLeadingRadius: 16)
+                .fill(tint.fill)
+                .frame(width: 6)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 16))
         .padding(.top, unit.number == 1 ? 0 : 16)
     }
 
@@ -169,11 +178,12 @@ struct PathView: View {
     }
 }
 
-/// Dotted trail joining two circles on the path; teal once the earlier lesson is done.
+/// Dotted trail joining two circles on the path; in the unit colour once the earlier lesson is done.
 struct Trail: View {
     let from: CGFloat
     let to: CGFloat
     let lit: Bool
+    @Environment(\.unitColor) private var tint
 
     var body: some View {
         Canvas { context, size in
@@ -183,7 +193,7 @@ struct Trail: View {
             path.move(to: start)
             path.addCurve(to: end, control1: CGPoint(x: start.x, y: size.height * 0.6),
                           control2: CGPoint(x: end.x, y: size.height * 0.4))
-            context.stroke(path, with: .color(lit ? Theme.blue : Theme.lockedLip),
+            context.stroke(path, with: .color(lit ? tint.fill : Theme.lockedLip),
                            style: StrokeStyle(lineWidth: 3, lineCap: .round, dash: [0.1, 9]))
         }
     }
@@ -198,6 +208,7 @@ struct LessonNode: View {
     let preview: [String]
     let action: () -> Void
     @State private var bob = false
+    @Environment(\.unitColor) private var tint
 
     var body: some View {
         VStack(spacing: 8) {
@@ -207,7 +218,7 @@ struct LessonNode: View {
                     .foregroundStyle(.white)
                     .padding(.horizontal, 12)
                     .padding(.vertical, 5)
-                    .background(Capsule().fill(Theme.blue))
+                    .background(Capsule().fill(tint.fill))
                     .offset(y: bob ? -4 : 0)
                     .onAppear {
                         withAnimation(.easeInOut(duration: 0.8).repeatForever()) { bob = true }
@@ -232,20 +243,20 @@ struct LessonNode: View {
                 .clipShape(Circle())
                 .overlay(Circle().strokeBorder(.white, lineWidth: 3))
                 .padding(4)
-                .background(Circle().fill(Theme.blue))
+                .background(Circle().fill(tint.fill))
         case .done:
             Text(lesson.pieceKind.solidGlyph)
                 .font(.system(size: 52))
                 .foregroundStyle(.white)
                 .frame(width: 72, height: 72)
-                .background(Circle().fill(Theme.blue))
+                .background(Circle().fill(tint.fill))
                 .overlay(alignment: .bottomTrailing) {
                     Image(systemName: "checkmark")
                         .font(.system(size: 11, weight: .heavy))
-                        .foregroundStyle(Theme.blue)
+                        .foregroundStyle(tint.fill)
                         .frame(width: 24, height: 24)
                         .background(Circle().fill(.white))
-                        .overlay(Circle().strokeBorder(Theme.blue, lineWidth: 2))
+                        .overlay(Circle().strokeBorder(tint.fill, lineWidth: 2))
                 }
         case .locked:
             Text(lesson.pieceKind.outlineGlyph)
@@ -295,6 +306,8 @@ struct LessonSheet: View {
     let onStart: () -> Void
     private let curriculum = Curriculum.shared
 
+    private var tint: UnitColor { UnitColor(lesson: lesson) }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
             Text("Unit \(curriculum.unit(of: lesson)?.number ?? 1) · Lesson \(number) of \(curriculum.unit(of: lesson)?.lessons.count ?? 1)")
@@ -313,10 +326,10 @@ struct LessonSheet: View {
                     ForEach(curriculum.openings(in: lesson)) { opening in
                         Text(opening.title)
                             .font(Theme.rounded(15, .bold))
-                            .foregroundStyle(Theme.blueLip)
+                            .foregroundStyle(tint.lip)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 7)
-                            .background(Capsule().fill(Theme.blue.opacity(0.1)))
+                            .background(Capsule().fill(tint.soft))
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -337,6 +350,7 @@ struct LessonSheet: View {
         .padding(.horizontal, 20)
         .padding(.top, 28)
         .padding(.bottom, 12)
+        .environment(\.unitColor, tint)
     }
 }
 

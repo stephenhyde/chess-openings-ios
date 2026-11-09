@@ -6,6 +6,7 @@ import SwiftUI
 struct WhySheet: View {
     let opening: Opening
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.unitColor) private var tint
     @State private var index = 0
     @State private var position = Position.start
     @State private var lastMove: Move?
@@ -40,7 +41,7 @@ struct WhySheet: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("Done") { dismiss() }
                         .font(Theme.rounded(17, .bold))
-                        .tint(Theme.blueLip)
+                        .tint(tint.lip)
                 }
             }
         }
@@ -53,7 +54,7 @@ struct WhySheet: View {
                 Label("Why it works", systemImage: "lightbulb.fill")
                     .font(Theme.rounded(13, .heavy))
                     .textCase(.uppercase)
-                    .foregroundStyle(Theme.purple)
+                    .foregroundStyle(tint.lip)
                 #if DEBUG
                 if opening.whyDraft == true {
                     Text("Draft")
@@ -93,7 +94,7 @@ struct WhySheet: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(14)
-        .background(RoundedRectangle(cornerRadius: 16).fill(Theme.accentSoft))
+        .background(RoundedRectangle(cornerRadius: 16).fill(tint.soft))
         .id(index)
         .transition(.opacity)
     }
@@ -188,12 +189,12 @@ struct WhySheet: View {
                     .foregroundStyle(Theme.ink)
             }
             Notation.styled(Notation.line(t.moves), size: 15, weight: .semibold)
-                .foregroundStyle(Theme.blueLip)
+                .foregroundStyle(tint.lip)
                 .fixedSize(horizontal: false, vertical: true)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(12)
-        .background(RoundedRectangle(cornerRadius: 14).fill(Theme.blue.opacity(0.08)))
+        .background(RoundedRectangle(cornerRadius: 14).fill(tint.soft))
     }
 
     private func sectionTitle(_ text: String) -> some View {

@@ -21,6 +21,7 @@ struct LineBoard: View {
     @State private var lineDone = false
     /// The extra move currently on the board.
     @State private var shownExtra: String?
+    @Environment(\.unitColor) private var tint
 
     var body: some View {
         VStack(spacing: 8) {
@@ -34,10 +35,10 @@ struct LineBoard: View {
                     } label: {
                         Label("Replay", systemImage: "arrow.counterclockwise")
                             .font(Theme.rounded(14, .heavy))
-                            .foregroundStyle(Theme.blueLip)
+                            .foregroundStyle(tint.lip)
                             .padding(.horizontal, 12)
                             .padding(.vertical, 6)
-                            .background(Capsule().fill(Theme.blue.opacity(0.1)))
+                            .background(Capsule().fill(tint.soft))
                     }
                 }
             }
@@ -110,6 +111,7 @@ struct MoveChips: View {
     let moves: [String]
     let shown: Int
     var hideRest = false
+    @Environment(\.unitColor) private var tint
 
     var body: some View {
         FlowLayout(spacing: 6) {
@@ -125,7 +127,7 @@ struct MoveChips: View {
                 .padding(.horizontal, 8)
                 .padding(.vertical, 5)
                 .background(Capsule().fill(i < shown ? Color.white : Theme.locked.opacity(0.6)))
-                .overlay(Capsule().strokeBorder(i == shown - 1 ? Theme.blue : Theme.line, lineWidth: 1.5))
+                .overlay(Capsule().strokeBorder(i == shown - 1 ? tint.fill : Theme.line, lineWidth: 1.5))
                 .animation(.spring(response: 0.3), value: shown)
             }
         }

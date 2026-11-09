@@ -6,6 +6,7 @@
       "number": 1,
       "title": "King's Pawn basics",
       "subtitle": "1. e4: the most popular first move, and how Black answers it.",
+      "color": "#14A08A",
       "lessons": [
         {
           "id": "e4-1",
@@ -71,6 +72,7 @@
       "number": 2,
       "title": "Italian & Ruy López",
       "subtitle": "1. e4 e5 2. Nf3 Nc6, then where does the bishop go?",
+      "color": "#2B8FD6",
       "lessons": [
         {
           "id": "italian-1",
@@ -137,6 +139,7 @@
       "number": 3,
       "title": "The Sicilian",
       "subtitle": "1. e4 c5: Black's sharpest answer to e4.",
+      "color": "#E8634A",
       "lessons": [
         {
           "id": "sicilian-1",
@@ -202,6 +205,7 @@
       "number": 4,
       "title": "French and Caro-Kann",
       "subtitle": "1. e4 e6 and 1. e4 c6: two rock-solid defences.",
+      "color": "#8A5CD6",
       "lessons": [
         {
           "id": "french-1",
@@ -257,6 +261,7 @@
       "number": 5,
       "title": "Queen's Gambit",
       "subtitle": "1. d4 d5 2. c4: the classical way to play d4.",
+      "color": "#C7820A",
       "lessons": [
         {
           "id": "qg-1",
@@ -312,6 +317,7 @@
       "number": 6,
       "title": "London and Indian systems",
       "subtitle": "Setups for White, and Black's Indian defences to 1. d4.",
+      "color": "#D9487A",
       "lessons": [
         {
           "id": "system-1",
@@ -379,6 +385,7 @@
       "number": 7,
       "title": "Gambits",
       "subtitle": "Give a pawn, get an attack: the famous gambits for both sides.",
+      "color": "#5A9E2F",
       "lessons": [
         {
           "id": "gambits-1",
@@ -434,6 +441,7 @@
       "number": 8,
       "title": "Flank openings",
       "subtitle": "Beyond 1. e4 and 1. d4: the English, Réti and other first moves.",
+      "color": "#4F63D2",
       "lessons": [
         {
           "id": "flank-1",
