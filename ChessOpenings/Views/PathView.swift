@@ -3,8 +3,11 @@ import SwiftUI
 struct PathView: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(AccountStore.self) private var account
+    @Environment(AdsManager.self) private var ads
     private let curriculum = Curriculum.shared
     @State private var showSavePrompt = false
+    /// The broken streak offered in the restore sheet, while it's showing.
+    @State private var restoreOffer: StreakOffer?
     @AppStorage("savePrompt.shown") private var savePromptShown = false
     @State private var picked: Lesson?
     @State private var startNext: Lesson?
@@ -39,7 +42,11 @@ struct PathView: View {
                 .background(Theme.background)
             }
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) { AdBanner() }
         .background(Theme.background.ignoresSafeArea())
+        .onAppear(perform: offerStreakRestore)
+        .onChange(of: ads.isRewardedReady) { offerStreakRestore() }
+        .onChange(of: progress.restorableStreak) { offerStreakRestore() }
         .sheet(item: $picked, onDismiss: {
             if let lesson = startNext {
                 startNext = nil
@@ -55,17 +62,43 @@ struct PathView: View {
             .presentationDetents([.height(300)])
             .presentationDragIndicator(.visible)
         }
-        .fullScreenCover(item: $playing, onDismiss: offerSaveProgress) { lesson in
+        .fullScreenCover(item: $playing, onDismiss: {
+            // Back on the path after a lesson: the interstitial if one is due, else the save prompt.
+            if !ads.showInterstitialIfDue() { offerSaveProgress() }
+        }) { lesson in
             LessonView(lesson: lesson, alreadyCompleted: progress.timesCompleted(lesson) > 0)
         }
         .sheet(isPresented: $showSavePrompt) {
             SaveProgressSheet()
                 .presentationDetents([.medium])
         }
-        .sheet(isPresented: $showSettings) {
+        .sheet(isPresented: $showSettings, onDismiss: offerStreakRestore) {
             SettingsSheet()
                 .presentationDetents([.medium])
         }
+        .sheet(item: $restoreOffer) { offer in
+            StreakRestoreSheet(streak: offer.streak) {
+                Haptics.tap()
+                ads.showRewarded(onReward: {
+                    progress.restoreStreak()
+                    Haptics.success()
+                }, onClose: { restoreOffer = nil })
+            } onDecline: {
+                restoreOffer = nil
+            }
+            .presentationDetents([.height(440)])
+            .presentationDragIndicator(.visible)
+            .presentationBackground(Theme.background)
+        }
+    }
+
+    /// On the Learn tab, offers to restore a streak that ended yesterday, if a rewarded ad is
+    /// ready and nothing else is on screen. Each broken streak is offered once.
+    private func offerStreakRestore() {
+        guard ads.isRewardedReady, let streak = progress.restorableStreak, restoreOffer == nil,
+              playing == nil, picked == nil, !showSettings, !showSavePrompt, !ads.isPresentingAd else { return }
+        progress.markStreakRestoreOffered()
+        restoreOffer = StreakOffer(streak: streak)
     }
 
     private var header: some View {
@@ -354,8 +387,14 @@ struct LessonSheet: View {
     }
 }
 
+struct StreakOffer: Identifiable {
+    let id = UUID()
+    let streak: Int
+}
+
 struct SettingsSheet: View {
     @Environment(ProgressStore.self) private var progress
+    @Environment(AdsManager.self) private var ads
     @Environment(AccountStore.self) private var account
     @Environment(\.dismiss) private var dismiss
     @State private var confirmReset = false
@@ -382,6 +421,13 @@ struct SettingsSheet: View {
                     Text("Progress")
                 } footer: {
                     Text(account.isSignedIn ? "" : "Your progress is saved on this device only.")
+                }
+                if ads.privacyOptionsRequired {
+                    Section {
+                        Button("Privacy choices") { ads.showPrivacyOptions() }
+                    } footer: {
+                        Text("Change how ads use your data.")
+                    }
                 }
                 Section("About") {
                     Text("Opening names and moves come from the Lichess open database of chess openings (public domain).")

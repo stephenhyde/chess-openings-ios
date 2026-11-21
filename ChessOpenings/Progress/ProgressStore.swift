@@ -70,9 +70,23 @@ final class ProgressStore {
         didSet { saveReviews() }
     }
 
+    /// Streak restores (rewarded ad), under its own key like the review schedule.
+    private struct StreakRestoreState: Codable {
+        /// `lastActiveDay` of the broken streak last offered, so each break is offered once.
+        var offeredFor: String?
+        var lastRestoreDay: String?
+    }
+
+    private var streakRestore: StreakRestoreState {
+        didSet {
+            if let data = try? JSONEncoder().encode(streakRestore) { defaults.set(data, forKey: Self.streakRestoreKey) }
+        }
+    }
+
     private let defaults: UserDefaults
     private static let key = "progress.v1"
     private static let reviewsKey = "reviews.v1"
+    private static let streakRestoreKey = "streakRestore.v1"
     /// Days until an opening comes back, by box: a miss sends it to box 1 (tomorrow).
     static let reviewIntervals = [1, 3, 7, 14, 30]
 
@@ -88,6 +102,12 @@ final class ProgressStore {
             reviews = saved
         } else {
             reviews = [:]
+        }
+        if let data = defaults.data(forKey: Self.streakRestoreKey),
+           let saved = try? JSONDecoder().decode(StreakRestoreState.self, from: data) {
+            streakRestore = saved
+        } else {
+            streakRestore = StreakRestoreState()
         }
     }
 
@@ -155,6 +175,14 @@ final class ProgressStore {
 
     func reviewCard(_ openingID: String) -> ReviewCard? { reviews[openingID] }
 
+    /// The streak that ended yesterday (exactly one day missed) and may be restored with a
+    /// rewarded ad, or nil. Each broken streak is offered once, and one restore per 7 days.
+    var restorableStreak: Int? {
+        StreakRestoreRule.canOffer(lastActiveDay: state.lastActiveDay, streak: state.streak, today: Self.day(0),
+                                   offeredFor: streakRestore.offeredFor,
+                                   lastRestoreDay: streakRestore.lastRestoreDay) ? state.streak : nil
+    }
+
     // MARK: Writing
 
     /// Updates the review schedule from a finished lesson or review. Each opening moves by its
@@ -210,6 +238,34 @@ final class ProgressStore {
                              rankUp: newRank > oldRank ? newRank : nil)
     }
 
+    /// Extra XP outside a lesson (the rewarded "double XP"). Returns the new rank if it went up.
+    @discardableResult
+    func addBonusXP(_ amount: Int) -> Rank? {
+        guard amount > 0 else { return nil }
+        let oldRank = rank
+        state.xp += amount
+        return rank > oldRank ? rank : nil
+    }
+
+    /// The restore offer was shown (whether or not it's taken): don't offer this break again.
+    func markStreakRestoreOffered() {
+        streakRestore.offeredFor = state.lastActiveDay
+    }
+
+    /// Marks yesterday as active so the broken streak carries on (its count is kept; today's
+    /// lesson extends it). Only works while exactly one day has been missed.
+    func restoreStreak() {
+        guard let last = state.lastActiveDay, Day.between(last, Self.day(0)) == 2,
+              state.streak >= StreakRestoreRule.minimumStreak else { return }
+        let yesterday = Self.day(-1)
+        var next = state
+        next.lastActiveDay = yesterday
+        if !next.activeDays.contains(yesterday) { next.activeDays = (next.activeDays + [yesterday]).suffix(30) }
+        state = next
+        streakRestore.offeredFor = last
+        streakRestore.lastRestoreDay = Self.day(0)
+    }
+
     /// Adopts the server's numbers after a sync. Lesson counts never go down, so a lesson finished
     /// offline on this device stays done even before the server has seen it.
     func apply(server: ServerProgress) {
@@ -231,6 +287,7 @@ final class ProgressStore {
     func reset() {
         state = State()
         reviews = [:]
+        streakRestore = StreakRestoreState()
     }
 
     /// Moves every saved day back by one, as if a day had passed, so the streak can be tried out.
@@ -238,6 +295,8 @@ final class ProgressStore {
         state.lastActiveDay = state.lastActiveDay.flatMap(Self.shift)
         state.activeDays = state.activeDays.compactMap(Self.shift)
         reviews = reviews.compactMapValues { card in Self.shift(card.dueDay).map { ReviewCard(box: card.box, dueDay: $0) } }
+        streakRestore = StreakRestoreState(offeredFor: streakRestore.offeredFor.flatMap(Self.shift),
+                                           lastRestoreDay: streakRestore.lastRestoreDay.flatMap(Self.shift))
     }
 
     // MARK: Days

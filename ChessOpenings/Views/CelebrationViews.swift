@@ -1,7 +1,14 @@
 import SwiftUI
 
+struct DoubleXPOffer {
+    let bonus: Int
+    let action: () -> Void
+}
+
 struct LessonCompleteView: View {
     let outcome: LessonOutcome
+    /// Shows the rewarded "Watch an ad: double XP" button when set.
+    var doubleXP: DoubleXPOffer? = nil
     let onContinue: () -> Void
     @State private var appeared = false
 
@@ -47,8 +54,15 @@ struct LessonCompleteView: View {
                     .opacity(appeared ? 1 : 0)
                 }
                 Spacer()
-                Button("Continue", action: onContinue)
-                    .buttonStyle(ChunkyButtonStyle())
+                VStack(spacing: 14) {
+                    if let doubleXP {
+                        DoubleXPButton(bonus: doubleXP.bonus, action: doubleXP.action)
+                            .transition(.opacity.combined(with: .move(edge: .bottom)))
+                    }
+                    Button("Continue", action: onContinue)
+                        .buttonStyle(ChunkyButtonStyle())
+                }
+                .animation(.spring, value: doubleXP == nil)
             }
             .padding(.horizontal, 20)
             .padding(.bottom, 8)

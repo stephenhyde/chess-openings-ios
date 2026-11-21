@@ -3,11 +3,16 @@ import SwiftUI
 struct LessonView: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(AccountStore.self) private var account
+    @Environment(AdsManager.self) private var ads
     @Environment(\.dismiss) private var dismiss
     @State private var session: LessonSession
     @State private var outcome: LessonOutcome?
     @State private var showStreak = false
     @State private var confirmQuit = false
+    /// XP the lesson itself earned (what the rewarded "double XP" adds again).
+    @State private var lessonXP = 0
+    /// The double XP offer was used (one per lesson).
+    @State private var bonusUsed = false
     /// The opening whose "See why it works" chip shows on the current correct-answer banner.
     @State private var whyOffer: Opening?
     @State private var whyOpening: Opening?
@@ -32,7 +37,7 @@ struct LessonView: View {
                     StreakView(streak: outcome.streak, days: progress.lastSevenDays) { dismiss() }
                         .transition(.move(edge: .trailing).combined(with: .opacity))
                 } else {
-                    LessonCompleteView(outcome: outcome) {
+                    LessonCompleteView(outcome: outcome, doubleXP: doubleXPOffer) {
                         if outcome.streakExtended {
                             withAnimation(.spring) { showStreak = true }
                         } else {
@@ -53,10 +58,32 @@ struct LessonView: View {
                                         questions: session.firstTryCount)
             progress.scheduleReviews(session.results)
             account.enqueue(session.attemptPayload())
+            ads.lessonCompleted()
+            lessonXP = result.xpGained
             Haptics.celebrate()
             withAnimation(.spring) { outcome = result }
         }
         .environment(\.unitColor, tint)
+    }
+
+    /// The rewarded "double XP" button's action, when a rewarded ad is loaded and it's unused.
+    private var doubleXPOffer: DoubleXPOffer? {
+        guard !bonusUsed, lessonXP > 0, ads.isRewardedReady else { return nil }
+        return DoubleXPOffer(bonus: lessonXP) {
+            bonusUsed = true
+            ads.showRewarded(onReward: {
+                let rankUp = progress.addBonusXP(lessonXP)
+                ads.skipPendingInterstitial()
+                Haptics.celebrate()
+                if let old = outcome {
+                    withAnimation(.spring) {
+                        outcome = LessonOutcome(xpGained: old.xpGained + lessonXP, accuracy: old.accuracy,
+                                                streak: old.streak, streakExtended: old.streakExtended,
+                                                rankUp: old.rankUp ?? rankUp)
+                    }
+                }
+            })
+        }
     }
 
     private var quiz: some View {

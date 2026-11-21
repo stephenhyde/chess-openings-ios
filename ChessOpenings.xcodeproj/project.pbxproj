@@ -12,6 +12,8 @@
 		C10000000000000000000052 /* FirebaseCrashlytics in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000043 /* FirebaseCrashlytics */; };
 		C10000000000000000000053 /* FirebaseRemoteConfig in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000044 /* FirebaseRemoteConfig */; };
 		C10000000000000000000054 /* GoogleSignIn in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000046 /* GoogleSignIn */; };
+		C10000000000000000000062 /* GoogleMobileAds in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000061 /* GoogleMobileAds */; };
+		C10000000000000000000065 /* GoogleUserMessagingPlatform in Frameworks */ = {isa = PBXBuildFile; productRef = C10000000000000000000064 /* GoogleUserMessagingPlatform */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -52,6 +54,8 @@
 				C10000000000000000000052 /* FirebaseCrashlytics in Frameworks */,
 				C10000000000000000000053 /* FirebaseRemoteConfig in Frameworks */,
 				C10000000000000000000054 /* GoogleSignIn in Frameworks */,
+				C10000000000000000000062 /* GoogleMobileAds in Frameworks */,
+				C10000000000000000000065 /* GoogleUserMessagingPlatform in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -109,6 +113,8 @@
 				C10000000000000000000043 /* FirebaseCrashlytics */,
 				C10000000000000000000044 /* FirebaseRemoteConfig */,
 				C10000000000000000000046 /* GoogleSignIn */,
+				C10000000000000000000061 /* GoogleMobileAds */,
+				C10000000000000000000064 /* GoogleUserMessagingPlatform */,
 			);
 			productName = ChessOpenings;
 			productReference = C10000000000000000000001 /* ChessOpenings.app */;
@@ -166,6 +172,8 @@
 			packageReferences = (
 				C10000000000000000000040 /* XCRemoteSwiftPackageReference "firebase-ios-sdk" */,
 				C10000000000000000000045 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */,
+				C10000000000000000000060 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */,
+				C10000000000000000000063 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */,
 			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C10000000000000000000005 /* Products */;
@@ -302,6 +310,11 @@
 		C1000000000000000000000E /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				/* AdMob: Google's public TEST IDs (always serve test ads). Release MUST get the real "Chess Openings" app and ad unit IDs from AdMob before anything goes to Apple. */
+				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
+				ADMOB_BANNER_ID = "ca-app-pub-3940256099942544/2435281174";
+				ADMOB_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/4411468910";
+				ADMOB_REWARDED_ID = "ca-app-pub-3940256099942544/1712485313";
 				API_BASE_URL = "http://localhost:3009";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				BACKEND_ENABLED = NO;
@@ -316,6 +329,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Chess Openings";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Your data will be used to show you ads that are more relevant to you. Chess Openings stays free either way.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Debug builds connect to the development server on your Mac.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -340,6 +354,11 @@
 		C1000000000000000000000F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
+				/* AdMob: Google's public TEST IDs (always serve test ads). Release MUST get the real "Chess Openings" app and ad unit IDs from AdMob before anything goes to Apple. */
+				ADMOB_APP_ID = "ca-app-pub-3940256099942544~1458002511";
+				ADMOB_BANNER_ID = "ca-app-pub-3940256099942544/2435281174";
+				ADMOB_INTERSTITIAL_ID = "ca-app-pub-3940256099942544/4411468910";
+				ADMOB_REWARDED_ID = "ca-app-pub-3940256099942544/1712485313";
 				API_BASE_URL = "https://api-prod-chess.hydtek.ca";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				BACKEND_ENABLED = NO;
@@ -353,6 +372,7 @@
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Chess Openings";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
+				INFOPLIST_KEY_NSUserTrackingUsageDescription = "Your data will be used to show you ads that are more relevant to you. Chess Openings stays free either way.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Debug builds connect to the development server on your Mac.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -461,6 +481,22 @@
 				minimumVersion = 10.1.0;
 			};
 		};
+		C10000000000000000000060 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-mobile-ads";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 13.0.0;
+			};
+		};
+		C10000000000000000000063 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/googleads/swift-package-manager-google-user-messaging-platform";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 3.0.0;
+			};
+		};
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
@@ -488,6 +524,16 @@
 			isa = XCSwiftPackageProductDependency;
 			package = C10000000000000000000045 /* XCRemoteSwiftPackageReference "GoogleSignIn-iOS" */;
 			productName = GoogleSignIn;
+		};
+		C10000000000000000000061 /* GoogleMobileAds */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000060 /* XCRemoteSwiftPackageReference "swift-package-manager-google-mobile-ads" */;
+			productName = GoogleMobileAds;
+		};
+		C10000000000000000000064 /* GoogleUserMessagingPlatform */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = C10000000000000000000063 /* XCRemoteSwiftPackageReference "swift-package-manager-google-user-messaging-platform" */;
+			productName = GoogleUserMessagingPlatform;
 		};
 /* End XCSwiftPackageProductDependency section */
 	};

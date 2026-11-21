@@ -4,6 +4,7 @@ import SwiftUI
 struct ReviewView: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(AccountStore.self) private var account
+    @Environment(AdsManager.self) private var ads
     @State private var run: ReviewRun?
     private let curriculum = Curriculum.shared
 
@@ -56,9 +57,10 @@ struct ReviewView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 16)
         }
+        .safeAreaInset(edge: .bottom, spacing: 0) { AdBanner() }
         .background(Theme.background.ignoresSafeArea())
         .refreshable { await account.sync() }
-        .fullScreenCover(item: $run) { run in
+        .fullScreenCover(item: $run, onDismiss: { ads.showInterstitialIfDue() }) { run in
             LessonView(review: run.openings)
         }
     }
