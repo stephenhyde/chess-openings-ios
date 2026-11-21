@@ -356,23 +356,32 @@ struct LessonSheet: View {
 
 struct SettingsSheet: View {
     @Environment(ProgressStore.self) private var progress
+    @Environment(AccountStore.self) private var account
     @Environment(\.dismiss) private var dismiss
     @State private var confirmReset = false
 
     var body: some View {
         NavigationStack {
             List {
-                AccountSection()
+                if account.canSignIn || account.isSignedIn { AccountSection() }
+                #if DEBUG
                 Section {
                     Button("Pretend a day has passed") {
                         progress.pretendADayPassed()
                         dismiss()
                     }
-                    Button("Reset all progress", role: .destructive) { confirmReset = true }
                 } header: {
-                    Text("Prototype controls")
+                    Text("Testing (debug builds only)")
                 } footer: {
                     Text("Do one lesson, pretend a day passed, then do another to see the streak grow. Skip two days to see it break.")
+                }
+                #endif
+                Section {
+                    Button("Reset all progress", role: .destructive) { confirmReset = true }
+                } header: {
+                    Text("Progress")
+                } footer: {
+                    Text(account.isSignedIn ? "" : "Your progress is saved on this device only.")
                 }
                 Section("About") {
                     Text("Opening names and moves come from the Lichess open database of chess openings (public domain).")

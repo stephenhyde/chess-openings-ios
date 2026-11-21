@@ -90,10 +90,12 @@ final class Curriculum {
         let openings: [Opening]
     }
 
-    /// Uses the copy last downloaded from the server when there is one, else the one bundled with the app.
+    /// Uses the copy last downloaded from the server when there is one (backend builds only),
+    /// else the one bundled with the app.
     init() {
         let bundled = Self.loadBundled()
-        let file = Self.loadCached().flatMap { Self.usable($0, over: bundled) } ?? bundled
+        let cached = Backend.isEnabled ? Self.loadCached() : nil
+        let file = cached.flatMap { Self.usable($0, over: bundled) } ?? bundled
         units = file.units
         openings = file.openings
         lessons = file.units.flatMap(\.lessons)

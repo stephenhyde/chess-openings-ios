@@ -9,8 +9,18 @@ struct APIError: LocalizedError {
     var isUnauthorized: Bool { status == 401 }
 }
 
+/// Whether this build talks to the Rails API at all. Set by the `BACKEND_ENABLED` build setting
+/// (Info.plist key `BackendEnabled`). v1 ships with it off: lessons come from the bundled
+/// Openings.json and progress, streak and the review schedule live only on the device.
+/// Flip it to YES to bring back sign-in, server progress and curriculum downloads.
+enum Backend {
+    static var isEnabled: Bool {
+        (Bundle.main.object(forInfoDictionaryKey: "BackendEnabled") as? String)?.uppercased() == "YES"
+    }
+}
+
 /// Talks to the Rails API. The base URL comes from the `APIBaseURL` Info.plist key (set per build
-/// configuration); an empty value means the app runs offline only.
+/// configuration); an empty value, or the backend switched off, means the app runs offline only.
 final class APIClient {
     static let shared = APIClient()
 
@@ -35,7 +45,8 @@ final class APIClient {
     }
 
     static var configuredBaseURL: URL? {
-        guard let value = Bundle.main.object(forInfoDictionaryKey: "APIBaseURL") as? String, !value.isEmpty else { return nil }
+        guard Backend.isEnabled,
+              let value = Bundle.main.object(forInfoDictionaryKey: "APIBaseURL") as? String, !value.isEmpty else { return nil }
         return URL(string: value)
     }
 

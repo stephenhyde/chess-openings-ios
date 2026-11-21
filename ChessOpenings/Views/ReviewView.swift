@@ -101,11 +101,11 @@ struct ReviewView: View {
             .flatMap { curriculum.openings(in: $0) }.uniqued()
     }
 
-    private var dueIDs: Set<String> { Set(account.dueReviews.map(\.openingId)) }
+    private var dueIDs: Set<String> { Set(account.dueOpeningIDs()) }
 
     private var due: [Opening] {
         let byID = Dictionary(uniqueKeysWithValues: learned.map { ($0.id, $0) })
-        return account.dueReviews.compactMap { byID[$0.openingId] }
+        return account.dueOpeningIDs().compactMap { byID[$0] }
     }
 
     /// Due openings first (up to 5), topped up with others so a session always has some variety.

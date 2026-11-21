@@ -59,8 +59,22 @@ final class ProgressStore {
         didSet { save() }
     }
 
+    /// One opening's place in the on-device review schedule (Leitner boxes 1...5).
+    struct ReviewCard: Codable, Equatable {
+        var box: Int
+        var dueDay: String
+    }
+
+    /// Kept under its own key so adding it never disturbs saved progress.
+    private var reviews: [String: ReviewCard] {
+        didSet { saveReviews() }
+    }
+
     private let defaults: UserDefaults
     private static let key = "progress.v1"
+    private static let reviewsKey = "reviews.v1"
+    /// Days until an opening comes back, by box: a miss sends it to box 1 (tomorrow).
+    static let reviewIntervals = [1, 3, 7, 14, 30]
 
     init(defaults: UserDefaults = .standard) {
         self.defaults = defaults
@@ -69,6 +83,16 @@ final class ProgressStore {
         } else {
             state = State()
         }
+        if let data = defaults.data(forKey: Self.reviewsKey),
+           let saved = try? JSONDecoder().decode([String: ReviewCard].self, from: data) {
+            reviews = saved
+        } else {
+            reviews = [:]
+        }
+    }
+
+    private func saveReviews() {
+        if let data = try? JSONEncoder().encode(reviews) { defaults.set(data, forKey: Self.reviewsKey) }
     }
 
     private func save() {
@@ -121,7 +145,33 @@ final class ProgressStore {
         }
     }
 
+    /// Openings whose review day has come, most overdue first.
+    var dueOpeningIDs: [String] {
+        let today = Self.day(0)
+        return reviews.filter { $0.value.dueDay <= today }
+            .sorted { ($0.value.dueDay, $0.value.box, $0.key) < ($1.value.dueDay, $1.value.box, $1.key) }
+            .map(\.key)
+    }
+
+    func reviewCard(_ openingID: String) -> ReviewCard? { reviews[openingID] }
+
     // MARK: Writing
+
+    /// Updates the review schedule from a finished lesson or review. Each opening moves by its
+    /// worst first-try answer in the session: all right moves it up a box, any miss sends it to box 1.
+    func scheduleReviews(_ results: [AttemptPayload.Result]) {
+        var missed: [String: Bool] = [:]
+        for r in results { missed[r.openingId] = (missed[r.openingId] ?? false) || !r.correctFirstTry }
+        var next = reviews
+        for (id, miss) in missed {
+            let box: Int
+            if miss { box = 1 }
+            else if let card = next[id] { box = min(card.box + 1, Self.reviewIntervals.count) }
+            else { box = 1 }
+            next[id] = ReviewCard(box: box, dueDay: Self.day(Self.reviewIntervals[box - 1]))
+        }
+        reviews = next
+    }
 
     /// Same XP rules as the server, so the number shown right away matches after sync.
     static func xp(review: Bool, correctFirstTry: Int, questions: Int) -> Int {
@@ -178,12 +228,16 @@ final class ProgressStore {
 
     // MARK: Prototype controls
 
-    func reset() { state = State() }
+    func reset() {
+        state = State()
+        reviews = [:]
+    }
 
     /// Moves every saved day back by one, as if a day had passed, so the streak can be tried out.
     func pretendADayPassed() {
         state.lastActiveDay = state.lastActiveDay.flatMap(Self.shift)
         state.activeDays = state.activeDays.compactMap(Self.shift)
+        reviews = reviews.compactMapValues { card in Self.shift(card.dueDay).map { ReviewCard(box: card.box, dueDay: $0) } }
     }
 
     // MARK: Days

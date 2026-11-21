@@ -12,6 +12,7 @@ import UIKit
 final class AccountStore {
     private(set) var user: APIUser?
     private(set) var pending: [AttemptPayload] = []
+    /// The server's review queue; used instead of the on-device schedule while signed in.
     private(set) var dueReviews: [ReviewsResponse.Due] = []
     private(set) var isSyncing = false
     var lastError: String?
@@ -32,6 +33,11 @@ final class AccountStore {
     }
 
     var isSignedIn: Bool { user != nil }
+
+    /// Openings due for review, most overdue first: the server's queue when signed in, else the device's.
+    func dueOpeningIDs() -> [String] {
+        isSignedIn ? dueReviews.map(\.openingId) : progress.dueOpeningIDs
+    }
     var canSignIn: Bool { api.isConfigured && FirebaseSetup.isConfigured }
     var canSignInWithGoogle: Bool { canSignIn && FirebaseSetup.googleClientID != nil }
 
@@ -158,6 +164,7 @@ final class AccountStore {
     // MARK: Attempts
 
     func enqueue(_ attempt: AttemptPayload) {
+        guard api.isConfigured else { return }
         pending.append(attempt)
         savePending()
         Task { await sync() }

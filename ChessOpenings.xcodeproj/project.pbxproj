@@ -304,6 +304,7 @@
 			buildSettings = {
 				API_BASE_URL = "http://localhost:3009";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				BACKEND_ENABLED = NO;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/ChessOpenings.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -314,6 +315,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Chess Openings";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Debug builds connect to the development server on your Mac.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
@@ -340,6 +342,7 @@
 			buildSettings = {
 				API_BASE_URL = "https://api-prod-chess.hydtek.ca";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				BACKEND_ENABLED = NO;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = Config/ChessOpenings.entitlements;
 				CODE_SIGN_STYLE = Automatic;
@@ -349,6 +352,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = Config/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = "Chess Openings";
+				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Debug builds connect to the development server on your Mac.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;

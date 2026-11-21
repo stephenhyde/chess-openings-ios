@@ -42,7 +42,7 @@ struct RootView: View {
                 .tabItem { Label("Learn", systemImage: "map") }
             ReviewView()
                 .tabItem { Label("Review", systemImage: "arrow.triangle.2.circlepath") }
-                .badge(account.dueReviews.count)
+                .badge(account.dueOpeningIDs().count)
         }
     }
 }

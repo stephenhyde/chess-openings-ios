@@ -51,6 +51,7 @@ struct LessonView: View {
                 ? progress.recordReview(correctFirstTry: session.correctFirstTry, questions: session.firstTryCount)
                 : progress.recordLesson(session.lesson, correctFirstTry: session.correctFirstTry,
                                         questions: session.firstTryCount)
+            progress.scheduleReviews(session.results)
             account.enqueue(session.attemptPayload())
             Haptics.celebrate()
             withAnimation(.spring) { outcome = result }
