@@ -17,8 +17,8 @@
 			</array>
 		</dict>
 	</array>
-	<!-- AdMob IDs come from build settings (ADMOB_*). Both configurations currently use Google's
-	     public TEST IDs; Release must get the real "Chess Openings" IDs from AdMob before release. -->
+	<!-- AdMob IDs come from build settings (ADMOB_*). Debug uses Google's public TEST IDs so
+	     development never shows real ads; Release uses the real "Chess Openings" AdMob IDs. -->
 	<key>GADApplicationIdentifier</key>
 	<string>$(ADMOB_APP_ID)</string>
 	<key>AdMobBannerID</key>
