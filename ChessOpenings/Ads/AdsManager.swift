@@ -15,6 +15,8 @@ final class AdsManager: NSObject {
     /// A rewarded ad is loaded and can be offered right now.
     private(set) var isRewardedReady = false
     private(set) var isPresentingAd = false
+    /// When the last full-screen ad closed (the rating prompt keeps its distance).
+    private(set) var lastAdEndedAt: Date?
 
     let bannerAdUnitID = AdsManager.infoString("AdMobBannerID")
     private let interstitialAdUnitID = AdsManager.infoString("AdMobInterstitialID")
@@ -167,6 +169,7 @@ final class AdsManager: NSObject {
 
     private func finishPresenting() {
         isPresentingAd = false
+        lastAdEndedAt = .now
         let next = afterAd
         afterAd = nil
         next?()

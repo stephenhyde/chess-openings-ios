@@ -4,6 +4,7 @@ struct PathView: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(AccountStore.self) private var account
     @Environment(AdsManager.self) private var ads
+    @Environment(ReviewPrompter.self) private var reviewPrompter
     private let curriculum = Curriculum.shared
     @State private var showSavePrompt = false
     /// The broken streak offered in the restore sheet, while it's showing.
@@ -65,6 +66,8 @@ struct PathView: View {
         .fullScreenCover(item: $playing, onDismiss: {
             // Back on the path after a lesson: the interstitial if one is due, else the save prompt.
             if !ads.showInterstitialIfDue() { offerSaveProgress() }
+            // Then perhaps the App Store rating prompt (it waits out an interstitial; not over the save prompt).
+            if !showSavePrompt { reviewPrompter.lessonFlowEnded() }
         }) { lesson in
             LessonView(lesson: lesson, alreadyCompleted: progress.timesCompleted(lesson) > 0)
         }
@@ -392,11 +395,16 @@ struct StreakOffer: Identifiable {
     let streak: Int
 }
 
+enum AppLinks {
+    static let writeReview = URL(string: "https://apps.apple.com/app/id6832428099?action=write-review")!
+}
+
 struct SettingsSheet: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(AdsManager.self) private var ads
     @Environment(AccountStore.self) private var account
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @State private var confirmReset = false
 
     var body: some View {
@@ -407,6 +415,7 @@ struct SettingsSheet: View {
                 Section {
                     Button("Pretend a day has passed") {
                         progress.pretendADayPassed()
+                        ReviewTracker.standard.pretendADayPassed()
                         dismiss()
                     }
                 } header: {
@@ -421,6 +430,15 @@ struct SettingsSheet: View {
                     Text("Progress")
                 } footer: {
                     Text(account.isSignedIn ? "" : "Your progress is saved on this device only.")
+                }
+                Section {
+                    Button {
+                        openURL(AppLinks.writeReview)
+                    } label: {
+                        Label("Rate Chess Openings", systemImage: "star")
+                    }
+                } footer: {
+                    Text("Enjoying the app? A rating on the App Store helps others find it.")
                 }
                 if ads.privacyOptionsRequired {
                     Section {

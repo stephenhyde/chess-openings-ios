@@ -4,6 +4,7 @@ struct LessonView: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(AccountStore.self) private var account
     @Environment(AdsManager.self) private var ads
+    @Environment(ReviewPrompter.self) private var reviewPrompter
     @Environment(\.dismiss) private var dismiss
     @State private var session: LessonSession
     @State private var outcome: LessonOutcome?
@@ -59,10 +60,13 @@ struct LessonView: View {
             progress.scheduleReviews(session.results)
             account.enqueue(session.attemptPayload())
             ads.lessonCompleted()
+            ReviewTracker.standard.recordLessonCompleted(accuracy: result.accuracy)
             lessonXP = result.xpGained
             Haptics.celebrate()
             withAnimation(.spring) { outcome = result }
         }
+        .onAppear { reviewPrompter.lessonsOnScreen += 1 }
+        .onDisappear { reviewPrompter.lessonsOnScreen -= 1 }
         .environment(\.unitColor, tint)
     }
 

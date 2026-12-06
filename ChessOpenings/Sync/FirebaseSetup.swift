@@ -18,8 +18,20 @@ enum FirebaseSetup {
 
 /// Settings we can change without an app update.
 enum RemoteSettings {
+    private enum Key {
+        static let interstitialEveryLessons = "interstitial_every_lessons"
+        static let reviewPromptEnabled = "review_prompt_enabled"
+        static let reviewMinSessionDays = "review_min_session_days"
+        static let reviewMinLessons = "review_min_lessons"
+        static let reviewMinDaysBetween = "review_min_days_between"
+    }
+
     static let defaults: [String: NSObject] = [
-        "interstitial_every_lessons": 2 as NSNumber
+        Key.interstitialEveryLessons: 2 as NSNumber,
+        Key.reviewPromptEnabled: true as NSNumber,
+        Key.reviewMinSessionDays: 2 as NSNumber,
+        Key.reviewMinLessons: 3 as NSNumber,
+        Key.reviewMinDaysBetween: 30 as NSNumber
     ]
 
     static func refresh() async {
@@ -31,6 +43,18 @@ enum RemoteSettings {
 
     static var interstitialEveryLessons: Int {
         guard FirebaseSetup.isConfigured else { return 2 }
-        return max(1, RemoteConfig.remoteConfig()["interstitial_every_lessons"].numberValue.intValue)
+        return max(1, RemoteConfig.remoteConfig()[Key.interstitialEveryLessons].numberValue.intValue)
+    }
+
+    /// When to ask for an App Store rating (see ReviewEligibility); the in-app defaults without Firebase.
+    static var reviewRules: ReviewEligibility {
+        guard FirebaseSetup.isConfigured else { return ReviewEligibility() }
+        let config = RemoteConfig.remoteConfig()
+        return ReviewEligibility(
+            enabled: config[Key.reviewPromptEnabled].boolValue,
+            minSessionDays: config[Key.reviewMinSessionDays].numberValue.intValue,
+            minLessons: config[Key.reviewMinLessons].numberValue.intValue,
+            minDaysBetween: config[Key.reviewMinDaysBetween].numberValue.intValue
+        )
     }
 }
